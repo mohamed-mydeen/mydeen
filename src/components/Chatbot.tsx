@@ -25,6 +25,77 @@ const QUICK_ACTIONS = [
   "Contact"
 ];
 
+// ── Link Tokenizer for Clickable Markdown, URLs & Emails ──
+const TOKEN_REGEX =
+  /\[([^\]]+)\]\(((?:https?:\/\/|\/|mailto:)[^)\s]+)\)|(https?:\/\/[^\s<)]+)|([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+
+function renderMessageWithLinks(text: string, isUser: boolean, isDark: boolean): React.ReactNode {
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+
+  const linkClass = isUser
+    ? "underline underline-offset-2 font-semibold text-[#181818] hover:opacity-80 break-all transition-opacity"
+    : isDark
+    ? "underline underline-offset-2 font-semibold text-[#E8D2B5] hover:text-white break-words transition-colors"
+    : "underline underline-offset-2 font-semibold text-[#181818] hover:opacity-75 break-words transition-opacity";
+
+  for (const match of text.matchAll(TOKEN_REGEX)) {
+    const matchIndex = match.index ?? 0;
+    if (matchIndex > lastIndex) {
+      nodes.push(text.slice(lastIndex, matchIndex));
+    }
+
+    const [, mdLabel, mdUrl, bareUrl, email] = match;
+    if (mdLabel && mdUrl) {
+      nodes.push(
+        <a
+          key={`${matchIndex}-${mdUrl}`}
+          href={mdUrl}
+          target={mdUrl.startsWith("mailto:") ? undefined : "_blank"}
+          rel={mdUrl.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+          className={linkClass}
+        >
+          {mdLabel}
+        </a>
+      );
+    } else if (bareUrl) {
+      const cleanUrl = bareUrl.replace(/[.,!?;:]+$/, "");
+      const trailing = bareUrl.slice(cleanUrl.length);
+      nodes.push(
+        <React.Fragment key={`${matchIndex}-${cleanUrl}`}>
+          <a
+            href={cleanUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClass}
+          >
+            {cleanUrl}
+          </a>
+          {trailing}
+        </React.Fragment>
+      );
+    } else if (email) {
+      nodes.push(
+        <a
+          key={`${matchIndex}-${email}`}
+          href={`mailto:${email}`}
+          className={linkClass}
+        >
+          {email}
+        </a>
+      );
+    }
+
+    lastIndex = matchIndex + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return nodes.length > 0 ? nodes : text;
+}
+
 // ── Clean Message Item ──
 const MessageItem = React.memo<{ msg: Message; isDark: boolean }>(({ msg, isDark }) => {
   const isUser = msg.sender === "user";
@@ -40,7 +111,7 @@ const MessageItem = React.memo<{ msg: Message; isDark: boolean }>(({ msg, isDark
             : "bg-[#f5ebd9] text-[#181818] border border-[#A5A79B]/30 rounded-tl-xs shadow-xs"
         }`}
       >
-        {msg.text}
+        {renderMessageWithLinks(msg.text, isUser, isDark)}
       </div>
     </div>
   );
@@ -167,12 +238,36 @@ const Chatbot: React.FC = () => {
         answer: "Technical Arsenal:\n• Frontend: React.js, TypeScript, Tailwind CSS, HTML5/CSS3, PWA engineering\n• Backend: Java, Spring Boot, Python, FastAPI, Node.js, Express.js\n• Databases: PostgreSQL, MongoDB, MySQL, Supabase\n• AI & ML: LLMs, RAG pipelines, OpenCV Biometrics, Streamlit heuristic scanners\n• Cloud & Tools: AWS, Docker, Git, Playwright test automation"
       },
       {
+        keywords: [
+          "portfolio link",
+          "website link",
+          "official link",
+          "all links",
+          "portfolio",
+          "website",
+          "sources",
+          "source",
+          "links",
+          "link",
+          "urls",
+          "url"
+        ],
+        answer:
+          "Official Links & Sources for Mohamed Mydeen:\n\n• Portfolio: [mydeen.vercel.app](https://mydeen.vercel.app/)\n• Dev Blog: [mydeenblog.vercel.app](https://mydeenblog.vercel.app/)\n• Biography: [mydeenblog.vercel.app/about](https://mydeenblog.vercel.app/about)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)\n• Instagram: [instagram.com/mohamed_ukasha](https://instagram.com/mohamed_ukasha)\n• Resume: [Download Resume (PDF)](/mohamedmydeensd.pdf)\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)"
+      },
+      {
+        keywords: ["source code", "project links", "project link", "github repo", "repos", "repo", "mydeen ai", "safecheck", "feast at night", "pbuh", "peace be upon him"],
+        answer:
+          "Live Demos & Verified Repositories:\n\n• Mydeen AI — [Live App](https://mydeenai.vercel.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/mydeen)\n• Feast At Night — [Live PWA](https://mpmhub.vercel.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/Food-order-app)\n• SafeCheck ML — [Live Demo](https://seasonal-deceptive-website-detector.streamlit.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector)\n• Peace Be Upon Him (PBUH) — [Live Web App](https://pbuh.vercel.app/)\n• Business Card Extractor — [GitHub Repo](https://github.com/M-Mohamed-Mydeen-Shahabudeen/Intelligent-Business-Card-Data-Extractor-and-Manager)\n• Face Authentication — [GitHub Repo](https://github.com/M-Mohamed-Mydeen-Shahabudeen/Real-time-Face-Detection-and-Authentication-System-Using-OpenCV-)\n• Music Player (DSA) — [GitHub Repo](https://github.com/M-Mohamed-Mydeen-Shahabudeen/Music-Player-Using-Double-Linked-List)\n\nFor private or unlisted repositories, please reach out via [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)."
+      },
+      {
         keywords: ["projects", "what projects", "apps", "work", "portfolio projects"],
-        answer: "Key Applications Built by Mohamed:\n\n1. Mydeen AI: Conversational artificial intelligence suite\n2. SafeCheck ML: Seasonal phishing & deceptive website detection system\n3. Feast At Night: Night food ordering & delivery PWA\n4. Peace Be Upon Him (PBUH): Islamic spiritual companion APK & web app\n5. Business Card OCR Manager & Face Biometric Authentication\n\nYou can launch and inspect all of them directly in the desktop Ubuntu Dock & File Manager!"
+        answer:
+          "Key Applications Built by Mohamed:\n\n1. Mydeen AI — [Live App](https://mydeenai.vercel.app/) | [Source](https://github.com/mohamed-mydeen/mydeen)\n2. SafeCheck ML — [Live Demo](https://seasonal-deceptive-website-detector.streamlit.app/) | [Source](https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector)\n3. Feast At Night — [Live PWA](https://mpmhub.vercel.app/) | [Source](https://github.com/mohamed-mydeen/Food-order-app)\n4. Peace Be Upon Him (PBUH) — [Live App](https://pbuh.vercel.app/)\n5. Business Card OCR & Face Authentication — [OCR Repo](https://github.com/M-Mohamed-Mydeen-Shahabudeen/Intelligent-Business-Card-Data-Extractor-and-Manager) | [OpenCV Repo](https://github.com/M-Mohamed-Mydeen-Shahabudeen/Real-time-Face-Detection-and-Authentication-System-Using-OpenCV-)"
       },
       {
         keywords: ["blog", "article", "articles", "writing", "news", "mydeenblog"],
-        answer: "Mohamed publishes in-depth engineering journals and articles on AI, full-stack systems, modern architectures, and tutorials at:\n\n🌐 [Mydeen Dev Blog & About](https://mydeenblog.vercel.app/about)"
+        answer: "Mohamed publishes engineering journals and tutorials on AI, full-stack systems, and modern web architecture:\n\n• [Mydeen Dev Blog](https://mydeenblog.vercel.app/)\n• [About Mohamed Mydeen](https://mydeenblog.vercel.app/about)"
       },
       {
         keywords: ["philosophy", "quote", "values", "faith", "motto"],
@@ -180,11 +275,12 @@ const Chatbot: React.FC = () => {
       },
       {
         keywords: ["resume", "cv", "biodata", "download resume"],
-        answer: "You can download Mohamed's verified technical resume directly here:\n\n📄 [Download Mohamed's Resume](/mohamedmydeensd.pdf)"
+        answer: "You can download Mohamed's verified technical resume directly here:\n\n📄 [Download Mohamed's Resume (PDF)](/mohamedmydeensd.pdf)"
       },
       {
-        keywords: ["contact", "email", "phone", "whatsapp", "hire", "reach", "instagram", "linkedin", "github"],
-        answer: "Get in touch directly with Mohamed:\n\n• Email: mohamedmydeen.sd@gmail.com\n• LinkedIn: linkedin.com/in/mohamed-mydeen4262\n• GitHub: github.com/mohamed-mydeen\n• Instagram: @mohamed_ukasha\n• about.me: about.me/mohamedmydeen"
+        keywords: ["contact", "email", "phone", "whatsapp", "hire", "reach", "instagram", "linkedin", "github", "socials", "social", "about.me"],
+        answer:
+          "Get in touch directly with Mohamed:\n\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• Instagram: [@mohamed_ukasha](https://instagram.com/mohamed_ukasha)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)"
       },
       {
         keywords: ["internship", "experience", "intern", "company"],
@@ -220,7 +316,7 @@ const Chatbot: React.FC = () => {
     const fallbacks = [
       "That's a thoughtful question! I know all about Mohamed's childhood turning point, role models (Prophet Muhammad ﷺ & Sundar Pichai), future visions, tech stack, and projects. Ask me about any of these!",
       "I'm here to share Mohamed's story and technical milestones! Would you like to know about his Best Student recognition, college education, or future aspirations?",
-      "Feel free to ask about Mohamed's projects like Mydeen AI, SafeCheck ML, Feast At Night, or his technical writing on mydeenblog.vercel.app!"
+      "Feel free to ask about Mohamed's projects like Mydeen AI, SafeCheck ML, Feast At Night, or his technical writing on [mydeenblog.vercel.app](https://mydeenblog.vercel.app/)!"
     ];
     return fallbacks[Math.floor(Math.random() * fallbacks.length)];
   }, [faqs]);

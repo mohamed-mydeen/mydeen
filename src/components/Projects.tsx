@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Github, FolderGit2, ChevronLeft, ChevronRight, Mail } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { ExternalLink, Github, FolderGit2, ChevronLeft, ChevronRight, Mail, BookOpen } from 'lucide-react';
 import { Magnetic } from './MotionPrimitives';
 import { STUDIO_EASE } from '../utils/motion';
 
@@ -87,19 +87,184 @@ const PROJECTS_DATA: ProjectItem[] = [
 
 const CATEGORIES = ['all', 'AI', 'Software', 'web'];
 
+interface BookPageProps {
+  project: ProjectItem;
+  index: number;
+  total: number;
+  scrollXProgress: MotionValue<number>;
+  prefersReducedMotion: boolean;
+}
+
+const BookPage: React.FC<BookPageProps> = ({
+  project,
+  index,
+  total,
+  scrollXProgress,
+  prefersReducedMotion,
+}) => {
+  const step = total > 1 ? 1 / (total - 1) : 1;
+  const center = total > 1 ? index / (total - 1) : 0;
+  const inputRange: [number, number, number] = [center - step, center, center + step];
+
+  const rotateY = useTransform(
+    scrollXProgress,
+    inputRange,
+    prefersReducedMotion || total <= 1 ? [0, 0, 0] : [18, 0, -24]
+  );
+  const scale = useTransform(
+    scrollXProgress,
+    inputRange,
+    prefersReducedMotion || total <= 1 ? [1, 1, 1] : [0.96, 1, 0.96]
+  );
+  const opacity = useTransform(
+    scrollXProgress,
+    inputRange,
+    total <= 1 ? [1, 1, 1] : [0.58, 1, 0.58]
+  );
+  const foldShadowOpacity = useTransform(
+    scrollXProgress,
+    inputRange,
+    prefersReducedMotion || total <= 1 ? [0, 0, 0] : [0.14, 0, 0.16]
+  );
+
+  return (
+    <article
+      aria-label={`Project ${index + 1} of ${total}: ${project.title}`}
+      className="w-full shrink-0 snap-center snap-always relative [perspective:1200px]"
+    >
+      <motion.div
+        style={{
+          transformOrigin: 'left center',
+          rotateY,
+          scale,
+          opacity,
+        }}
+        className="relative h-full min-h-[365px] sm:h-[345px] lg:h-[358px] p-5 sm:p-7 flex flex-col justify-between will-change-transform"
+      >
+        {/* Subtle Paper Fold / Page-Turn Shadow */}
+        <motion.div
+          aria-hidden="true"
+          style={{ opacity: foldShadowOpacity }}
+          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/25 via-transparent to-black/15 dark:from-black/50 dark:via-transparent dark:to-black/30"
+        />
+
+        <div className="relative z-10 min-w-0">
+          <div className="flex items-center justify-between gap-3 mb-2.5">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-widest opacity-60">
+              // {project.category}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono opacity-55">
+              <BookOpen size={11} />
+              <span>
+                Page {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              </span>
+            </span>
+          </div>
+
+          <h3 className="text-xl sm:text-2xl font-bold font-['Space_Grotesk'] tracking-tight text-[#181818] dark:text-[#f2efe9] mb-2.5 line-clamp-2 min-h-[3.25rem]">
+            {project.title}
+          </h3>
+
+          <p className="text-xs sm:text-sm leading-relaxed opacity-85 mb-4 line-clamp-4 min-h-[5rem]">
+            {project.description}
+          </p>
+
+          <div className="space-y-1.5">
+            <p className="text-[10px] font-mono font-bold uppercase tracking-widest opacity-55">
+              Stack
+            </p>
+            <div className="flex flex-wrap gap-1.5 content-start min-h-[3.75rem]">
+              {project.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2.5 py-1 rounded-md bg-[#E8D2B5]/80 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono font-medium text-[#181818]/85 dark:text-[#f2efe9]/85"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Page Actions */}
+        <div className="relative z-10 pt-3 flex flex-wrap items-center gap-2.5">
+          {project.demo && (
+            <Magnetic strength={0.18}>
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold hover:opacity-90 transition-opacity shadow-sm"
+              >
+                <ExternalLink size={13} />
+                <span>Live Demo</span>
+              </a>
+            </Magnetic>
+          )}
+          {project.github ? (
+            <Magnetic strength={0.18}>
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/15 dark:border-white/15 text-xs font-semibold transition-colors"
+              >
+                <Github size={13} />
+                <span>Source Code</span>
+              </a>
+            </Magnetic>
+          ) : (
+            <Magnetic strength={0.18}>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold hover:opacity-90 transition-opacity shadow-sm"
+              >
+                <Mail size={13} />
+                <span>Contact for Repo</span>
+              </a>
+            </Magnetic>
+          )}
+        </div>
+      </motion.div>
+    </article>
+  );
+};
+
 const Projects: React.FC<ProjectsProps> = ({ limit }) => {
+  const prefersReducedMotion = !!useReducedMotion();
   const projectsRef = useRef<HTMLElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
+  const bookScrollRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const peekRafRef = useRef<number | null>(null);
+  const hasPeekedRef = useRef(false);
+  const userInteractedRef = useRef(false);
+  const dragStateRef = useRef<{ active: boolean; startX: number; startScrollLeft: number }>({
+    active: false,
+    startX: 0,
+    startScrollLeft: 0,
+  });
+
   const [isVisible, setIsVisible] = useState(!limit);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPeeking, setIsPeeking] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const { scrollXProgress } = useScroll({ container: bookScrollRef });
+
+  const cancelPeek = useCallback(() => {
+    userInteractedRef.current = true;
+    if (peekRafRef.current !== null) {
+      cancelAnimationFrame(peekRafRef.current);
+      peekRafRef.current = null;
+    }
+    setIsPeeking(false);
+  }, []);
 
   useEffect(() => {
-    if (!limit) {
-      setIsVisible(true);
-      return;
-    }
+    const node = projectsRef.current;
+    if (!node) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -107,20 +272,12 @@ const Projects: React.FC<ProjectsProps> = ({ limit }) => {
           setIsVisible(true);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.2 }
     );
 
-    const node = projectsRef.current;
-    if (node) {
-      observer.observe(node);
-    }
-
-    return () => {
-      if (node) {
-        observer.unobserve(node);
-      }
-    };
-  }, [limit]);
+    observer.observe(node);
+    return () => observer.unobserve(node);
+  }, []);
 
   const filteredProjects =
     selectedCategory === 'all'
@@ -128,22 +285,174 @@ const Projects: React.FC<ProjectsProps> = ({ limit }) => {
       : PROJECTS_DATA.filter((p) => p.category.toLowerCase() === selectedCategory.toLowerCase());
 
   const safeIndex = activeIndex < filteredProjects.length ? activeIndex : 0;
-  const activeProject = filteredProjects[safeIndex] || filteredProjects[0];
+
+  // Initial subtle light scroll-peek when entering Projects for the first time
+  useEffect(() => {
+    if (!isVisible || hasPeekedRef.current || prefersReducedMotion || filteredProjects.length < 2) {
+      return;
+    }
+
+    hasPeekedRef.current = true;
+    const startTimeout = window.setTimeout(() => {
+      if (userInteractedRef.current) return;
+      const bookEl = bookScrollRef.current;
+      const listEl = listRef.current;
+      if (!bookEl) return;
+
+      setIsPeeking(true);
+      const bookStartLeft = bookEl.scrollLeft;
+      const listStartLeft = listEl ? listEl.scrollLeft : 0;
+      const canScrollListX = !!listEl && listEl.scrollWidth > listEl.clientWidth;
+      const peekDistanceBook = Math.min(52, Math.max(28, bookEl.clientWidth * 0.14));
+      const peekDistanceList = canScrollListX ? 38 : 0;
+      const duration = 950;
+      let startTime: number | null = null;
+
+      const step = (ts: number) => {
+        if (userInteractedRef.current) {
+          setIsPeeking(false);
+          peekRafRef.current = null;
+          return;
+        }
+        if (startTime === null) startTime = ts;
+        const t = Math.min(1, (ts - startTime) / duration);
+        // Gentle bell curve: peeks out and settles cleanly back to Page 01
+        const bell = Math.sin(Math.PI * t);
+        const easedBell = Math.pow(bell, 1.35);
+
+        bookEl.scrollLeft = bookStartLeft + peekDistanceBook * easedBell;
+        if (listEl && canScrollListX) {
+          listEl.scrollLeft = listStartLeft + peekDistanceList * easedBell;
+        }
+
+        if (t < 1) {
+          peekRafRef.current = requestAnimationFrame(step);
+        } else {
+          bookEl.scrollLeft = bookStartLeft;
+          if (listEl && canScrollListX) {
+            listEl.scrollLeft = listStartLeft;
+          }
+          peekRafRef.current = null;
+          setIsPeeking(false);
+        }
+      };
+
+      peekRafRef.current = requestAnimationFrame(step);
+    }, 420);
+
+    return () => {
+      window.clearTimeout(startTimeout);
+      if (peekRafRef.current !== null) {
+        cancelAnimationFrame(peekRafRef.current);
+        peekRafRef.current = null;
+      }
+    };
+  }, [isVisible, prefersReducedMotion, filteredProjects.length]);
+
+  const scrollBookToIndex = useCallback((index: number, behavior: ScrollBehavior = 'smooth') => {
+    cancelPeek();
+    setActiveIndex(index);
+    const el = bookScrollRef.current;
+    if (!el) return;
+    el.scrollTo({ left: index * el.clientWidth, behavior });
+  }, [cancelPeek]);
 
   const handleCategoryChange = (category: string) => {
+    cancelPeek();
     setSelectedCategory(category);
     setActiveIndex(0);
+    if (bookScrollRef.current) {
+      bookScrollRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    }
   };
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + filteredProjects.length) % filteredProjects.length);
+    const targetIdx = (safeIndex - 1 + filteredProjects.length) % filteredProjects.length;
+    scrollBookToIndex(targetIdx);
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % filteredProjects.length);
+    const targetIdx = (safeIndex + 1) % filteredProjects.length;
+    scrollBookToIndex(targetIdx);
+  };
+
+  const handleBookScroll = () => {
+    if (isPeeking) return;
+    const el = bookScrollRef.current;
+    if (!el || el.clientWidth <= 0) return;
+    const approx = el.scrollLeft / el.clientWidth;
+    const nextIdx = Math.max(0, Math.min(filteredProjects.length - 1, Math.round(approx)));
+    if (nextIdx !== activeIndex) {
+      setActiveIndex(nextIdx);
+    }
+  };
+
+  // Mouse drag support for desktop/responsive book turning
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    if ((e.target as HTMLElement).closest('a, button')) return;
+    const el = bookScrollRef.current;
+    if (!el) return;
+
+    cancelPeek();
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startScrollLeft: el.scrollLeft,
+    };
+    setIsDragging(true);
   };
 
   useEffect(() => {
+    const handleWindowMouseMove = (e: MouseEvent) => {
+      if (!dragStateRef.current.active) return;
+      const el = bookScrollRef.current;
+      if (!el) return;
+      const deltaX = dragStateRef.current.startX - e.clientX;
+      el.scrollLeft = dragStateRef.current.startScrollLeft + deltaX;
+    };
+
+    const handleWindowMouseUp = (e: MouseEvent) => {
+      if (!dragStateRef.current.active) return;
+      const el = bookScrollRef.current;
+      const deltaX = dragStateRef.current.startX - e.clientX;
+      dragStateRef.current.active = false;
+      setIsDragging(false);
+
+      if (!el || el.clientWidth <= 0) return;
+      const width = el.clientWidth;
+      const startPage = Math.round(dragStateRef.current.startScrollLeft / width);
+      let targetPage = Math.round(el.scrollLeft / width);
+      if (Math.abs(deltaX) > 36 && targetPage === startPage) {
+        targetPage = deltaX > 0 ? startPage + 1 : startPage - 1;
+      }
+      targetPage = Math.max(0, Math.min(filteredProjects.length - 1, targetPage));
+      el.scrollTo({ left: targetPage * width, behavior: 'smooth' });
+      setActiveIndex(targetPage);
+    };
+
+    window.addEventListener('mousemove', handleWindowMouseMove);
+    window.addEventListener('mouseup', handleWindowMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', handleWindowMouseMove);
+      window.removeEventListener('mouseup', handleWindowMouseUp);
+    };
+  }, [filteredProjects.length]);
+
+  // Keep active page aligned cleanly on viewport resize
+  useEffect(() => {
+    const handleResize = () => {
+      const el = bookScrollRef.current;
+      if (!el) return;
+      el.scrollTo({ left: safeIndex * el.clientWidth, behavior: 'auto' });
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [safeIndex]);
+
+  // Center the active index button in Project Index strip
+  useEffect(() => {
+    if (isPeeking) return;
     const container = listRef.current;
     const activeEl = itemRefs.current[safeIndex];
     if (!container || !activeEl) return;
@@ -156,7 +465,7 @@ const Projects: React.FC<ProjectsProps> = ({ limit }) => {
       const targetTop = activeEl.offsetTop - container.clientHeight / 2 + activeEl.clientHeight / 2;
       container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
     }
-  }, [safeIndex, selectedCategory]);
+  }, [safeIndex, selectedCategory, isPeeking]);
 
   return (
     <section
@@ -181,7 +490,7 @@ const Projects: React.FC<ProjectsProps> = ({ limit }) => {
                 Featured Projects
               </h2>
               <p className="text-xs sm:text-sm opacity-80 mt-1 max-w-xl font-normal">
-                Explore individual builds in the workspace below—spanning AI systems, full-stack web apps, and software tools.
+                Flip through builds like an engineering notebook—swipe, scroll, or pick a chapter below.
               </p>
             </div>
 
@@ -214,7 +523,7 @@ const Projects: React.FC<ProjectsProps> = ({ limit }) => {
             </div>
           </div>
 
-          {/* ─── OS SPLIT-PANE PROJECT WORKSPACE ─────────────────────────────────── */}
+          {/* ─── OS SPLIT-PANE BOOK WORKSPACE ─────────────────────────────────── */}
           <div className="rounded-2xl bg-[#dbc3a4]/65 dark:bg-[#1a1a1a] border border-black/15 dark:border-white/10 shadow-2xl overflow-hidden backdrop-blur-md">
             {/* Window Title Bar */}
             <div className="h-9 sm:h-10 bg-[#181818] dark:bg-[#101010] text-[#E8D2B5] dark:text-[#f2efe9] border-b border-black/15 dark:border-white/10 px-4 sm:px-5 flex items-center justify-between">
@@ -223,7 +532,7 @@ const Projects: React.FC<ProjectsProps> = ({ limit }) => {
                 <span className="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block" />
                 <span className="w-3 h-3 rounded-full bg-[#27c93f] inline-block" />
                 <span className="ml-3 text-xs font-mono font-semibold opacity-80 hidden sm:inline">
-                  ~/projects/workspace
+                  ~/projects/notebook
                 </span>
               </div>
 
@@ -234,19 +543,24 @@ const Projects: React.FC<ProjectsProps> = ({ limit }) => {
               </div>
             </div>
 
-            {/* Split-Pane Grid */}
+            {/* Split-Pane Book Spread */}
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Left Pane: Project Explorer List (horizontal strip on mobile, full list on desktop) */}
-              <div className="lg:col-span-5 min-w-0 border-b lg:border-b-0 lg:border-r border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-black/20 p-3 sm:p-4 lg:h-[415px] flex flex-col justify-center">
+              {/* Left Page / Index */}
+              <div className="lg:col-span-5 min-w-0 border-b lg:border-b-0 lg:border-r border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-black/20 p-3 sm:p-4 lg:h-[420px] flex flex-col justify-center">
                 <div className="flex items-center justify-between gap-2 px-1.5 pb-2 shrink-0">
                   <p className="text-[10px] font-mono font-bold uppercase tracking-widest opacity-55">
                     Project Index
                   </p>
                   <span className="text-[10px] font-mono opacity-55 truncate">
-                    <span className="hidden sm:inline">Click a project or use </span>‹ ›
+                    Scroll / swipe pages ‹ ›
                   </span>
                 </div>
-                <div ref={listRef} className="relative w-full min-w-0 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div
+                  ref={listRef}
+                  onTouchStart={cancelPeek}
+                  onWheel={cancelPeek}
+                  className="relative w-full min-w-0 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
                   {filteredProjects.map((project, idx) => {
                     const isActive = idx === safeIndex;
                     return (
@@ -254,7 +568,7 @@ const Projects: React.FC<ProjectsProps> = ({ limit }) => {
                         key={project.title}
                         ref={(el) => { itemRefs.current[idx] = el; }}
                         type="button"
-                        onClick={() => setActiveIndex(idx)}
+                        onClick={() => scrollBookToIndex(idx)}
                         className={`shrink-0 lg:shrink lg:w-full text-left px-3 py-2 rounded-xl transition-all duration-200 flex items-center justify-between gap-2.5 cursor-pointer border ${
                           isActive
                             ? 'bg-[#181818] text-[#E8D2B5] border-[#181818] dark:bg-[#E8D2B5] dark:text-[#181818] dark:border-[#E8D2B5] shadow-sm'
@@ -284,115 +598,91 @@ const Projects: React.FC<ProjectsProps> = ({ limit }) => {
                 </div>
               </div>
 
-              {/* Right Pane: Active Project Inspector (fixed equal height across all projects) */}
-              {activeProject && (
-                <div className="lg:col-span-7 min-w-0 p-5 sm:p-8 flex flex-col justify-between min-h-[430px] sm:h-[400px] lg:h-[415px] overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeProject.title}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.25, ease: STUDIO_EASE }}
-                      className="min-w-0"
+              {/* Right Page: Scroll-Snap 3D Turning Book Viewport */}
+              <div className="lg:col-span-7 min-w-0 relative flex flex-col justify-between bg-transparent lg:h-[420px]">
+                {/* Book Spine Gutter Shadow on Left Edge */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-black/[0.07] via-black/[0.02] to-transparent dark:from-black/35 dark:via-black/10 dark:to-transparent z-20"
+                />
+
+                {/* Stacked Paper Edge Hint on Right */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-2 right-0 w-1.5 bg-gradient-to-l from-black/[0.08] to-transparent dark:from-white/[0.07] z-20"
+                />
+
+                {/* Horizontal Scrollable Book Pages Container */}
+                <div
+                  ref={bookScrollRef}
+                  onScroll={handleBookScroll}
+                  onTouchStart={cancelPeek}
+                  onWheel={cancelPeek}
+                  onMouseDown={handleMouseDown}
+                  style={{
+                    scrollSnapType: isPeeking || isDragging ? 'none' : 'x mandatory',
+                  }}
+                  className={`relative w-full min-w-0 flex overflow-x-auto touch-pan-x touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+                    isDragging ? 'cursor-grabbing select-none' : 'cursor-grab'
+                  }`}
+                >
+                  {filteredProjects.map((project, idx) => (
+                    <BookPage
+                      key={project.title}
+                      project={project}
+                      index={idx}
+                      total={filteredProjects.length}
+                      scrollXProgress={scrollXProgress}
+                      prefersReducedMotion={prefersReducedMotion}
+                    />
+                  ))}
+                </div>
+
+                {/* Book Folio Footer: Page Dots & Turn Controls */}
+                <div className="px-5 sm:px-7 py-3.5 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3 bg-black/[0.02] dark:bg-white/[0.02]">
+                  {/* Interactive Chapter Page Dots */}
+                  <div className="flex items-center gap-1.5 overflow-hidden" aria-label="Book pages">
+                    {filteredProjects.map((project, idx) => {
+                      const isCurrent = idx === safeIndex;
+                      return (
+                        <button
+                          key={project.title}
+                          type="button"
+                          onClick={() => scrollBookToIndex(idx)}
+                          aria-label={`Turn to page ${idx + 1}: ${project.title}`}
+                          className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                            isCurrent
+                              ? 'w-6 bg-[#181818] dark:bg-[#E8D2B5]'
+                              : 'w-1.5 bg-[#181818]/25 dark:bg-white/25 hover:bg-[#181818]/50 dark:hover:bg-white/50'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 font-mono text-xs shrink-0">
+                    <span className="hidden sm:inline text-[11px] opacity-55 mr-1">
+                      Swipe or turn
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      aria-label="Previous project"
+                      className="p-2 rounded-lg border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
                     >
-                      <div className="flex items-center justify-between gap-3 mb-2.5">
-                        <span className="text-[11px] font-mono font-bold uppercase tracking-widest opacity-60">
-                          // {activeProject.category}
-                        </span>
-                        <span className="text-[11px] font-mono opacity-50">
-                          Build #{String(safeIndex + 1).padStart(2, '0')}
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl sm:text-2xl font-bold font-['Space_Grotesk'] tracking-tight text-[#181818] dark:text-[#f2efe9] mb-2.5 line-clamp-2 min-h-[3.5rem]">
-                        {activeProject.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm leading-relaxed opacity-85 mb-4 line-clamp-4 min-h-[5.25rem]">
-                        {activeProject.description}
-                      </p>
-
-                      <div className="space-y-2">
-                        <p className="text-[10px] font-mono font-bold uppercase tracking-widest opacity-55">
-                          Stack
-                        </p>
-                        <div className="flex flex-wrap gap-1.5 content-start min-h-[4.25rem]">
-                          {activeProject.technologies.map((tech) => (
-                            <span
-                              key={tech}
-                              className="px-2.5 py-1 rounded-md bg-[#E8D2B5]/80 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono font-medium text-[#181818]/85 dark:text-[#f2efe9]/85"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-
-                  {/* Bottom Actions & Prev/Next Controls */}
-                  <div className="pt-5 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      {activeProject.demo && (
-                        <Magnetic strength={0.18}>
-                          <a
-                            href={activeProject.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold hover:opacity-90 transition-opacity shadow-sm"
-                          >
-                            <ExternalLink size={13} />
-                            <span>Live Demo</span>
-                          </a>
-                        </Magnetic>
-                      )}
-                      {activeProject.github ? (
-                        <Magnetic strength={0.18}>
-                          <a
-                            href={activeProject.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/15 dark:border-white/15 text-xs font-semibold transition-colors"
-                          >
-                            <Github size={13} />
-                            <span>Source Code</span>
-                          </a>
-                        </Magnetic>
-                      ) : (
-                        <Magnetic strength={0.18}>
-                          <a
-                            href="#contact"
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold hover:opacity-90 transition-opacity shadow-sm"
-                          >
-                            <Mail size={13} />
-                            <span>Contact for Repo</span>
-                          </a>
-                        </Magnetic>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-1.5 font-mono text-xs">
-                      <button
-                        type="button"
-                        onClick={handlePrev}
-                        aria-label="Previous project"
-                        className="p-2 rounded-lg border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
-                      >
-                        <ChevronLeft size={14} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleNext}
-                        aria-label="Next project"
-                        className="p-2 rounded-lg border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
-                      >
-                        <ChevronRight size={14} />
-                      </button>
-                    </div>
+                      <ChevronLeft size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      aria-label="Next project"
+                      className="p-2 rounded-lg border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                    >
+                      <ChevronRight size={14} />
+                    </button>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </div>

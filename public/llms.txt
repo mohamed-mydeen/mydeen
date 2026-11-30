@@ -1,0 +1,25 @@
+# Mohamed Mydeen Shahabudeen M (Ukasha) — Full Stack Developer Portfolio
+
+> Official developer portfolio of Mohamed Mydeen Shahabudeen M (preferred display name: Mohamed Mydeen (Ukasha)), a Full Stack Developer and B.Tech Computer Science and Business Systems student at Francis Xavier Engineering College (expected graduation: 2027).
+
+## Identity & Education
+- **Name:** Mohamed Mydeen Shahabudeen M
+- **Preferred Display Name:** Mohamed Mydeen (Ukasha)
+- **Role:** Full Stack Developer
+- **Degree:** B.Tech in Computer Science and Business Systems (CSBS)
+- **Institution:** Francis Xavier Engineering College (FXEC), Tirunelveli, Tamil Nadu, India
+- **Expected Graduation:** 2027
+- **Honors:** Best Student of the Year (2022–2023)
+
+## Key Links
+- [Official Portfolio](https://mydeen.vercel.app/): Projects, internships, education, skills, and contact.
+- [Official Blog](https://mydeenblog.vercel.app/): Technical articles and engineering journal.
+- [Official Biography](https://mydeenblog.vercel.app/about): Full biography, academic background, and achievements.
+- [Extended Portfolio Summary](https://mydeen.vercel.app/llms-full.txt): Detailed public list of internships, projects, skills, and certifications.
+
+## Verified Profiles
+- GitHub: https://github.com/mohamed-mydeen
+- LinkedIn: https://linkedin.com/in/mohamed-mydeen4262
+- Instagram: https://instagram.com/mohamed_ukasha
+- about.me: https://about.me/mohamedmydeen
+- Contact Email: mohamedmydeen.sd@gmail.com

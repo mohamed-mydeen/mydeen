@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Menu, X, ExternalLink } from 'lucide-react';
+import { STUDIO_EASE } from '../utils/motion';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -52,14 +54,14 @@ const Navbar: React.FC = () => {
 
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'translate-y-0 opacity-100 bg-[#E8D2B5]/90 dark:bg-[#141414]/90 backdrop-blur-md shadow-sm border-b border-[#A5A79B]/20 dark:border-white/10 py-3'
           : 'translate-y-0 opacity-100 bg-[#E8D2B5]/80 dark:bg-[#141414]/80 backdrop-blur-md py-3 lg:-translate-y-full lg:opacity-0 lg:pointer-events-none'
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between relative">
+        <div className="flex items-center justify-between gap-2 min-w-0 relative">
           {/* Clean Logo - Hides on mobile when menu opens */}
           <button 
             onClick={() => scrollToSection('#home')}
@@ -77,19 +79,29 @@ const Navbar: React.FC = () => {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <button
-                key={link.name}
-                onClick={() => scrollToSection(link.href)}
-                className={`text-sm font-medium transition-colors hover:text-[#A5A79B] dark:hover:text-[#E8D2B5] ${
-                  activeSection === link.id 
-                    ? 'text-[#181818] dark:text-[#E8D2B5] font-semibold underline decoration-[#A5A79B] underline-offset-4' 
-                    : 'text-[#181818]/70 dark:text-slate-300'
-                }`}
-              >
-                {link.name}
-              </button>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <button
+                  key={link.name}
+                  onClick={() => scrollToSection(link.href)}
+                  className={`relative py-1 text-sm font-medium transition-colors hover:text-[#A5A79B] dark:hover:text-[#E8D2B5] ${
+                    isActive
+                      ? 'text-[#181818] dark:text-[#E8D2B5] font-semibold'
+                      : 'text-[#181818]/70 dark:text-slate-300'
+                  }`}
+                >
+                  <span>{link.name}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="navActiveIndicator"
+                      transition={{ duration: 0.35, ease: STUDIO_EASE }}
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#A5A79B] dark:bg-[#E8D2B5] rounded-full"
+                    />
+                  )}
+                </button>
+              );
+            })}
             <a
               href="https://mydeenblog.vercel.app/about"
               target="_blank"
@@ -102,9 +114,10 @@ const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile Sliding Nav (Horizontal within navbar) */}
-          <div 
-            className={`md:hidden flex items-center overflow-x-auto whitespace-nowrap transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] scrollbar-none ${
-              isOpen ? 'flex-1 translate-x-0 mr-4' : 'w-0 -translate-x-8 overflow-hidden'
+          <div
+            aria-hidden={!isOpen}
+            className={`md:hidden flex items-center overflow-x-auto whitespace-nowrap transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] scrollbar-none ${
+              isOpen ? 'flex-1 min-w-0 opacity-100 mr-2' : 'w-0 max-w-0 opacity-0 pointer-events-none overflow-hidden'
             }`}
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
@@ -115,14 +128,14 @@ const Navbar: React.FC = () => {
               <button
                 key={link.name}
                 onClick={() => scrollToSection(link.href)}
-                className={`text-sm font-medium px-3 py-1 transition-all duration-500 ease-out transform ${
-                  isOpen ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
+                className={`shrink-0 text-sm font-medium px-2.5 py-1 transition-all duration-300 ease-out transform ${
+                  isOpen ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
                 } ${
                   activeSection === link.id
                     ? 'text-[#181818] dark:text-[#E8D2B5] font-semibold'
                     : 'text-[#181818]/75 dark:text-slate-300 hover:text-[#A5A79B]'
                 }`}
-                style={{ transitionDelay: isOpen ? `${idx * 150}ms` : '0ms' }}
+                style={{ transitionDelay: isOpen ? `${idx * 60}ms` : '0ms' }}
               >
                 {link.name}
               </button>

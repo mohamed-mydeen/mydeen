@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { 
   BookOpen, 
   Briefcase, 
@@ -131,9 +132,9 @@ export const Education: React.FC = () => {
   return (
     <section
       id="education"
-      className="relative w-full bg-[#E8D2B5] dark:bg-[#141414] text-[#181818] dark:text-[#f2efe9] transition-colors duration-200 border-t border-[#A5A79B]/20 dark:border-white/10 lg:min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden flex flex-col justify-center py-16 lg:py-0 px-4 sm:px-6 lg:px-8 xl:px-12 scroll-mt-0 select-none"
+      className="relative w-full bg-[#E8D2B5] dark:bg-[#141414] text-[#181818] dark:text-[#f2efe9] transition-colors duration-200 border-t border-[#A5A79B]/20 dark:border-white/10 lg:min-h-screen flex flex-col justify-center py-16 lg:py-20 px-4 sm:px-6 lg:px-8 xl:px-12 scroll-mt-0 select-none overflow-x-clip"
     >
-      <div className="container mx-auto max-w-6xl xl:max-w-7xl w-full flex flex-col justify-center lg:h-full lg:pt-14 lg:pb-6 relative z-10">
+      <div className="container mx-auto max-w-6xl xl:max-w-7xl w-full flex flex-col justify-center relative z-10">
         
         {/* Section Header — Clean Left-Aligned Hierarchy Matching About Section */}
         <div className="mb-3 lg:mb-4 text-left shrink-0 flex flex-col sm:flex-row sm:items-end justify-between gap-3" data-reveal>
@@ -167,14 +168,14 @@ export const Education: React.FC = () => {
               className="px-3 py-1.5 rounded-lg border border-[#A5A79B]/40 text-[#181818] dark:text-[#E8D2B5] bg-[#A5A79B]/20 hover:bg-[#A5A79B]/30 font-semibold cursor-pointer flex items-center gap-1.5"
             >
               <Award size={12} className="text-[#A5A79B]" />
-              <span>5 Verified Credentials</span>
+              <span>5 Certifications</span>
             </button>
           </div>
         </div>
 
         {/* ─── REALISTIC EXPANSIVE HARDCOVER BOOK SPREAD ─────────────────────────── */}
         <div 
-          className="relative rounded-3xl bg-[#A5A79B]/30 dark:bg-[#161616] p-3 sm:p-4 border border-[#A5A79B]/40 dark:border-white/15 shadow-2xl lg:overflow-hidden flex flex-col shrink lg:min-h-0 lg:h-[580px] xl:h-[630px]"
+          className="relative rounded-3xl bg-[#A5A79B]/30 dark:bg-[#161616] p-3 sm:p-4 border border-[#A5A79B]/40 dark:border-white/15 shadow-2xl flex flex-col lg:min-h-[580px] xl:min-h-[620px]"
           data-reveal
         >
           {/* Hanging Ribbon Bookmark (Top Right Edge) */}
@@ -195,7 +196,7 @@ export const Education: React.FC = () => {
             {/* =========================================================================
                 LEFT PAGE: COMPLETE PROFESSIONAL EXPERIENCE (ALL 4 INTERNSHIPS)
                 ========================================================================= */}
-            <div className="p-5 sm:p-6 lg:p-7 xl:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-black/10 dark:border-white/10 relative lg:overflow-hidden flex-1 lg:min-h-0">
+            <div className="min-w-0 p-5 sm:p-6 lg:p-7 xl:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-black/10 dark:border-white/10 relative flex-1">
               
               {/* Running Page Header */}
               <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/10 dark:border-white/10 shrink-0">
@@ -279,7 +280,7 @@ export const Education: React.FC = () => {
             {/* =========================================================================
                 RIGHT PAGE: ACADEMIC DEGREES + VERIFIED CREDENTIALS
                 ========================================================================= */}
-            <div className="p-5 sm:p-6 lg:p-7 xl:p-8 flex flex-col justify-between relative lg:overflow-hidden flex-1 lg:min-h-0">
+            <div className="min-w-0 p-5 sm:p-6 lg:p-7 xl:p-8 flex flex-col justify-between relative flex-1">
               
               {/* Running Page Header */}
               <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/10 dark:border-white/10 shrink-0">
@@ -327,10 +328,10 @@ export const Education: React.FC = () => {
                     </p>
 
                     {item.honors && (
-                      <div className="mt-2.5 p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] font-medium text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                        <Award size={14} className="text-amber-500 shrink-0" />
-                        <span>{item.honors}</span>
-                      </div>
+                      <p className="mt-2.5 pl-3 border-l-2 border-[#181818]/25 dark:border-[#E8D2B5]/35 text-[11px] font-medium text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed">
+                        <span className="font-mono font-bold uppercase tracking-wider text-[10px] mr-1.5 opacity-70">Honor:</span>
+                        {item.honors}
+                      </p>
                     )}
                   </div>
                 ))}
@@ -380,9 +381,9 @@ export const Education: React.FC = () => {
                 <span className="opacity-60">Academic &amp; Skill Validations</span>
                 <button
                   onClick={() => setShowCertsModal(true)}
-                  className="font-bold text-[#A5A79B] dark:text-[#E8D2B5] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="font-bold text-[#181818]/80 dark:text-[#E8D2B5] hover:underline flex items-center gap-1 cursor-pointer"
                 >
-                  <span>View Verified Badges Modal</span>
+                  <span>View All Certifications</span>
                   <ExternalLink size={12} />
                 </button>
               </div>
@@ -404,67 +405,73 @@ export const Education: React.FC = () => {
       </div>
 
       {/* ─── FULL CREDENTIALS MODAL ────────────────────────────────────────────── */}
-      {showCertsModal && (
-        <div 
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md select-none" 
-          onClick={() => setShowCertsModal(false)}
-        >
-          <div 
-            className="bg-[#E8D2B5] dark:bg-[#1a1a1a] border border-[#A5A79B]/30 dark:border-white/15 w-full max-w-lg rounded-2xl shadow-2xl relative flex flex-col overflow-hidden" 
-            onClick={e => e.stopPropagation()}
+      <AnimatePresence>
+        {showCertsModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md select-none"
+            onClick={() => setShowCertsModal(false)}
           >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+              className="bg-[#E8D2B5] dark:bg-[#1a1a1a] border border-[#A5A79B]/30 dark:border-white/15 w-full max-w-lg rounded-2xl shadow-2xl relative flex flex-col overflow-hidden"
+              onClick={e => e.stopPropagation()}
+            >
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-[#A5A79B]/20 dark:border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#A5A79B]/20 flex items-center justify-center text-[#181818] dark:text-[#E8D2B5] border border-[#A5A79B]/30">
-                  <Award size={16} />
-                </div>
-                <div className="text-left">
-                  <h4 className="text-sm font-bold text-[#181818] dark:text-[#f2efe9] font-['Space_Grotesk'] leading-none">
-                    Verified Technical Credentials
-                  </h4>
-                  <p className="text-[10px] text-black/60 dark:text-white/60 font-mono mt-1">
-                    5 Specializations Validated
-                  </p>
-                </div>
+            <div className="px-6 py-4 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
+              <div className="text-left">
+                <h4 className="text-base font-bold text-[#181818] dark:text-[#f2efe9] font-['Space_Grotesk'] leading-tight">
+                  Certifications
+                </h4>
+                <p className="text-[11px] text-[#181818]/60 dark:text-white/60 font-mono mt-0.5">
+                  Completed coursework &amp; technical assessments
+                </p>
               </div>
               <button 
                 onClick={() => setShowCertsModal(false)}
-                className="p-1.5 opacity-60 hover:opacity-100 rounded-lg transition-colors cursor-pointer text-[#181818] dark:text-[#f2efe9]"
+                aria-label="Close certifications modal"
+                className="p-1.5 opacity-60 hover:opacity-100 rounded-lg transition-opacity cursor-pointer text-[#181818] dark:text-[#f2efe9]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             
-            {/* Modal Body */}
-            <div className="p-5 space-y-3 max-h-[70vh] overflow-y-auto">
+            {/* Modal Body — Clean Editorial List */}
+            <div className="px-6 py-2 divide-y divide-black/10 dark:divide-white/10 max-h-[70vh] overflow-y-auto">
               {CERTIFICATIONS.map((cert, i) => (
                 <div 
                   key={i}
-                  className="p-4 rounded-xl bg-[#A5A79B]/20 dark:bg-[#252525] border border-[#A5A79B]/30 dark:border-white/10 flex items-center justify-between gap-4 transition-all hover:border-[#A5A79B]/60 dark:hover:border-white/20"
+                  className="py-3.5 flex items-baseline justify-between gap-4 text-left"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#A5A79B]/20 text-[#181818] dark:text-[#E8D2B5] flex items-center justify-center shrink-0 border border-[#A5A79B]/30">
-                      <Award size={15} />
-                    </div>
-                    <div>
-                      <p className="text-xs sm:text-sm font-bold text-[#181818] dark:text-[#f2efe9]">
+                  <div className="flex items-baseline gap-3 min-w-0">
+                    <span className="text-[11px] font-mono text-[#181818]/45 dark:text-white/40 shrink-0">
+                      0{i + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#181818] dark:text-[#f2efe9] leading-snug">
                         {cert.name}
                       </p>
-                      <p className="text-[11px] font-mono text-black/60 dark:text-white/60 mt-0.5">
+                      <p className="text-xs font-mono text-[#181818]/60 dark:text-white/60 mt-0.5">
                         {cert.issuer}
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded shrink-0">
-                    {cert.detail}
+                  <span className="font-mono text-[11px] text-[#181818]/75 dark:text-[#E8D2B5] shrink-0">
+                    {cert.detail === 'Verified' ? 'Completed' : cert.detail}
                   </span>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

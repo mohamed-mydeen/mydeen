@@ -1,18 +1,19 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { 
   Github, 
   Linkedin, 
   Mail, 
-  MessageCircle, 
   Download, 
-  BookOpen, 
-  ExternalLink 
+  BookOpen 
 } from 'lucide-react';
 import { ThemeContext } from '../context/ThemeContext';
 import { UbuntuFileManager } from './UbuntuFileManager';
 import UbuntuToolsManager from './UbuntuToolsManager';
 import UbuntuAppsManager from './UbuntuAppsManager';
 import UbuntuBottomDock from './UbuntuBottomDock';
+import { MaskedLine, Magnetic } from './MotionPrimitives';
+import { STUDIO_EASE } from '../utils/motion';
 import { projectsData } from '../data/projectsData';
 
 const ROLES = [
@@ -71,6 +72,13 @@ const ContrastIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' 
 
 const Hero: React.FC = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const watermarkX = useTransform(scrollYProgress, [0, 1], [0, -28]);
   
   // Desktop state
   const [visitorName, setVisitorName] = useState('');
@@ -152,6 +160,7 @@ const Hero: React.FC = () => {
   return (
     <section
       id="home"
+      ref={heroRef}
       className="relative min-h-screen w-full overflow-hidden bg-[#E8D2B5] dark:bg-[#141414] text-[#181818] dark:text-[#f2efe9] transition-colors duration-500 flex flex-col justify-between select-none"
     >
       
@@ -161,7 +170,12 @@ const Hero: React.FC = () => {
       <div className="hidden lg:flex flex-col justify-between min-h-screen w-full p-8 lg:p-12 relative">
         
         {/* Desktop Top Bar */}
-        <header className="relative z-20 flex items-center justify-between w-full">
+        <motion.header
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: STUDIO_EASE }}
+          className="relative z-20 flex items-center justify-between w-full"
+        >
           {/* Brand Name */}
           <div className="flex items-center gap-1">
             <span className="font-['Space_Grotesk'] font-bold text-2xl tracking-tight">
@@ -212,81 +226,109 @@ const Hero: React.FC = () => {
               </a>
             </div>
           </div>
-        </header>
+        </motion.header>
 
-        {/* Giant Outline Watermark Background */}
-        <div
-          className="absolute inset-x-0 bottom-12 pointer-events-none select-none flex justify-center overflow-hidden z-0"
+        {/* Giant Outline Watermark Background with Subtle Scroll Parallax */}
+        <motion.div
+          style={{ y: watermarkY, x: watermarkX }}
+          className="absolute inset-x-0 bottom-12 pointer-events-none select-none flex justify-center overflow-hidden z-0 will-change-transform"
           aria-hidden="true"
         >
-          <span
-            className="font-['Space_Grotesk'] font-bold text-[24vw] leading-none tracking-tighter opacity-[0.07] dark:opacity-[0.05] whitespace-nowrap"
+          <motion.span
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 0.07, scale: 1 }}
+            transition={{ duration: 1.1, delay: 0.25, ease: STUDIO_EASE }}
+            className="font-['Space_Grotesk'] font-bold text-[24vw] leading-none tracking-tighter dark:opacity-[0.05] whitespace-nowrap"
             style={{
               WebkitTextStroke: '2px currentColor',
               color: 'transparent',
             }}
           >
             mydeen
-          </span>
-        </div>
+          </motion.span>
+        </motion.div>
 
         {/* Desktop Main Content Area */}
         <div className="relative z-10 flex-1 flex items-center justify-center w-full my-auto py-12">
           
           {/* Left Desktop Folders & Apps Dock (Positioned on the Left) */}
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 flex flex-col items-center gap-7 xl:gap-8 z-20">
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.35, ease: STUDIO_EASE }}
+            className="absolute left-0 top-1/2 -translate-y-1/2 flex flex-col items-center gap-7 xl:gap-8 z-20"
+          >
             {/* Projects Folder — Opens Ubuntu File Manager Modal */}
-            <button
-              onClick={() => setIsProjectsOpen(true)}
-              className="group flex flex-col items-center gap-2 cursor-pointer transition-transform duration-200 hover:-translate-y-1 active:translate-y-0 text-left"
-              title="Open Projects in Ubuntu File Manager"
-            >
-              <div className="text-[#181818] dark:text-[#f2efe9] group-hover:scale-105 transition-transform duration-200">
-                <FolderIcon className="w-16 h-12" />
-              </div>
-              <span className="text-xs font-semibold tracking-wide opacity-80 group-hover:opacity-100 transition-opacity">
-                Projects
-              </span>
-            </button>
+            <Magnetic strength={0.28}>
+              <button
+                onClick={() => setIsProjectsOpen(true)}
+                className="group flex flex-col items-center gap-2 cursor-pointer transition-transform duration-200 hover:-translate-y-1 active:translate-y-0 text-left"
+                title="Open Projects in Ubuntu File Manager"
+              >
+                <div className="text-[#181818] dark:text-[#f2efe9] group-hover:scale-105 transition-transform duration-200">
+                  <FolderIcon className="w-16 h-12" />
+                </div>
+                <span className="text-xs font-semibold tracking-wide opacity-80 group-hover:opacity-100 transition-opacity">
+                  Projects
+                </span>
+              </button>
+            </Magnetic>
 
             {/* Tools / Arsenal Folder — Opens Ubuntu Tools Manager */}
-            <button
-              onClick={() => setIsToolsOpen(true)}
-              className="group flex flex-col items-center gap-2 cursor-pointer transition-transform duration-200 hover:-translate-y-1 active:translate-y-0 text-left"
-              title="Open Tools & Arsenal in Ubuntu File Manager"
-            >
-              <div className="text-[#181818] dark:text-[#f2efe9] group-hover:scale-105 transition-transform duration-200">
-                <FolderIcon className="w-16 h-12" />
-              </div>
-              <span className="text-xs font-semibold tracking-wide opacity-80 group-hover:opacity-100 transition-opacity">
-                Tools
-              </span>
-            </button>
-          </div>
+            <Magnetic strength={0.28}>
+              <button
+                onClick={() => setIsToolsOpen(true)}
+                className="group flex flex-col items-center gap-2 cursor-pointer transition-transform duration-200 hover:-translate-y-1 active:translate-y-0 text-left"
+                title="Open Tools & Arsenal in Ubuntu File Manager"
+              >
+                <div className="text-[#181818] dark:text-[#f2efe9] group-hover:scale-105 transition-transform duration-200">
+                  <FolderIcon className="w-16 h-12" />
+                </div>
+                <span className="text-xs font-semibold tracking-wide opacity-80 group-hover:opacity-100 transition-opacity">
+                  Tools
+                </span>
+              </button>
+            </Magnetic>
+          </motion.div>
 
           {/* Horizontally Centered Main Headline Content */}
           <div className="w-full max-w-3xl xl:max-w-4xl mx-auto flex flex-col items-start justify-center px-8 lg:px-16">
             {/* Dynamic Greeting */}
-            <p className="text-xs sm:text-sm font-mono font-bold tracking-widest uppercase opacity-75 mb-4">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 0.75, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08, ease: STUDIO_EASE }}
+              className="text-xs sm:text-sm font-mono font-bold tracking-widest uppercase mb-4"
+            >
               HI {visitorName ? visitorName.trim().toUpperCase() : 'STRANGER'} ,
-            </p>
+            </motion.p>
 
-            {/* Core Bold Headline */}
+            {/* Core Bold Headline — Masked Studio Typography Reveal */}
             <h1 className="text-7xl xl:text-8xl 2xl:text-9xl font-bold font-['Space_Grotesk'] tracking-tight leading-[0.95] mb-8 text-[#181818] dark:text-[#f2efe9]">
-              I am Mydeen<br />
-              Software Dev.
+              <MaskedLine delay={0.14}>I am Mydeen</MaskedLine>
+              <MaskedLine delay={0.24}>Software Dev.</MaskedLine>
             </h1>
 
             {/* Philosophy Subtitle */}
-            <p className="text-lg xl:text-xl font-normal opacity-80 max-w-xl leading-relaxed">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 0.8, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.36, ease: STUDIO_EASE }}
+              className="text-lg xl:text-xl font-normal max-w-xl leading-relaxed"
+            >
               I solve problems and make things happen, all with a few keystrokes.
-            </p>
+            </motion.p>
           </div>
 
         </div>
 
         {/* Desktop Bottom Bar Info */}
-        <footer className="relative z-20 w-full flex items-end justify-between pt-8 pb-16 lg:pb-20 border-t border-black/10 dark:border-white/10 text-xs font-mono">
+        <motion.footer
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.42, ease: STUDIO_EASE }}
+          className="relative z-20 w-full flex items-end justify-between pt-8 pb-16 lg:pb-20 border-t border-black/10 dark:border-white/10 text-xs font-mono"
+        >
           
           {/* Left: About Me Monogram Circle & Socials */}
           <div className="flex items-center gap-8 xl:gap-12">
@@ -294,13 +336,15 @@ const Hero: React.FC = () => {
               <span className="text-[11px] font-semibold tracking-wider opacity-70">
                 About Me
               </span>
-              <button
-                onClick={() => scrollTo('#about')}
-                className="w-10 h-10 rounded-full bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] flex items-center justify-center font-['Space_Grotesk'] font-bold text-sm hover:scale-105 transition-transform cursor-pointer shadow-sm border border-[#A5A79B]/40"
-                title="Learn About Mohamed Mydeen"
-              >
-                /m
-              </button>
+              <Magnetic strength={0.3}>
+                <button
+                  onClick={() => scrollTo('#about')}
+                  className="w-10 h-10 rounded-full bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] flex items-center justify-center font-['Space_Grotesk'] font-bold text-sm hover:scale-105 transition-transform cursor-pointer shadow-sm border border-[#A5A79B]/40"
+                  title="Learn About Mohamed Mydeen"
+                >
+                  /m
+                </button>
+              </Magnetic>
             </div>
 
             {/* Socials Column - Positioned Safely on the Left to Never Intersect Dock */}
@@ -337,8 +381,24 @@ const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* Center Gap specifically cleared for the Ubuntu Center Bottom Dock */}
-          <div className="w-8 xl:w-16 pointer-events-none" />
+          {/* Center Gap + Minimal Scroll Indicator */}
+          <div className="flex flex-col items-center gap-1.5 pb-1">
+            <button
+              type="button"
+              onClick={() => scrollTo('#about')}
+              className="group flex flex-col items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.2em] opacity-55 hover:opacity-100 transition-opacity cursor-pointer"
+              aria-label="Scroll to About section"
+            >
+              <span>Scroll</span>
+              <span className="w-px h-4 bg-current/30 overflow-hidden relative block">
+                <motion.span
+                  animate={{ y: ['-100%', '100%'] }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute inset-x-0 top-0 h-2 bg-current block"
+                />
+              </span>
+            </button>
+          </div>
 
           {/* Right: Get In Touch & Copyright - Safely on Right with Zero Dock Overlap */}
           <div className="flex items-end gap-8">
@@ -353,12 +413,6 @@ const Hero: React.FC = () => {
                 >
                   mohamedmydeen.sd@gmail.com
                 </a>
-                <a
-                  href="tel:+919344990461"
-                  className="hover:underline opacity-80 hover:opacity-100 transition-opacity tracking-wider text-[#181818] dark:text-[#f2efe9]"
-                >
-                  +91 93449 90461
-                </a>
               </div>
             </div>
 
@@ -367,7 +421,7 @@ const Hero: React.FC = () => {
             </div>
           </div>
 
-        </footer>
+        </motion.footer>
 
       </div>
 
@@ -375,21 +429,23 @@ const Hero: React.FC = () => {
       {/* =========================================================================
           2. MOBILE VIEW (CLEAN ORIGINAL LAYOUT: lg:hidden)
           ========================================================================= */}
-      <div className="lg:hidden flex flex-col justify-center min-h-screen px-4 sm:px-6 pt-24 pb-12 z-10">
+      <div className="lg:hidden flex flex-col justify-center min-h-screen w-full px-4 sm:px-6 pt-20 pb-10 z-10 overflow-x-clip">
         <div
-          className={`flex flex-col-reverse items-center justify-between gap-10 transition-all duration-1000 ${
+          className={`flex flex-col-reverse items-center justify-between gap-7 sm:gap-10 w-full transition-all duration-1000 ${
             mobileVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
           {/* Mobile Text Content */}
-          <div className="text-center max-w-xl">
+          <div className="text-center max-w-xl w-full min-w-0">
             {/* Name */}
-            <h1 className="text-4xl sm:text-5xl font-bold leading-tight mb-2 font-['Space_Grotesk'] tracking-tight">
-              Mohamed{' '}
-              <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 bg-clip-text text-transparent">
-                Mydeen
-              </span>
-            </h1>
+            <p className="text-4xl sm:text-5xl font-bold leading-tight mb-2 font-['Space_Grotesk'] tracking-tight">
+              <MaskedLine delay={0.1}>
+                Mohamed{' '}
+                <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 bg-clip-text text-transparent">
+                  Mydeen
+                </span>
+              </MaskedLine>
+            </p>
 
             {/* Typing role */}
             <div className="h-9 flex items-center justify-center mb-6">
@@ -451,28 +507,43 @@ const Hero: React.FC = () => {
                 >
                   <Mail size={16} />
                 </a>
-                <a 
-                  href="https://wa.me/919344990461" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-9 h-9 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center hover:opacity-70 transition-opacity" 
-                  title="WhatsApp"
-                >
-                  <MessageCircle size={16} />
-                </a>
               </div>
             </div>
           </div>
 
           {/* Mobile Profile Photo */}
-          <div className="w-full max-w-[240px] sm:max-w-[280px]">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.05, ease: STUDIO_EASE }}
+            className="w-full max-w-[200px] sm:max-w-[260px]"
+          >
             <img
               src="/my%20photo.png"
-              alt="Mohamed Mydeen"
+              alt="Mohamed Mydeen Shahabudeen M — Full Stack Developer"
               loading="lazy"
-              className="rounded-2xl shadow-xl w-full h-[280px] sm:h-[320px] object-cover object-center border-2 border-black/15 dark:border-white/15"
+              className="rounded-2xl shadow-xl w-full h-[240px] sm:h-[300px] object-cover object-center border-2 border-black/15 dark:border-white/15"
             />
-          </div>
+          </motion.div>
+        </div>
+
+        {/* Mobile Scroll Indicator */}
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => scrollTo('#about')}
+            className="flex flex-col items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.2em] opacity-50 hover:opacity-90 transition-opacity"
+            aria-label="Scroll to About section"
+          >
+            <span>Scroll</span>
+            <span className="w-px h-4 bg-current/30 overflow-hidden relative block">
+              <motion.span
+                animate={{ y: ['-100%', '100%'] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute inset-x-0 top-0 h-2 bg-current block"
+              />
+            </span>
+          </button>
         </div>
       </div>
 

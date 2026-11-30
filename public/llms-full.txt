@@ -1,0 +1,44 @@
+# Mohamed Mydeen Shahabudeen M (Ukasha) — Extended Portfolio Summary
+
+> Public professional summary for search and documentation tools. Contains only verified public portfolio, academic, internship, project, and skill information.
+
+## Identity
+- **Public Name:** Mohamed Mydeen Shahabudeen M
+- **Preferred Display Name:** Mohamed Mydeen (Ukasha)
+- **Role:** Full Stack Developer
+- **Portfolio URL:** https://mydeen.vercel.app/
+- **Blog URL:** https://mydeenblog.vercel.app/
+- **Biography URL:** https://mydeenblog.vercel.app/about
+
+## Education
+- **B.Tech in Computer Science & Business Systems (CSBS)** — Francis Xavier Engineering College, Tirunelveli, Tamil Nadu, India (2023 – 2027, expected graduation: 2027, CGPA: 7.81)
+- **Higher Secondary Certificate (HSC)** — Time Matric Higher Secondary School, Tamil Nadu, India (2021 – 2023, 83.17%, Best Student of the Year 2022–2023)
+
+## Internships
+1. **Software Developer Intern — Skill Software Inc (Remote USA, 1 Month):** Migrated Selenium test suites to Playwright in Python and automated AWS deployment workflows.
+2. **Full Stack Developer Intern — Asta Systech Pvt. Ltd (Jun 2024 – Jul 2024):** Architected CRUD application with Java Spring Boot, React.js, REST APIs, and MySQL.
+3. **Full Stack Web Development Intern — Gateway Software Solutions (Jun 2025 – Jul 2025):** Built responsive web interfaces with React.js, JavaScript, REST APIs, Node.js, and MySQL.
+4. **Data Application Intern — IPCS Global (2024, 1 Month):** Built a data-driven web application with Python, Streamlit, and MySQL.
+
+## Technical Skills
+- **Frontend:** React.js, TypeScript, JavaScript, Tailwind CSS, HTML5/CSS3, PWA engineering
+- **Backend:** Java, Spring Boot, Python, FastAPI, Node.js, Express.js, REST APIs
+- **Databases:** PostgreSQL, MongoDB, MySQL, Supabase
+- **Cloud & Testing:** AWS, Docker, Git, Playwright
+
+## Public Projects
+- **Mydeen AI** (https://mydeenai.vercel.app/) — Conversational AI assistant built with React, TypeScript, FastAPI, and Groq.
+- **SafeCheck ML** — Phishing and deceptive URL detection system using machine learning.
+- **Feast At Night** — Night food ordering and delivery PWA concept.
+- **Peace Be Upon Him (PBUH)** — Islamic spiritual companion web and mobile app.
+- **Mydeen Dev Blog** (https://mydeenblog.vercel.app/) — Technical engineering blog.
+
+## Verified Profiles
+- Portfolio: https://mydeen.vercel.app/
+- Blog: https://mydeenblog.vercel.app/
+- About: https://mydeenblog.vercel.app/about
+- GitHub: https://github.com/mohamed-mydeen
+- LinkedIn: https://linkedin.com/in/mohamed-mydeen4262
+- Instagram: https://instagram.com/mohamed_ukasha
+- about.me: https://about.me/mohamedmydeen
+- Email: mohamedmydeen.sd@gmail.com

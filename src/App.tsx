@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
+import { CustomCursor } from './components/MotionPrimitives';
 import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
@@ -116,14 +118,15 @@ function AppInner() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-[#E8D2B5] dark:bg-[#141414] text-[#181818] dark:text-[#f2efe9] transition-colors duration-500 flex flex-col">
+    <div className="min-h-screen overflow-x-clip bg-[#E8D2B5] dark:bg-[#141414] text-[#181818] dark:text-[#f2efe9] transition-colors duration-500 flex flex-col">
+      <CustomCursor />
       <ScrollProgress />
       <Navbar />
-      <div className="flex-grow">
+      <main className="flex-grow">
         <Routes>
           <Route path="/" element={<HomePage />} />
         </Routes>
-      </div>
+      </main>
       <Footer />
     </div>
   );
@@ -131,12 +134,14 @@ function AppInner() {
 
 function App() {
   return (
-    <ThemeProvider>
-      <Router>
-        <ScrollToHash />
-        <AppInner />
-      </Router>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <Router>
+          <ScrollToHash />
+          <AppInner />
+        </Router>
+      </ThemeProvider>
+    </MotionConfig>
   );
 }
 

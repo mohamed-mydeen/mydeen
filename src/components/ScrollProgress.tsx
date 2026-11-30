@@ -1,28 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 
 const ScrollProgress: React.FC = () => {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
-    <div
-      className="fixed top-0 left-0 z-[200] h-[2px] pointer-events-none"
-      style={{
-        width: `${progress}%`,
-        background: 'linear-gradient(90deg, #6366f1, #8b5cf6, #10b981)',
-        transition: 'width 0.08s linear',
-        boxShadow: '0 0 10px rgba(99,102,241,0.5)',
-      }}
+    <motion.div
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 z-[200] h-[2px] origin-left pointer-events-none bg-[#181818] dark:bg-[#E8D2B5]"
+      style={{ scaleX }}
     />
   );
 };

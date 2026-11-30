@@ -9,7 +9,4 @@ export default defineConfig({
     strictPort: false,
     open: true
   },
-  optimizeDeps: {
-    exclude: ['lucide-react'],
-  },
 });

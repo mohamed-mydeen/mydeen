@@ -212,7 +212,7 @@ const Contact: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
           {/* Left: OS-Inspired Contact Form Card */}
           <div
-            className="lg:col-span-7 mb-12 sm:mb-16 rounded-2xl bg-[#E8D2B5]/95 dark:bg-[#1a1a1a] border border-black/15 dark:border-white/10 shadow-2xl overflow-visible backdrop-blur-md relative z-20"
+            className="lg:col-span-7 min-w-0 mb-12 sm:mb-16 rounded-2xl bg-[#E8D2B5]/95 dark:bg-[#1a1a1a] border border-black/15 dark:border-white/10 shadow-2xl overflow-visible backdrop-blur-md relative z-20"
             data-reveal
           >
             {/* Window Header Bar */}
@@ -245,15 +245,15 @@ const Contact: React.FC = () => {
                   <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider mb-1.5 opacity-80">
                     Full Name <span className="text-red-600 dark:text-red-400">*</span>
                   </label>
-                  <div className="relative">
-                    <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" />
+                  <div className="relative group">
+                    <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-45 group-focus-within:opacity-100 transition-opacity pointer-events-none" />
                     <input
                       type="text"
                       required
                       value={form.full_name}
                       onChange={(e) => handleChange('full_name', e.target.value)}
                       placeholder="John Doe"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#fdfcf9] dark:bg-[#141414] border border-[#A5A79B]/50 dark:border-white/15 text-sm text-[#181818] dark:text-[#f2efe9] placeholder:opacity-45 focus:outline-none focus:border-[#181818] dark:focus:border-[#E8D2B5] transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#f4e8d4]/90 dark:bg-[#121212]/90 border border-black/15 dark:border-white/15 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] text-sm text-[#181818] dark:text-[#f2efe9] placeholder:text-[#181818]/40 dark:placeholder:text-white/35 hover:border-black/30 dark:hover:border-white/25 focus:outline-none focus:bg-[#faf2e4] dark:focus:bg-[#161616] focus:border-[#181818] dark:focus:border-[#E8D2B5] focus:ring-2 focus:ring-[#181818]/10 dark:focus:ring-[#E8D2B5]/15 transition-all duration-200"
                     />
                   </div>
                   {fieldErrors.full_name && (
@@ -267,15 +267,15 @@ const Contact: React.FC = () => {
                   <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider mb-1.5 opacity-80">
                     Email Address <span className="text-red-600 dark:text-red-400">*</span>
                   </label>
-                  <div className="relative">
-                    <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" />
+                  <div className="relative group">
+                    <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-45 group-focus-within:opacity-100 transition-opacity pointer-events-none" />
                     <input
                       type="email"
                       required
                       value={form.email}
                       onChange={(e) => handleChange('email', e.target.value)}
                       placeholder="john@company.com"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#fdfcf9] dark:bg-[#141414] border border-[#A5A79B]/50 dark:border-white/15 text-sm text-[#181818] dark:text-[#f2efe9] placeholder:opacity-45 focus:outline-none focus:border-[#181818] dark:focus:border-[#E8D2B5] transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#f4e8d4]/90 dark:bg-[#121212]/90 border border-black/15 dark:border-white/15 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] text-sm text-[#181818] dark:text-[#f2efe9] placeholder:text-[#181818]/40 dark:placeholder:text-white/35 hover:border-black/30 dark:hover:border-white/25 focus:outline-none focus:bg-[#faf2e4] dark:focus:bg-[#161616] focus:border-[#181818] dark:focus:border-[#E8D2B5] focus:ring-2 focus:ring-[#181818]/10 dark:focus:ring-[#E8D2B5]/15 transition-all duration-200"
                     />
                   </div>
                   {fieldErrors.email && (
@@ -292,14 +292,14 @@ const Contact: React.FC = () => {
                   <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider mb-1.5 opacity-80">
                     Phone / WhatsApp <span className="opacity-50 font-normal">(Optional)</span>
                   </label>
-                  <div className="relative">
-                    <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" />
+                  <div className="relative group">
+                    <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-45 group-focus-within:opacity-100 transition-opacity pointer-events-none" />
                     <input
                       type="tel"
                       value={form.phone}
                       onChange={(e) => handleChange('phone', e.target.value)}
                       placeholder="+91 98765 43210"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#fdfcf9] dark:bg-[#141414] border border-[#A5A79B]/50 dark:border-white/15 text-sm text-[#181818] dark:text-[#f2efe9] placeholder:opacity-45 focus:outline-none focus:border-[#181818] dark:focus:border-[#E8D2B5] transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#f4e8d4]/90 dark:bg-[#121212]/90 border border-black/15 dark:border-white/15 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] text-sm text-[#181818] dark:text-[#f2efe9] placeholder:text-[#181818]/40 dark:placeholder:text-white/35 hover:border-black/30 dark:hover:border-white/25 focus:outline-none focus:bg-[#faf2e4] dark:focus:bg-[#161616] focus:border-[#181818] dark:focus:border-[#E8D2B5] focus:ring-2 focus:ring-[#181818]/10 dark:focus:ring-[#E8D2B5]/15 transition-all duration-200"
                     />
                   </div>
                 </div>
@@ -308,14 +308,14 @@ const Contact: React.FC = () => {
                   <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider mb-1.5 opacity-80">
                     Company / Organization <span className="opacity-50 font-normal">(Optional)</span>
                   </label>
-                  <div className="relative">
-                    <Building2 size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" />
+                  <div className="relative group">
+                    <Building2 size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-45 group-focus-within:opacity-100 transition-opacity pointer-events-none" />
                     <input
                       type="text"
                       value={form.company}
                       onChange={(e) => handleChange('company', e.target.value)}
                       placeholder="Acme Labs"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#fdfcf9] dark:bg-[#141414] border border-[#A5A79B]/50 dark:border-white/15 text-sm text-[#181818] dark:text-[#f2efe9] placeholder:opacity-45 focus:outline-none focus:border-[#181818] dark:focus:border-[#E8D2B5] transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#f4e8d4]/90 dark:bg-[#121212]/90 border border-black/15 dark:border-white/15 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] text-sm text-[#181818] dark:text-[#f2efe9] placeholder:text-[#181818]/40 dark:placeholder:text-white/35 hover:border-black/30 dark:hover:border-white/25 focus:outline-none focus:bg-[#faf2e4] dark:focus:bg-[#161616] focus:border-[#181818] dark:focus:border-[#E8D2B5] focus:ring-2 focus:ring-[#181818]/10 dark:focus:ring-[#E8D2B5]/15 transition-all duration-200"
                     />
                   </div>
                 </div>
@@ -332,9 +332,9 @@ const Contact: React.FC = () => {
                     onClick={() => setDropdownOpen((prev) => !prev)}
                     aria-expanded={dropdownOpen}
                     aria-haspopup="listbox"
-                    className={`w-full flex items-center justify-between gap-2 pl-3.5 pr-3.5 py-2.5 rounded-xl bg-[#fdfcf9] dark:bg-[#141414] border text-sm text-[#181818] dark:text-[#f2efe9] transition-all cursor-pointer ${dropdownOpen
-                      ? 'border-[#181818] dark:border-[#E8D2B5] ring-2 ring-[#A5A79B]/25'
-                      : 'border-[#A5A79B]/50 dark:border-white/15 hover:border-[#181818]/40 dark:hover:border-white/30'
+                    className={`w-full flex items-center justify-between gap-2 pl-3.5 pr-3.5 py-2.5 rounded-xl bg-[#f4e8d4]/90 dark:bg-[#121212]/90 border shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] text-sm text-[#181818] dark:text-[#f2efe9] transition-all cursor-pointer ${dropdownOpen
+                      ? 'bg-[#faf2e4] dark:bg-[#161616] border-[#181818] dark:border-[#E8D2B5] ring-2 ring-[#181818]/10 dark:ring-[#E8D2B5]/15'
+                      : 'border-black/15 dark:border-white/15 hover:border-black/30 dark:hover:border-white/25'
                       }`}
                   >
                     <span className="flex items-center gap-2.5 truncate">
@@ -391,7 +391,7 @@ const Contact: React.FC = () => {
                     value={form.subject}
                     onChange={(e) => handleChange('subject', e.target.value)}
                     placeholder="Full-stack web application project"
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#fdfcf9] dark:bg-[#141414] border border-[#A5A79B]/50 dark:border-white/15 text-sm text-[#181818] dark:text-[#f2efe9] placeholder:opacity-45 focus:outline-none focus:border-[#181818] dark:focus:border-[#E8D2B5] transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#f4e8d4]/90 dark:bg-[#121212]/90 border border-black/15 dark:border-white/15 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] text-sm text-[#181818] dark:text-[#f2efe9] placeholder:text-[#181818]/40 dark:placeholder:text-white/35 hover:border-black/30 dark:hover:border-white/25 focus:outline-none focus:bg-[#faf2e4] dark:focus:bg-[#161616] focus:border-[#181818] dark:focus:border-[#E8D2B5] focus:ring-2 focus:ring-[#181818]/10 dark:focus:ring-[#E8D2B5]/15 transition-all duration-200"
                   />
                   {fieldErrors.subject && (
                     <p className="text-[11px] text-red-700 dark:text-red-400 mt-1 font-medium">
@@ -403,18 +403,23 @@ const Contact: React.FC = () => {
 
               {/* Row 4: Message */}
               <div>
-                <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider mb-1.5 opacity-80">
-                  Message <span className="text-red-600 dark:text-red-400">*</span>
-                </label>
-                <div className="relative">
-                  <MessageSquare size={15} className="absolute left-3.5 top-3.5 opacity-50" />
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider opacity-80">
+                    Message <span className="text-red-600 dark:text-red-400">*</span>
+                  </label>
+                  <span className="text-[10px] font-mono opacity-45">
+                    {form.message.length} chars
+                  </span>
+                </div>
+                <div className="relative group">
+                  <MessageSquare size={15} className="absolute left-3.5 top-3.5 opacity-45 group-focus-within:opacity-100 transition-opacity pointer-events-none" />
                   <textarea
                     rows={4}
                     required
                     value={form.message}
                     onChange={(e) => handleChange('message', e.target.value)}
                     placeholder="Tell me about your project, timeline, goals, or how we can work together..."
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#fdfcf9] dark:bg-[#141414] border border-[#A5A79B]/50 dark:border-white/15 text-sm text-[#181818] dark:text-[#f2efe9] placeholder:opacity-45 focus:outline-none focus:border-[#181818] dark:focus:border-[#E8D2B5] transition-colors resize-y"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#f4e8d4]/90 dark:bg-[#121212]/90 border border-black/15 dark:border-white/15 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] text-sm text-[#181818] dark:text-[#f2efe9] placeholder:text-[#181818]/40 dark:placeholder:text-white/35 hover:border-black/30 dark:hover:border-white/25 focus:outline-none focus:bg-[#faf2e4] dark:focus:bg-[#161616] focus:border-[#181818] dark:focus:border-[#E8D2B5] focus:ring-2 focus:ring-[#181818]/10 dark:focus:ring-[#E8D2B5]/15 transition-all duration-200 resize-none"
                   />
                 </div>
                 {fieldErrors.message && (

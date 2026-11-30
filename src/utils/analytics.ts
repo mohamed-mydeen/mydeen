@@ -14,7 +14,7 @@ function getHeartbeatEndpoint(): string {
   const configured = import.meta.env.VITE_ANALYTICS_HEARTBEAT_URL as string | undefined;
   if (configured) return configured;
   if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-    return 'http://localhost:5174/api/heartbeat';
+    return '';
   }
   return 'https://mydeenlabs.vercel.app/api/heartbeat';
 }

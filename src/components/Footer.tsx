@@ -90,6 +90,15 @@ const Footer: React.FC = () => {
             </a>
             <span className="opacity-30 hidden sm:inline">&bull;</span>
             <a 
+              href="https://about.me/mohamedmydeen"
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="opacity-60 hover:opacity-100 transition-opacity break-all underline underline-offset-2"
+            >
+              about.me/mohamedmydeen
+            </a>
+            <span className="opacity-30 hidden sm:inline">&bull;</span>
+            <a 
               href={mapsUrl}
               target="_blank" 
               rel="noopener noreferrer"

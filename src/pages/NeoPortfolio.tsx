@@ -1172,20 +1172,15 @@ const NeoPortfolio: React.FC = () => {
               </div>
             )}
 
-            {submitSuccess && (
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-600 text-xs text-emerald-800 dark:text-emerald-300">
-                <CheckCircle2 size={14} className="shrink-0" />
-                <span>Message sent successfully! I&apos;ll get back to you soon.</span>
-              </div>
-            )}
-
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#E06300] text-[#181818] text-xs sm:text-sm font-semibold neo-btn cursor-pointer disabled:opacity-60"
+              className={`w-[152px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold neo-btn cursor-pointer disabled:opacity-60 transition-colors whitespace-nowrap ${
+                submitSuccess ? 'bg-emerald-500 text-[#181818]' : 'bg-[#E06300] text-[#181818]'
+              }`}
             >
-              <Send size={13} />
-              <span>{submitting ? 'Sending...' : 'Send Message'}</span>
+              {submitSuccess ? <CheckCircle2 size={14} /> : <Send size={13} />}
+              <span>{submitting ? 'Sending...' : submitSuccess ? 'Message Sent!' : 'Send Message'}</span>
             </button>
           </form>
         </div>

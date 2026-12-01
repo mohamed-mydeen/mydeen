@@ -28,7 +28,6 @@ interface ProjectItem {
   technologies: string[];
   github?: string;
   demo?: string;
-  image?: string;
 }
 
 const PROJECTS_DATA: ProjectItem[] = [
@@ -40,7 +39,6 @@ const PROJECTS_DATA: ProjectItem[] = [
     technologies: ['React.js', 'FastAPI', 'Groq API', 'Supabase', 'PostgreSQL', 'YOLOv8', 'PWA'],
     github: 'https://github.com/mohamed-mydeen/mydeen',
     demo: 'https://mydeenai.vercel.app/',
-    image: '/mydeenai-original-hd.png',
   },
   {
     title: 'Food Ordering PWA',
@@ -50,7 +48,6 @@ const PROJECTS_DATA: ProjectItem[] = [
     technologies: ['React.js', 'Node.js', 'MongoDB', 'Tailwind CSS', 'PWA'],
     github: 'https://github.com/mohamed-mydeen/Food-order-app',
     demo: 'https://mpmhub.vercel.app/',
-    image: '/preview.png',
   },
   {
     title: 'Deceptive Website Detection System',
@@ -60,7 +57,6 @@ const PROJECTS_DATA: ProjectItem[] = [
     technologies: ['Python', 'Cybersecurity', 'Risk Analysis', 'Streamlit', 'SQLite'],
     github: 'https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector',
     demo: 'https://seasonal-deceptive-website-detector.streamlit.app/',
-    image: '/safecheck-icon.png',
   },
   {
     title: 'Intelligent Business Card Extractor',
@@ -423,88 +419,75 @@ const NeoPortfolio: React.FC = () => {
       </section>
 
       {/* ─── WORK / PROJECTS SECTION (ALL 8 ORIGINAL PROJECTS) ────────── */}
-      <section id="work" className="bg-[#DDD8CE] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
+      <section id="work" className="bg-[#DDD8CE] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/20 py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
+          <div className="mb-8">
             <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">Featured Projects</h2>
-            <p className="text-sm sm:text-base text-[#181818]/70 dark:text-[#f2efe9]/70 mt-1.5">
+            <p className="text-sm sm:text-base text-[#181818]/70 dark:text-[#f2efe9]/70 mt-1">
               Explore individual builds—spanning AI systems, full-stack web apps, and software tools.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
             {PROJECTS_DATA.map((proj) => (
               <article
                 key={proj.title}
-                className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] overflow-hidden flex flex-col justify-between neo-card"
+                className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-5 flex flex-col justify-between neo-card"
               >
-                {/* Visual Preview Header */}
-                <div className="relative h-44 sm:h-48 bg-[#E3DFD7] dark:bg-[#141414] border-b-2 border-[#181818] dark:border-white/20 flex items-center justify-center p-6 overflow-hidden">
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-[#E06300] text-[#181818] text-[11px] font-mono font-bold border border-[#181818]">
-                    {proj.demo ? 'Live' : proj.category}
-                  </span>
-                  {proj.image ? (
-                    <img
-                      src={proj.image}
-                      alt={proj.title}
-                      className="max-h-32 max-w-[80%] object-contain rounded-lg"
-                    />
-                  ) : (
-                    <div className="px-4 py-2 rounded-lg border-2 border-[#181818] dark:border-white/50 bg-[#F2EFE9] dark:bg-[#202020] font-mono text-xs font-bold uppercase tracking-wider">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <p className="text-[11px] font-mono text-[#181818]/65 dark:text-[#f2efe9]/65">
                       // {proj.category}
-                    </div>
-                  )}
+                    </p>
+                    {proj.demo && (
+                      <span className="px-2 py-0.5 rounded bg-[#E06300] text-[#181818] text-[10px] font-mono font-bold border border-[#181818]">
+                        Live
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="font-['Space_Grotesk'] font-bold text-lg sm:text-xl tracking-tight mb-1.5">
+                    {proj.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed line-clamp-3 mb-3">
+                    {proj.description}
+                  </p>
+                  <p className="text-[11px] font-mono text-[#181818]/70 dark:text-[#f2efe9]/70 mb-4">
+                    {proj.technologies.join(' · ')}
+                  </p>
                 </div>
 
-                {/* Card Body */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <p className="text-xs font-mono text-[#181818]/65 dark:text-[#f2efe9]/65 mb-1">
-                      // {proj.category}
-                    </p>
-                    <h3 className="font-['Space_Grotesk'] font-bold text-xl sm:text-2xl tracking-tight mb-2.5">
-                      {proj.title}
-                    </h3>
-                    <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed mb-4">
-                      {proj.description}
-                    </p>
-                    <p className="text-xs font-mono text-[#181818]/70 dark:text-[#f2efe9]/70 mb-5">
-                      {proj.technologies.join(' · ')}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    {proj.demo && (
-                      <a
-                        href={proj.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#E06300] text-[#181818] text-xs font-semibold neo-btn"
-                      >
-                        <span>Live Demo</span>
-                        <ArrowUpRight size={14} />
-                      </a>
-                    )}
-                    {proj.github ? (
-                      <a
-                        href={proj.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
-                      >
-                        <Github size={13} />
-                        <span>Source Code</span>
-                      </a>
-                    ) : (
-                      <a
-                        href="#contact"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
-                      >
-                        <Mail size={13} />
-                        <span>Contact for Repo</span>
-                      </a>
-                    )}
-                  </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {proj.demo && (
+                    <a
+                      href={proj.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#E06300] text-[#181818] text-xs font-semibold neo-btn"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                  {proj.github ? (
+                    <a
+                      href={proj.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
+                    >
+                      <Github size={12} />
+                      <span>Source Code</span>
+                    </a>
+                  ) : (
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
+                    >
+                      <Mail size={12} />
+                      <span>Contact for Repo</span>
+                    </a>
+                  )}
                 </div>
               </article>
             ))}

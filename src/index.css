@@ -49,7 +49,7 @@ html {
 
   body {
     font-family: 'Inter', sans-serif;
-    @apply text-[#181818] dark:text-[#f2efe9] bg-[#E8D2B5] dark:bg-[#141414] select-none;
+    @apply text-[#181818] dark:text-[#f2efe9] bg-[#EAE6DF] dark:bg-[#121212] select-none;
     font-feature-settings: "ss01", "ss02";
     overflow-x: clip;
     user-select: none;

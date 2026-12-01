@@ -930,7 +930,7 @@ const NeoPortfolio: React.FC = () => {
                   value={form.full_name}
                   onChange={(e) => handleFieldChange('full_name', e.target.value)}
                   placeholder="Mohamed Mydeen"
-                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 font-['Space_Grotesk'] font-medium tracking-tight text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
                 />
                 {fieldErrors.full_name && (
                   <p className="text-[11px] text-red-600 dark:text-red-400 mt-1">{fieldErrors.full_name}</p>
@@ -947,7 +947,7 @@ const NeoPortfolio: React.FC = () => {
                   value={form.email}
                   onChange={(e) => handleFieldChange('email', e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 font-['Space_Grotesk'] font-medium tracking-tight text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
                 />
                 {fieldErrors.email && (
                   <p className="text-[11px] text-red-600 dark:text-red-400 mt-1">{fieldErrors.email}</p>
@@ -966,7 +966,7 @@ const NeoPortfolio: React.FC = () => {
                   value={form.phone}
                   onChange={(e) => handleFieldChange('phone', e.target.value)}
                   placeholder="+91 ..."
-                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 font-['Space_Grotesk'] font-medium tracking-tight text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
                 />
               </div>
 
@@ -980,7 +980,7 @@ const NeoPortfolio: React.FC = () => {
                   value={form.subject}
                   onChange={(e) => handleFieldChange('subject', e.target.value)}
                   placeholder="Project or Enquiry Subject"
-                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 font-['Space_Grotesk'] font-medium tracking-tight text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
                 />
                 {fieldErrors.subject && (
                   <p className="text-[11px] text-red-600 dark:text-red-400 mt-1">{fieldErrors.subject}</p>
@@ -998,7 +998,7 @@ const NeoPortfolio: React.FC = () => {
                 value={form.message}
                 onChange={(e) => handleFieldChange('message', e.target.value)}
                 placeholder="Tell me about your project, timeline, or how we can work together..."
-                className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 font-['Space_Grotesk'] font-medium tracking-tight text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
               />
               {fieldErrors.message && (
                 <p className="text-[11px] text-red-600 dark:text-red-400 mt-1">{fieldErrors.message}</p>

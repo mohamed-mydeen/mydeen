@@ -16,6 +16,7 @@ import GithubStats from './components/GithubStats';
 import LeetCodeStats from './components/LeetCodeStats';
 import FeaturedProducts from './components/FeaturedProducts';
 import Contact from './components/Contact';
+import NeoPortfolio from './pages/NeoPortfolio';
 import ScrollProgress from './components/ScrollProgress';
 import { useLenis } from './hooks/useLenis';
 import { useReveal } from './hooks/useReveal';
@@ -117,18 +118,30 @@ function AppInner() {
     };
   }, [location.pathname]);
 
+  if (location.pathname === '/legacy') {
+    return (
+      <div className="min-h-screen overflow-x-clip bg-[#E8D2B5] dark:bg-[#141414] text-[#181818] dark:text-[#f2efe9] transition-colors duration-500 flex flex-col">
+        <CustomCursor />
+        <ScrollProgress />
+        <Navbar />
+        <main className="flex-grow">
+          <HomePage />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#E8D2B5] dark:bg-[#141414] text-[#181818] dark:text-[#f2efe9] transition-colors duration-500 flex flex-col">
-      <CustomCursor />
-      <ScrollProgress />
-      <Navbar />
-      <main className="flex-grow">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-        </Routes>
-      </main>
-      <Footer />
-    </div>
+    <>
+      <Routes>
+        <Route path="/" element={<NeoPortfolio />} />
+        <Route path="/v2" element={<NeoPortfolio />} />
+        <Route path="/neo" element={<NeoPortfolio />} />
+        <Route path="*" element={<NeoPortfolio />} />
+      </Routes>
+      <Chatbot />
+    </>
   );
 }
 

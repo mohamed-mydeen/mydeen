@@ -25,23 +25,10 @@ import {
 import { ThemeContext } from '../context/ThemeContext';
 import { trackEvent } from '../utils/analytics';
 
-const ENQUIRY_CATEGORIES = [
-  'Website Development',
-  'Freelance Project',
-  'Collaboration',
-  'Job Opportunity',
-  'General Enquiry',
-  'Other',
-] as const;
-
-type EnquiryCategory = (typeof ENQUIRY_CATEGORIES)[number];
-
 interface ContactFormState {
   full_name: string;
   email: string;
   phone: string;
-  company: string;
-  enquiry_category: EnquiryCategory;
   subject: string;
   message: string;
 }
@@ -50,8 +37,6 @@ const INITIAL_CONTACT_FORM: ContactFormState = {
   full_name: '',
   email: '',
   phone: '',
-  company: '',
-  enquiry_category: 'Website Development',
   subject: '',
   message: '',
 };
@@ -283,7 +268,7 @@ const NeoPortfolio: React.FC = () => {
     const effectiveSubject = isMobile
       ? `Mobile Enquiry: ${preview}${trimmedMessage.length > 60 ? '...' : ''}`
       : form.subject.trim();
-    const effectiveCategory = isMobile ? 'General Enquiry' : form.enquiry_category;
+    const effectiveCategory = 'General Enquiry';
 
     try {
       const response = await fetch(getContactEndpoint(), {
@@ -293,7 +278,6 @@ const NeoPortfolio: React.FC = () => {
           full_name: form.full_name.trim(),
           email: form.email.trim(),
           phone: isMobile ? undefined : form.phone.trim() || undefined,
-          company: isMobile ? undefined : form.company.trim() || undefined,
           enquiry_category: effectiveCategory,
           subject: effectiveSubject,
           message: trimmedMessage,
@@ -828,16 +812,16 @@ const NeoPortfolio: React.FC = () => {
         </div>
       </section>
 
-      {/* ─── CONTACT SECTION (ORANGE CTA + ORIGINAL WORKING FORM) ──────── */}
-      <section id="contact" className="bg-[#EAE6DF] dark:bg-[#121212] neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-14 lg:py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-          {/* Left Orange Direct Contact Card */}
-          <div className="lg:col-span-5 rounded-xl bg-[#E06300] text-[#181818] p-7 sm:p-8 flex flex-col justify-between neo-card">
+      {/* ─── CONTACT SECTION (COMPACT SIDE-BY-SIDE CARD + FORM) ────────── */}
+      <section id="contact" className="bg-[#EAE6DF] dark:bg-[#121212] neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-12 lg:py-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          {/* Left Compact Orange Direct Contact Card */}
+          <div className="md:col-span-5 rounded-xl bg-[#E06300] text-[#181818] p-5 sm:p-6 flex flex-col justify-between neo-card">
             <div>
-              <h2 className="font-['Space_Grotesk'] font-bold text-3xl leading-tight mb-3">
+              <h2 className="font-['Space_Grotesk'] font-bold text-2xl leading-tight mb-2">
                 Let&apos;s build something meaningful together.
               </h2>
-              <p className="text-sm text-[#181818]/85 mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#181818]/85 mb-4 leading-relaxed">
                 Open to software engineering internships, full-stack roles, and project collaborations.
               </p>
 
@@ -845,48 +829,48 @@ const NeoPortfolio: React.FC = () => {
                 href="/mohamedmydeensd.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#181818] text-[#F2EFE9] text-xs font-semibold border-2 border-[#181818] hover:opacity-90 transition-opacity mb-6"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#181818] text-[#F2EFE9] text-xs font-semibold border-2 border-[#181818] hover:opacity-90 transition-opacity mb-5"
               >
                 <span>View Resume</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={13} />
               </a>
             </div>
 
-            <div className="border-t border-[#181818]/30 pt-5">
-              <p className="text-xs font-medium text-[#181818]/80 mb-1">Or email me at</p>
-              <p className="font-mono font-bold text-base sm:text-lg mb-4 break-all">mohamedmydeen.sd@gmail.com</p>
+            <div className="border-t border-[#181818]/30 pt-4">
+              <p className="text-[11px] font-medium text-[#181818]/80 mb-0.5">Or email me at</p>
+              <p className="font-mono font-bold text-sm sm:text-base mb-3 break-all">mohamedmydeen.sd@gmail.com</p>
 
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F2EFE9] text-[#181818] text-xs font-semibold neo-btn cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F2EFE9] text-[#181818] text-xs font-semibold neo-btn cursor-pointer"
                 >
-                  {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
+                  {copiedEmail ? <Check size={13} /> : <Copy size={13} />}
                   <span>{copiedEmail ? 'Copied!' : 'Copy email'}</span>
                 </button>
                 <a
                   href="mailto:mohamedmydeen.sd@gmail.com"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F2EFE9] text-[#181818] text-xs font-semibold neo-btn"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F2EFE9] text-[#181818] text-xs font-semibold neo-btn"
                 >
-                  <Mail size={14} />
+                  <Mail size={13} />
                   <span>Write email</span>
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Right Neo-Brutalist Contact Form */}
+          {/* Right Compact Neo-Brutalist Contact Form */}
           <form
             onSubmit={handleContactSubmit}
             noValidate
-            className="lg:col-span-7 rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 sm:p-8 space-y-4 neo-card"
+            className="md:col-span-7 rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-5 sm:p-6 space-y-3 neo-card"
           >
-            <h3 className="font-['Space_Grotesk'] font-bold text-xl sm:text-2xl mb-1">Send a Message</h3>
+            <h3 className="font-['Space_Grotesk'] font-bold text-lg sm:text-xl">Send a Message</h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="neo-full-name" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                <label htmlFor="neo-full-name" className="block text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
                   Full Name *
                 </label>
                 <input
@@ -895,15 +879,15 @@ const NeoPortfolio: React.FC = () => {
                   value={form.full_name}
                   onChange={(e) => handleFieldChange('full_name', e.target.value)}
                   placeholder="Mohamed Mydeen"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
                 />
                 {fieldErrors.full_name && (
-                  <p className="text-xs text-red-600 dark:text-red-400 mt-1">{fieldErrors.full_name}</p>
+                  <p className="text-[11px] text-red-600 dark:text-red-400 mt-1">{fieldErrors.full_name}</p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="neo-email" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                <label htmlFor="neo-email" className="block text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
                   Email Address *
                 </label>
                 <input
@@ -912,17 +896,17 @@ const NeoPortfolio: React.FC = () => {
                   value={form.email}
                   onChange={(e) => handleFieldChange('email', e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
                 />
                 {fieldErrors.email && (
-                  <p className="text-xs text-red-600 dark:text-red-400 mt-1">{fieldErrors.email}</p>
+                  <p className="text-[11px] text-red-600 dark:text-red-400 mt-1">{fieldErrors.email}</p>
                 )}
               </div>
             </div>
 
-            <div className="hidden sm:grid grid-cols-2 gap-4">
+            <div className="hidden sm:grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="neo-phone" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                <label htmlFor="neo-phone" className="block text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
                   Phone (Optional)
                 </label>
                 <input
@@ -931,46 +915,12 @@ const NeoPortfolio: React.FC = () => {
                   value={form.phone}
                   onChange={(e) => handleFieldChange('phone', e.target.value)}
                   placeholder="+91 ..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
                 />
               </div>
 
               <div>
-                <label htmlFor="neo-company" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
-                  Company (Optional)
-                </label>
-                <input
-                  id="neo-company"
-                  type="text"
-                  value={form.company}
-                  onChange={(e) => handleFieldChange('company', e.target.value)}
-                  placeholder="Company or Organization"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
-                />
-              </div>
-            </div>
-
-            <div className="hidden sm:grid grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="neo-category" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
-                  Category
-                </label>
-                <select
-                  id="neo-category"
-                  value={form.enquiry_category}
-                  onChange={(e) => handleFieldChange('enquiry_category', e.target.value as EnquiryCategory)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
-                >
-                  {ENQUIRY_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="neo-subject" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                <label htmlFor="neo-subject" className="block text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
                   Subject *
                 </label>
                 <input
@@ -979,41 +929,41 @@ const NeoPortfolio: React.FC = () => {
                   value={form.subject}
                   onChange={(e) => handleFieldChange('subject', e.target.value)}
                   placeholder="Project or Enquiry Subject"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
                 />
                 {fieldErrors.subject && (
-                  <p className="text-xs text-red-600 dark:text-red-400 mt-1">{fieldErrors.subject}</p>
+                  <p className="text-[11px] text-red-600 dark:text-red-400 mt-1">{fieldErrors.subject}</p>
                 )}
               </div>
             </div>
 
             <div>
-              <label htmlFor="neo-message" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+              <label htmlFor="neo-message" className="block text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
                 Message *
               </label>
               <textarea
                 id="neo-message"
-                rows={4}
+                rows={3}
                 value={form.message}
                 onChange={(e) => handleFieldChange('message', e.target.value)}
-                placeholder="Tell me about your project, timeline, goals, or how we can work together..."
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                placeholder="Tell me about your project, timeline, or how we can work together..."
+                className="w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
               />
               {fieldErrors.message && (
-                <p className="text-xs text-red-600 dark:text-red-400 mt-1">{fieldErrors.message}</p>
+                <p className="text-[11px] text-red-600 dark:text-red-400 mt-1">{fieldErrors.message}</p>
               )}
             </div>
 
             {submitError && (
-              <div className="flex items-center gap-2 p-3 rounded-lg bg-red-100 dark:bg-red-950/40 border border-red-500 text-xs text-red-700 dark:text-red-300">
-                <AlertCircle size={15} className="shrink-0" />
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-red-100 dark:bg-red-950/40 border border-red-500 text-xs text-red-700 dark:text-red-300">
+                <AlertCircle size={14} className="shrink-0" />
                 <span>{submitError}</span>
               </div>
             )}
 
             {submitSuccess && (
-              <div className="flex items-center gap-2 p-3 rounded-lg bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-600 text-xs text-emerald-800 dark:text-emerald-300">
-                <CheckCircle2 size={15} className="shrink-0" />
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-600 text-xs text-emerald-800 dark:text-emerald-300">
+                <CheckCircle2 size={14} className="shrink-0" />
                 <span>Message sent successfully! I&apos;ll get back to you soon.</span>
               </div>
             )}
@@ -1021,9 +971,9 @@ const NeoPortfolio: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#E06300] text-[#181818] text-sm font-semibold neo-btn cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#E06300] text-[#181818] text-xs sm:text-sm font-semibold neo-btn cursor-pointer disabled:opacity-60"
             >
-              <Send size={14} />
+              <Send size={13} />
               <span>{submitting ? 'Sending...' : 'Send Message'}</span>
             </button>
           </form>

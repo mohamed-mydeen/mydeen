@@ -9,7 +9,6 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
-  ChevronUp,
   Copy,
   FileCode,
   FileDown,
@@ -711,17 +710,18 @@ const NeoPortfolio: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setShowAllProjects((prev) => !prev)}
-              aria-expanded={showAllProjects}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white text-sm font-semibold neo-btn cursor-pointer transition-colors"
-            >
-              <span>{showAllProjects ? 'Show Less Projects' : `View More Projects (${PROJECTS_DATA.length - 4})`}</span>
-              {showAllProjects ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-            </button>
-          </div>
+          {!showAllProjects && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllProjects(true)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white text-sm font-semibold neo-btn cursor-pointer transition-colors"
+              >
+                <span>{`View More Projects (${PROJECTS_DATA.length - 4})`}</span>
+                <ChevronDown size={16} />
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -973,19 +973,18 @@ const NeoPortfolio: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setShowAllInternships((prev) => !prev)}
-                aria-expanded={showAllInternships}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white text-sm font-semibold neo-btn cursor-pointer transition-colors"
-              >
-                <span>
-                  {showAllInternships ? 'Show Less Internships' : `View More Internships (${INTERNSHIPS.length - 2})`}
-                </span>
-                {showAllInternships ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-              </button>
-            </div>
+            {!showAllInternships && (
+              <div className="mt-8 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllInternships(true)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white text-sm font-semibold neo-btn cursor-pointer transition-colors"
+                >
+                  <span>{`View More Internships (${INTERNSHIPS.length - 2})`}</span>
+                  <ChevronDown size={16} />
+                </button>
+              </div>
+            )}
           </div>
 
           <div>

@@ -660,7 +660,7 @@ const NeoPortfolio: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 w-72 sm:w-80 flex items-center justify-center gap-3">
+            <div className="mt-10 w-72 sm:w-80 flex items-center justify-center gap-3">
               {[
                 { icon: Github, href: 'https://github.com/mohamed-mydeen', label: 'GitHub' },
                 { icon: Linkedin, href: 'https://linkedin.com/in/mohamed-mydeen4262', label: 'LinkedIn' },

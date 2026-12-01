@@ -27,11 +27,12 @@
 
 html {
   scroll-behavior: auto; /* Lenis handles smooth scrolling */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4rem;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  overscroll-behavior-y: none;
   touch-action: manipulation;
 }
 

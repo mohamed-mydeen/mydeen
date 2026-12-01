@@ -9,15 +9,19 @@ export function useLenis() {
       return;
     }
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 0.85,
-      touchMultiplier: 1.5,
+      syncTouch: true,
+      syncTouchLerp: 0.09,
+      touchInertiaExponent: 1.6,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.35,
+      autoResize: true,
     });
 
+    const win = window as Window & { lenis?: Lenis };
     lenisRef.current = lenis;
-    (window as any).lenis = lenis;
+    win.lenis = lenis;
 
     // RAF loop
     let rafId: number;
@@ -35,16 +39,20 @@ export function useLenis() {
       const href = anchor.getAttribute('href');
       if (!href) return;
       e.preventDefault();
+      if (href === '#top') {
+        lenis.scrollTo(0, { duration: 1.25 });
+        return;
+      }
       const el = document.querySelector(href);
-      if (el) lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.4 });
+      if (el) lenis.scrollTo(el as HTMLElement, { offset: -64, duration: 1.25 });
     };
     document.addEventListener('click', handleAnchorClick);
 
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
-      if ((window as any).lenis === lenis) {
-        (window as any).lenis = undefined;
+      if (win.lenis === lenis) {
+        win.lenis = undefined;
       }
       document.removeEventListener('click', handleAnchorClick);
     };

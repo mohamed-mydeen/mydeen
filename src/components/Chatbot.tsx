@@ -145,7 +145,7 @@ const QuickActions = React.memo<{
 }>(({ isDark, onActionClick }) => {
   return (
     <div className="px-4 pb-2.5 pt-1">
-      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none items-center">
+      <div className="flex flex-wrap gap-1.5 items-center">
         {QUICK_ACTIONS.map((action) => (
           <button
             key={action}

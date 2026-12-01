@@ -1,10 +1,10 @@
-# Mohamed Mydeen Shahabudeen M (Ukasha) — Extended Portfolio Summary
+# Mohamed Mydeen Shahabudeen M — Extended Portfolio Summary
 
 > Public professional summary for search and documentation tools. Contains only verified public portfolio, academic, internship, project, and skill information.
 
 ## Identity
 - **Public Name:** Mohamed Mydeen Shahabudeen M
-- **Preferred Display Name:** Mohamed Mydeen (Ukasha)
+- **Preferred Display Name:** Mohamed Mydeen
 - **Role:** Full Stack Developer
 - **Portfolio URL:** https://mohamedmydeen.dev/
 - **Blog URL:** https://mydeenblog.vercel.app/

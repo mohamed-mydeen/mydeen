@@ -211,7 +211,7 @@ const Chatbot: React.FC = () => {
       },
       {
         keywords: ["who are you", "about me", "about you", "introduce", "biography", "background", "profile", "summary"],
-        answer: "Mohamed Mydeen Shahabudeen M (Mohamed Mydeen / Ukasha) is a Full Stack Developer & Aspiring AI Engineer currently pursuing a B.Tech in Computer Science & Business Systems at Francis Xavier Engineering College (expected graduation: 2027). He specializes in React, TypeScript, Python, FastAPI, Spring Boot, and AI architectures."
+        answer: "Mohamed Mydeen Shahabudeen M (Mohamed Mydeen) is a Full Stack Developer & Aspiring AI Engineer currently pursuing a B.Tech in Computer Science & Business Systems at Francis Xavier Engineering College (expected graduation: 2027). He specializes in React, TypeScript, Python, FastAPI, Spring Boot, and AI architectures."
       },
       {
         keywords: ["turning point", "childhood", "7th standard", "struggle", "teacher", "story", "transformation", "early life"],
@@ -280,7 +280,7 @@ const Chatbot: React.FC = () => {
       {
         keywords: ["contact", "email", "phone", "whatsapp", "hire", "reach", "instagram", "linkedin", "github", "socials", "social", "about.me"],
         answer:
-          "Get in touch directly with Mohamed:\n\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• Instagram: [@mohamed_ukasha](https://instagram.com/mohamed_ukasha)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)"
+          "Get in touch directly with Mohamed:\n\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• Instagram: [Mohamed Mydeen on Instagram](https://instagram.com/mohamed_ukasha)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)"
       },
       {
         keywords: ["internship", "experience", "intern", "company"],

@@ -357,12 +357,12 @@ const NeoPortfolio: React.FC = () => {
               <div className="rounded-xl overflow-hidden bg-[#DDD8CE] dark:bg-[#1E1E1E] neo-card aspect-[4/4.2]">
                 <img
                   src="/my photo.png"
-                  alt="Mohamed Mydeen Shahabudeen M (Ukasha)"
+                  alt="Mohamed Mydeen Shahabudeen M"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
               <div className="absolute -bottom-3 -left-3 sm:-left-4 px-3.5 py-1.5 rounded-lg bg-[#F2EFE9] dark:bg-[#181818] text-xs font-mono font-semibold -rotate-3 neo-btn">
-                aka Ukasha
+                aka Mydeen
               </div>
             </div>
           </div>
@@ -503,7 +503,7 @@ const NeoPortfolio: React.FC = () => {
           <div className="lg:col-span-7 space-y-4">
             <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight mb-4">About</h2>
             <p className="text-sm sm:text-base text-[#181818]/85 dark:text-[#f2efe9]/85 leading-relaxed">
-              I&apos;m <strong>Mohamed Mydeen Shahabudeen M</strong> (also known as <strong>Ukasha</strong>), born in
+              I&apos;m <strong>Mohamed Mydeen Shahabudeen M</strong> (also known as <strong>Mohamed Mydeen</strong>), born in
               2005 in Melapalayam, Tirunelveli. I focus on software that is fast, dependable, and built with care.
             </p>
             <p className="text-sm sm:text-base text-[#181818]/85 dark:text-[#f2efe9]/85 leading-relaxed">

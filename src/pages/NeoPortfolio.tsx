@@ -203,6 +203,14 @@ const EDUCATION = [
   },
 ];
 
+const CERTIFICATIONS = [
+  { name: 'Internet of Things – IIT Kharagpur', issuer: 'NPTEL', detail: '80% Score (Elite)' },
+  { name: 'Java Essentials', issuer: 'LinkedIn Learning', detail: 'Verified' },
+  { name: 'Git Essential Training', issuer: 'LinkedIn Learning', detail: 'Verified' },
+  { name: 'Web Development & C Programming', issuer: 'Udemy', detail: 'Verified' },
+  { name: 'Python Programming', issuer: 'Cisco Networking Academy', detail: 'Verified' },
+];
+
 const NAV_ITEMS = [
   { label: 'Work', href: '#work', id: 'work' },
   { label: 'About', href: '#about', id: 'about' },
@@ -819,6 +827,35 @@ const NeoPortfolio: React.FC = () => {
                       <span>{edu.honors}</span>
                     </div>
                   )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold uppercase tracking-wider text-[#E06300]">
+              <Award size={14} />
+              <span>Verified Credentials</span>
+            </div>
+            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight mb-6">
+              Certifications
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {CERTIFICATIONS.map((cert) => (
+                <div
+                  key={cert.name}
+                  className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-4 flex flex-col justify-between neo-card"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-[11px] font-mono font-semibold text-[#E06300]">{cert.issuer}</span>
+                      <span className="px-2 py-0.5 rounded bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818] dark:border-white/40 text-[10px] font-mono font-semibold">
+                        {cert.detail}
+                      </span>
+                    </div>
+                    <h3 className="font-['Space_Grotesk'] font-bold text-base leading-snug">{cert.name}</h3>
+                  </div>
                 </div>
               ))}
             </div>

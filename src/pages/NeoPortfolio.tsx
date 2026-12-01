@@ -1,11 +1,13 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowRight,
   ArrowUpRight,
   Award,
   BookOpen,
   Briefcase,
   Check,
+  CheckCircle2,
   Copy,
   FileDown,
   Github,
@@ -16,10 +18,54 @@ import {
   Mail,
   Menu,
   Moon,
+  Send,
   Sun,
   X,
 } from 'lucide-react';
 import { ThemeContext } from '../context/ThemeContext';
+import { trackEvent } from '../utils/analytics';
+
+const ENQUIRY_CATEGORIES = [
+  'Website Development',
+  'Freelance Project',
+  'Collaboration',
+  'Job Opportunity',
+  'General Enquiry',
+  'Other',
+] as const;
+
+type EnquiryCategory = (typeof ENQUIRY_CATEGORIES)[number];
+
+interface ContactFormState {
+  full_name: string;
+  email: string;
+  phone: string;
+  company: string;
+  enquiry_category: EnquiryCategory;
+  subject: string;
+  message: string;
+}
+
+const INITIAL_CONTACT_FORM: ContactFormState = {
+  full_name: '',
+  email: '',
+  phone: '',
+  company: '',
+  enquiry_category: 'Website Development',
+  subject: '',
+  message: '',
+};
+
+const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+function getContactEndpoint(): string {
+  const configured = import.meta.env.VITE_CONTACT_API_URL as string | undefined;
+  if (configured) return configured;
+  if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    return 'http://localhost:5174/api/contact';
+  }
+  return 'https://mydeenlabs.vercel.app/api/contact';
+}
 
 interface ProjectItem {
   title: string;
@@ -184,6 +230,93 @@ const NeoPortfolio: React.FC = () => {
   const [activeNav, setActiveNav] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [form, setForm] = useState<ContactFormState>(INITIAL_CONTACT_FORM);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ContactFormState, string>>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const inFlightRef = useRef(false);
+
+  const isMobileViewport = (): boolean =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches;
+
+  const handleFieldChange = <K extends keyof ContactFormState>(field: K, value: ContactFormState[K]) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+    if (submitError) setSubmitError(null);
+    if (submitSuccess) setSubmitSuccess(false);
+  };
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (inFlightRef.current || submitting) return;
+
+    setSubmitError(null);
+    setSubmitSuccess(false);
+
+    const errors: Partial<Record<keyof ContactFormState, string>> = {};
+    const isMobile = isMobileViewport();
+
+    if (!form.full_name.trim() || form.full_name.trim().length < 2) {
+      errors.full_name = 'Please enter your full name (at least 2 characters).';
+    }
+    if (!form.email.trim() || !EMAIL_REGEX.test(form.email.trim())) {
+      errors.email = 'Please enter a valid email address.';
+    }
+    if (!isMobile && (!form.subject.trim() || form.subject.trim().length < 2)) {
+      errors.subject = 'Please enter a subject for your enquiry.';
+    }
+    if (!form.message.trim() || form.message.trim().length < 5) {
+      errors.message = 'Please write a message (at least 5 characters).';
+    }
+
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) return;
+
+    inFlightRef.current = true;
+    setSubmitting(true);
+
+    const trimmedMessage = form.message.trim();
+    const preview = trimmedMessage.replace(/\s+/g, ' ').slice(0, 60);
+    const effectiveSubject = isMobile
+      ? `Mobile Enquiry: ${preview}${trimmedMessage.length > 60 ? '...' : ''}`
+      : form.subject.trim();
+    const effectiveCategory = isMobile ? 'General Enquiry' : form.enquiry_category;
+
+    try {
+      const response = await fetch(getContactEndpoint(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: form.full_name.trim(),
+          email: form.email.trim(),
+          phone: isMobile ? undefined : form.phone.trim() || undefined,
+          company: isMobile ? undefined : form.company.trim() || undefined,
+          enquiry_category: effectiveCategory,
+          subject: effectiveSubject,
+          message: trimmedMessage,
+        }),
+      });
+
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || !payload?.ok) {
+        throw new Error(payload?.error || 'Unable to send your message right now. Please try again.');
+      }
+
+      trackEvent('contact_clicked', { category: effectiveCategory, method: 'contact_form' });
+      setSubmitSuccess(true);
+      setForm(INITIAL_CONTACT_FORM);
+      setFieldErrors({});
+      setTimeout(() => setSubmitSuccess(false), 4000);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Network error. Please try again.');
+    } finally {
+      inFlightRef.current = false;
+      setSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -695,45 +828,46 @@ const NeoPortfolio: React.FC = () => {
         </div>
       </section>
 
-      {/* ─── ORANGE CONTACT CTA CARD ───────────────────────────────────── */}
-      <section id="contact" className="bg-[#EAE6DF] dark:bg-[#121212] neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-xl bg-[#E06300] text-[#181818] p-7 sm:p-10 neo-card">
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl leading-tight max-w-xl mb-3">
-              Let&apos;s build something meaningful together.
-            </h2>
-            <p className="text-sm sm:text-base text-[#181818]/85 max-w-lg mb-6">
-              Open to software engineering internships, full-stack roles, and project collaborations.
-            </p>
+      {/* ─── CONTACT SECTION (ORANGE CTA + ORIGINAL WORKING FORM) ──────── */}
+      <section id="contact" className="bg-[#EAE6DF] dark:bg-[#121212] neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-14 lg:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          {/* Left Orange Direct Contact Card */}
+          <div className="lg:col-span-5 rounded-xl bg-[#E06300] text-[#181818] p-7 sm:p-8 flex flex-col justify-between neo-card">
+            <div>
+              <h2 className="font-['Space_Grotesk'] font-bold text-3xl leading-tight mb-3">
+                Let&apos;s build something meaningful together.
+              </h2>
+              <p className="text-sm text-[#181818]/85 mb-6 leading-relaxed">
+                Open to software engineering internships, full-stack roles, and project collaborations.
+              </p>
 
-            <div className="flex flex-wrap gap-3 mb-7">
               <a
                 href="/mohamedmydeensd.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#181818] text-[#F2EFE9] text-xs font-semibold border-2 border-[#181818] hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#181818] text-[#F2EFE9] text-xs font-semibold border-2 border-[#181818] hover:opacity-90 transition-opacity mb-6"
               >
                 <span>View Resume</span>
                 <ArrowRight size={14} />
               </a>
             </div>
 
-            <div className="border-t border-[#181818]/30 pt-6">
+            <div className="border-t border-[#181818]/30 pt-5">
               <p className="text-xs font-medium text-[#181818]/80 mb-1">Or email me at</p>
-              <p className="font-mono font-bold text-lg sm:text-xl mb-4 break-all">mohamedmydeen.sd@gmail.com</p>
+              <p className="font-mono font-bold text-base sm:text-lg mb-4 break-all">mohamedmydeen.sd@gmail.com</p>
 
               <div className="flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F2EFE9] text-[#181818] text-xs font-semibold neo-btn cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F2EFE9] text-[#181818] text-xs font-semibold neo-btn cursor-pointer"
                 >
                   {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedEmail ? 'Copied!' : 'Copy email'}</span>
                 </button>
                 <a
                   href="mailto:mohamedmydeen.sd@gmail.com"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F2EFE9] text-[#181818] text-xs font-semibold neo-btn"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F2EFE9] text-[#181818] text-xs font-semibold neo-btn"
                 >
                   <Mail size={14} />
                   <span>Write email</span>
@@ -741,6 +875,158 @@ const NeoPortfolio: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Right Neo-Brutalist Contact Form */}
+          <form
+            onSubmit={handleContactSubmit}
+            noValidate
+            className="lg:col-span-7 rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 sm:p-8 space-y-4 neo-card"
+          >
+            <h3 className="font-['Space_Grotesk'] font-bold text-xl sm:text-2xl mb-1">Send a Message</h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="neo-full-name" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                  Full Name *
+                </label>
+                <input
+                  id="neo-full-name"
+                  type="text"
+                  value={form.full_name}
+                  onChange={(e) => handleFieldChange('full_name', e.target.value)}
+                  placeholder="Mohamed Mydeen"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                />
+                {fieldErrors.full_name && (
+                  <p className="text-xs text-red-600 dark:text-red-400 mt-1">{fieldErrors.full_name}</p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="neo-email" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                  Email Address *
+                </label>
+                <input
+                  id="neo-email"
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => handleFieldChange('email', e.target.value)}
+                  placeholder="you@company.com"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                />
+                {fieldErrors.email && (
+                  <p className="text-xs text-red-600 dark:text-red-400 mt-1">{fieldErrors.email}</p>
+                )}
+              </div>
+            </div>
+
+            <div className="hidden sm:grid grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="neo-phone" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                  Phone (Optional)
+                </label>
+                <input
+                  id="neo-phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => handleFieldChange('phone', e.target.value)}
+                  placeholder="+91 ..."
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="neo-company" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                  Company (Optional)
+                </label>
+                <input
+                  id="neo-company"
+                  type="text"
+                  value={form.company}
+                  onChange={(e) => handleFieldChange('company', e.target.value)}
+                  placeholder="Company or Organization"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                />
+              </div>
+            </div>
+
+            <div className="hidden sm:grid grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="neo-category" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                  Category
+                </label>
+                <select
+                  id="neo-category"
+                  value={form.enquiry_category}
+                  onChange={(e) => handleFieldChange('enquiry_category', e.target.value as EnquiryCategory)}
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                >
+                  {ENQUIRY_CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="neo-subject" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                  Subject *
+                </label>
+                <input
+                  id="neo-subject"
+                  type="text"
+                  value={form.subject}
+                  onChange={(e) => handleFieldChange('subject', e.target.value)}
+                  placeholder="Project or Enquiry Subject"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+                />
+                {fieldErrors.subject && (
+                  <p className="text-xs text-red-600 dark:text-red-400 mt-1">{fieldErrors.subject}</p>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="neo-message" className="block text-[11px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                Message *
+              </label>
+              <textarea
+                id="neo-message"
+                rows={4}
+                value={form.message}
+                onChange={(e) => handleFieldChange('message', e.target.value)}
+                placeholder="Tell me about your project, timeline, goals, or how we can work together..."
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#E06300]"
+              />
+              {fieldErrors.message && (
+                <p className="text-xs text-red-600 dark:text-red-400 mt-1">{fieldErrors.message}</p>
+              )}
+            </div>
+
+            {submitError && (
+              <div className="flex items-center gap-2 p-3 rounded-lg bg-red-100 dark:bg-red-950/40 border border-red-500 text-xs text-red-700 dark:text-red-300">
+                <AlertCircle size={15} className="shrink-0" />
+                <span>{submitError}</span>
+              </div>
+            )}
+
+            {submitSuccess && (
+              <div className="flex items-center gap-2 p-3 rounded-lg bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-600 text-xs text-emerald-800 dark:text-emerald-300">
+                <CheckCircle2 size={15} className="shrink-0" />
+                <span>Message sent successfully! I&apos;ll get back to you soon.</span>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#E06300] text-[#181818] text-sm font-semibold neo-btn cursor-pointer disabled:opacity-60"
+            >
+              <Send size={14} />
+              <span>{submitting ? 'Sending...' : 'Send Message'}</span>
+            </button>
+          </form>
         </div>
       </section>
 

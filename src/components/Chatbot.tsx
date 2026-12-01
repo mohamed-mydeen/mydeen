@@ -34,10 +34,10 @@ function renderMessageWithLinks(text: string, isUser: boolean, isDark: boolean):
   let lastIndex = 0;
 
   const linkClass = isUser
-    ? "underline underline-offset-2 font-semibold text-[#181818] hover:opacity-80 break-all transition-opacity"
+    ? "underline underline-offset-2 font-semibold text-white hover:opacity-85 break-all transition-opacity"
     : isDark
-    ? "underline underline-offset-2 font-semibold text-[#E8D2B5] hover:text-white break-words transition-colors"
-    : "underline underline-offset-2 font-semibold text-[#181818] hover:opacity-75 break-words transition-opacity";
+    ? "underline underline-offset-2 font-semibold text-[#ff8b38] hover:text-white break-words transition-colors"
+    : "underline underline-offset-2 font-semibold text-[#E06300] hover:opacity-80 break-words transition-opacity";
 
   for (const match of text.matchAll(TOKEN_REGEX)) {
     const matchIndex = match.index ?? 0;
@@ -103,12 +103,12 @@ const MessageItem = React.memo<{ msg: Message; isDark: boolean }>(({ msg, isDark
   return (
     <div className={`flex ${isUser ? "justify-end" : "justify-start"} will-change-transform`}>
       <div
-        className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-[13px] leading-relaxed whitespace-pre-wrap select-text transition-all ${
+        className={`max-w-[85%] px-3.5 py-2.5 rounded-xl text-[13px] leading-relaxed whitespace-pre-wrap select-text transition-all ${
           isUser
-            ? "bg-[#A5A79B] text-[#181818] rounded-br-xs shadow-sm font-medium"
+            ? "bg-[#E06300] text-white border-2 border-[#181818] dark:border-white/80 rounded-br-none shadow-[2px_2px_0_#181818] dark:shadow-[2px_2px_0_rgba(255,255,255,0.25)] font-medium"
             : isDark
-            ? "bg-[#272727] text-[#f2efe9] border border-white/5 rounded-tl-xs shadow-xs"
-            : "bg-[#f5ebd9] text-[#181818] border border-[#A5A79B]/30 rounded-tl-xs shadow-xs"
+            ? "bg-[#1E1E1E] text-[#f2efe9] border-2 border-white/25 rounded-tl-none shadow-[2px_2px_0_rgba(255,255,255,0.16)]"
+            : "bg-[#F2EFE9] text-[#181818] border-2 border-[#181818] rounded-tl-none shadow-[2px_2px_0_#181818]"
         }`}
       >
         {renderMessageWithLinks(msg.text, isUser, isDark)}
@@ -123,13 +123,15 @@ const LoadingIndicator = React.memo<{ isDark: boolean }>(({ isDark }) => {
   return (
     <div className="flex justify-start will-change-transform">
       <div
-        className={`rounded-2xl rounded-tl-xs px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs ${
-          isDark ? "bg-[#272727] border border-white/5" : "bg-[#f5ebd9] border border-[#A5A79B]/30"
+        className={`rounded-xl rounded-tl-none px-3.5 py-2.5 flex items-center gap-1.5 border-2 ${
+          isDark
+            ? "bg-[#1E1E1E] border-white/25 shadow-[2px_2px_0_rgba(255,255,255,0.16)]"
+            : "bg-[#F2EFE9] border-[#181818] shadow-[2px_2px_0_#181818]"
         }`}
       >
-        <span className="w-1.5 h-1.5 bg-[#A5A79B] rounded-full animate-bounce" style={{ animationDelay: "0s" }} />
-        <span className="w-1.5 h-1.5 bg-[#A5A79B] rounded-full animate-bounce" style={{ animationDelay: "0.2s" }} />
-        <span className="w-1.5 h-1.5 bg-[#A5A79B] rounded-full animate-bounce" style={{ animationDelay: "0.4s" }} />
+        <span className="w-1.5 h-1.5 bg-[#E06300] rounded-full animate-bounce" style={{ animationDelay: "0s" }} />
+        <span className="w-1.5 h-1.5 bg-[#E06300] rounded-full animate-bounce" style={{ animationDelay: "0.2s" }} />
+        <span className="w-1.5 h-1.5 bg-[#E06300] rounded-full animate-bounce" style={{ animationDelay: "0.4s" }} />
       </div>
     </div>
   );
@@ -142,16 +144,16 @@ const QuickActions = React.memo<{
   onActionClick: (action: string) => void;
 }>(({ isDark, onActionClick }) => {
   return (
-    <div className="px-4 pb-2 pt-1">
-      <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none items-center">
+    <div className="px-4 pb-2.5 pt-1">
+      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none items-center">
         {QUICK_ACTIONS.map((action) => (
           <button
             key={action}
             onClick={() => onActionClick(action)}
-            className={`text-xs font-medium px-3 py-1.5 rounded-full border transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg border-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               isDark
-                ? "border-white/10 text-white/80 bg-white/5 hover:bg-[#A5A79B]/20 hover:border-[#A5A79B]/50 hover:text-white"
-                : "border-[#A5A79B]/40 text-[#181818] bg-[#A5A79B]/15 hover:bg-[#A5A79B]/30 hover:border-[#A5A79B]"
+                ? "border-white/30 text-[#f2efe9] bg-[#1E1E1E] shadow-[2px_2px_0_rgba(255,255,255,0.18)] hover:bg-[#E06300] hover:border-white/80 hover:text-white"
+                : "border-[#181818] text-[#181818] bg-[#F2EFE9] shadow-[2px_2px_0_#181818] hover:bg-[#E06300] hover:text-white"
             }`}
           >
             {action}
@@ -181,7 +183,7 @@ const Chatbot: React.FC = () => {
 
   // Freeze background scrolling when chat is opened
   useEffect(() => {
-    const lenis = (window as any).lenis;
+    const lenis = (window as Window & { lenis?: { stop: () => void; start: () => void } }).lenis;
     if (open) {
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
@@ -358,41 +360,41 @@ const Chatbot: React.FC = () => {
       {/* ─── FLOATING LAUNCHER BUTTON ─────────────────────────────────────────── */}
       <button
         onClick={() => setOpen(true)}
-        className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 p-1.5 sm:px-3 sm:py-2 rounded-full border shadow-xl transition-all duration-300 select-none cursor-pointer ${
+        className={`group fixed bottom-6 right-6 z-50 flex items-center p-1.5 rounded-full border-2 transition-all duration-300 select-none cursor-pointer ${
           isDark
-            ? "bg-[#181818] border-white/10 text-white hover:border-[#A5A79B]"
-            : "bg-[#E8D2B5] border-[#A5A79B]/40 text-[#181818] hover:border-[#A5A79B]"
+            ? "bg-[#1A1A1A] border-white/80 text-[#f2efe9] shadow-[3px_3px_0_rgba(255,255,255,0.28)] hover:shadow-[4px_4px_0_rgba(255,255,255,0.35)] hover:-translate-x-0.5 hover:-translate-y-0.5"
+            : "bg-[#F2EFE9] border-[#181818] text-[#181818] shadow-[3px_3px_0_#181818] hover:shadow-[4px_4px_0_#181818] hover:-translate-x-0.5 hover:-translate-y-0.5"
         } ${
           open
             ? "opacity-0 scale-75 pointer-events-none translate-y-4"
-            : "opacity-100 scale-100 pointer-events-auto translate-y-0 hover:scale-105 active:scale-95"
+            : "opacity-100 scale-100 pointer-events-auto translate-y-0 active:translate-x-0.5 active:translate-y-0.5"
         }`}
         aria-label="Open Mydeen FAQs Assistant"
       >
-        <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 border border-[#A5A79B]">
+        <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-[#181818] dark:border-white/80">
           <img
             src="/my%20photo.png"
             alt="Mohamed Mydeen"
             className="w-full h-full object-cover"
           />
-          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white dark:border-black" />
+          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#F2EFE9] dark:border-[#1A1A1A]" />
         </div>
 
-        <div className="hidden sm:flex flex-col items-start pr-1 text-left">
-          <div className="flex items-center gap-1 text-xs font-semibold">
-            <Sparkles size={11} className="text-[#A5A79B]" />
+        <div className="hidden sm:flex flex-col items-start text-left max-w-0 overflow-hidden opacity-0 whitespace-nowrap transition-all duration-300 ease-out group-hover:max-w-[160px] group-hover:opacity-100 group-hover:pl-2.5 group-hover:pr-2">
+          <div className="flex items-center gap-1 text-xs font-['Space_Grotesk'] font-bold">
+            <Sparkles size={11} className="text-[#E06300] shrink-0" />
             <span>Mydeen FAQs</span>
           </div>
-          <span className="text-[10px] opacity-60">Ask Anything</span>
+          <span className="text-[10px] font-mono opacity-70">Ask Anything</span>
         </div>
       </button>
 
-      {/* ─── CLEAN, NATURAL CHAT WINDOW ───────────────────────────────────────── */}
+      {/* ─── NEO-BRUTALIST CHAT WINDOW ────────────────────────────────────────── */}
       <div
-        className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-[calc(100vw-32px)] sm:w-[380px] h-[520px] sm:h-[560px] rounded-2xl shadow-2xl border overflow-hidden z-[100] flex flex-col transition-all duration-300 select-none font-sans ${
+        className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-[calc(100vw-32px)] sm:w-[380px] h-[520px] sm:h-[560px] rounded-xl border-2 overflow-hidden z-[100] flex flex-col transition-all duration-300 select-none font-sans ${
           isDark
-            ? "bg-[#1a1a1a] border-white/10 text-[#f2efe9]"
-            : "bg-[#E8D2B5] border-[#A5A79B]/40 text-[#181818]"
+            ? "bg-[#141414] border-white/80 text-[#f2efe9] shadow-[5px_5px_0_rgba(255,255,255,0.24)]"
+            : "bg-[#EAE6DF] border-[#181818] text-[#181818] shadow-[5px_5px_0_#181818]"
         } ${
           open
             ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
@@ -401,26 +403,26 @@ const Chatbot: React.FC = () => {
       >
         {/* Header Bar */}
         <div
-          className={`h-14 px-4 flex items-center justify-between border-b shrink-0 ${
-            isDark ? "bg-[#222222] border-white/5" : "bg-[#A5A79B]/30 border-[#A5A79B]/30"
+          className={`h-14 px-4 flex items-center justify-between border-b-2 shrink-0 ${
+            isDark ? "bg-[#1C1C1C] border-white/20" : "bg-[#F2EFE9] border-[#181818]"
           }`}
         >
           {/* Avatar & Title */}
           <div className="flex items-center gap-3">
-            <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#A5A79B] shrink-0">
+            <div className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#181818] dark:border-white/80 shrink-0">
               <img
                 src="/my%20photo.png"
                 alt="Mydeen FAQs Logo"
                 className="w-full h-full object-cover"
               />
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white dark:border-black" />
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#F2EFE9] dark:border-[#1C1C1C]" />
             </div>
 
             <div className="text-left leading-tight">
-              <h3 className="text-sm font-semibold text-[#181818] dark:text-[#f2efe9]">
+              <h3 className="text-sm font-['Space_Grotesk'] font-bold text-[#181818] dark:text-[#f2efe9]">
                 Mydeen FAQs
               </h3>
-              <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1 mt-0.5">
+              <p className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-medium flex items-center gap-1.5 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Online &bull; Full Stack &amp; AI</span>
               </p>
@@ -428,17 +430,17 @@ const Chatbot: React.FC = () => {
           </div>
 
           {/* Actions */}
-          <div className="flex items-center gap-1 text-black/60 dark:text-white/60">
+          <div className="flex items-center gap-1.5 text-[#181818]/75 dark:text-white/75">
             <button
               onClick={clearChat}
-              className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg border border-transparent hover:border-[#181818] dark:hover:border-white/50 hover:bg-[#E06300] hover:text-white transition-colors cursor-pointer"
               title="Clear Conversation"
             >
               <Trash2 size={15} />
             </button>
             <button
               onClick={() => setOpen(false)}
-              className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg border border-transparent hover:border-[#181818] dark:hover:border-white/50 hover:bg-[#E06300] hover:text-white transition-colors cursor-pointer"
               title="Close"
             >
               <X size={17} />
@@ -462,15 +464,15 @@ const Chatbot: React.FC = () => {
 
         {/* Clean Input Bar */}
         <div
-          className={`p-3 border-t shrink-0 ${
-            isDark ? "bg-[#202020] border-white/5" : "bg-[#A5A79B]/20 border-[#A5A79B]/25"
+          className={`p-3 border-t-2 shrink-0 ${
+            isDark ? "bg-[#1C1C1C] border-white/20" : "bg-[#F2EFE9] border-[#181818]"
           }`}
         >
           <div
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border transition-all ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border-2 transition-all ${
               isDark
-                ? "bg-[#161616] border-white/10 focus-within:border-[#A5A79B]"
-                : "bg-white border-[#A5A79B]/40 focus-within:border-[#A5A79B]"
+                ? "bg-[#121212] border-white/30 focus-within:border-[#E06300]"
+                : "bg-white border-[#181818] focus-within:border-[#E06300]"
             }`}
           >
             <input
@@ -478,15 +480,15 @@ const Chatbot: React.FC = () => {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSend(input)}
               placeholder="Ask a question..."
-              className="flex-1 outline-none text-xs sm:text-[13px] bg-transparent text-[#181818] dark:text-[#f2efe9] placeholder:text-black/40 dark:placeholder:text-white/40 font-normal"
+              className="flex-1 outline-none text-xs sm:text-[13px] bg-transparent text-[#181818] dark:text-[#f2efe9] placeholder:text-[#181818]/45 dark:placeholder:text-white/40 font-normal"
             />
             <button
               onClick={() => handleSend(input)}
               disabled={!input.trim() || loading}
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+              className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center transition-all cursor-pointer ${
                 !input.trim() || loading
-                  ? "opacity-30 cursor-not-allowed bg-black/10 dark:bg-white/10 text-black/50 dark:text-white/50"
-                  : "bg-[#A5A79B] text-[#181818] hover:bg-[#96988c] shadow-xs active:scale-95"
+                  ? "opacity-35 cursor-not-allowed border-transparent bg-black/10 dark:bg-white/10 text-black/50 dark:text-white/50"
+                  : "bg-[#E06300] border-[#181818] dark:border-white/80 text-white shadow-[2px_2px_0_#181818] dark:shadow-[2px_2px_0_rgba(255,255,255,0.25)] hover:bg-[#c95800] active:translate-x-0.5 active:translate-y-0.5"
               }`}
               title="Send Message"
             >

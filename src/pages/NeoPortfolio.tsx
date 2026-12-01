@@ -399,8 +399,8 @@ const NeoPortfolio: React.FC = () => {
       <header className="sticky top-0 z-50 bg-[#EAE6DF]/95 dark:bg-[#121212]/95 backdrop-blur-sm border-b-2 border-[#181818] dark:border-white/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <a href="#top" className="inline-flex items-center gap-2.5 font-['Space_Grotesk'] font-bold text-base tracking-tight">
-            <span className="w-8 h-8 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] flex items-center justify-center text-xs font-mono font-bold border-2 border-[#181818]">
-              MM
+            <span className="w-8 h-8 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] flex items-center justify-center text-xs font-['Space_Grotesk'] font-bold border-2 border-[#181818]">
+              /m
             </span>
             <span>
               mohamedmydeen<span className="text-[#E06300]">.dev</span>
@@ -716,7 +716,7 @@ const NeoPortfolio: React.FC = () => {
                   {row.items.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 rounded-md bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818] dark:border-white/40 text-xs font-mono font-medium"
+                      className="px-3 py-1 rounded-md bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818] dark:border-white/40 text-xs font-mono font-medium cursor-default transition-all duration-200 hover:bg-[#E06300] hover:text-white hover:border-[#181818] dark:hover:bg-[#E06300] dark:hover:text-white dark:hover:border-white/80 hover:-translate-y-0.5 hover:shadow-[2px_2px_0_#181818] dark:hover:shadow-[2px_2px_0_rgba(255,255,255,0.28)]"
                     >
                       {tech}
                     </span>

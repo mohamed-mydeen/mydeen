@@ -228,6 +228,7 @@ const NeoPortfolio: React.FC = () => {
   const [activeNav, setActiveNav] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [showAllInternships, setShowAllInternships] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedSkills, setCopiedSkills] = useState(false);
   const [form, setForm] = useState<ContactFormState>(INITIAL_CONTACT_FORM);
@@ -372,6 +373,102 @@ const NeoPortfolio: React.FC = () => {
       // Clipboard API unavailable
     }
   };
+
+  const renderProjectCard = (proj: ProjectItem) => (
+    <article
+      key={proj.title}
+      className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-5 flex flex-col justify-between neo-card"
+    >
+      <div>
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <p className="text-[11px] font-mono text-[#181818]/65 dark:text-[#f2efe9]/65">
+            // {proj.category}
+          </p>
+          {proj.demo && (
+            <span className="px-2 py-0.5 rounded bg-[#E06300] text-[#181818] text-[10px] font-mono font-bold border border-[#181818]">
+              Live
+            </span>
+          )}
+        </div>
+
+        <h3 className="font-['Space_Grotesk'] font-bold text-lg sm:text-xl tracking-tight mb-1.5">
+          {proj.title}
+        </h3>
+        <p className="text-xs sm:text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed line-clamp-3 mb-3">
+          {proj.description}
+        </p>
+        <p className="text-[11px] font-mono text-[#181818]/70 dark:text-[#f2efe9]/70 mb-4">
+          {proj.technologies.join(' · ')}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        {proj.demo && (
+          <a
+            href={proj.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#E06300] text-[#181818] text-xs font-semibold neo-btn"
+          >
+            <span>Live Demo</span>
+            <ArrowUpRight size={13} />
+          </a>
+        )}
+        {proj.github ? (
+          <a
+            href={proj.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
+          >
+            <Github size={12} />
+            <span>Source Code</span>
+          </a>
+        ) : (
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
+          >
+            <Mail size={12} />
+            <span>Contact for Repo</span>
+          </a>
+        )}
+      </div>
+    </article>
+  );
+
+  const renderInternshipCard = (intern: (typeof INTERNSHIPS)[number]) => (
+    <div
+      key={`${intern.company}-${intern.period}`}
+      className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 flex flex-col justify-between neo-card"
+    >
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span className="text-xs font-mono font-semibold text-[#E06300]">{intern.period}</span>
+          <span className="text-xs font-mono text-[#181818]/60 dark:text-[#f2efe9]/60">
+            {intern.location}
+          </span>
+        </div>
+        <h3 className="font-['Space_Grotesk'] font-bold text-xl">{intern.title}</h3>
+        <p className="text-sm font-semibold text-[#181818]/75 dark:text-[#f2efe9]/75 mb-3">
+          {intern.company}
+        </p>
+        <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed mb-4">
+          {intern.desc}
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {intern.tech.map((t) => (
+          <span
+            key={t}
+            className="px-2.5 py-0.5 rounded bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818]/40 dark:border-white/30 text-[11px] font-mono"
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <div
@@ -578,74 +675,27 @@ const NeoPortfolio: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-            {(showAllProjects ? PROJECTS_DATA : PROJECTS_DATA.slice(0, 4)).map((proj) => (
-              <article
-                key={proj.title}
-                className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-5 flex flex-col justify-between neo-card"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <p className="text-[11px] font-mono text-[#181818]/65 dark:text-[#f2efe9]/65">
-                      // {proj.category}
-                    </p>
-                    {proj.demo && (
-                      <span className="px-2 py-0.5 rounded bg-[#E06300] text-[#181818] text-[10px] font-mono font-bold border border-[#181818]">
-                        Live
-                      </span>
-                    )}
-                  </div>
+            {PROJECTS_DATA.slice(0, 4).map(renderProjectCard)}
+          </div>
 
-                  <h3 className="font-['Space_Grotesk'] font-bold text-lg sm:text-xl tracking-tight mb-1.5">
-                    {proj.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed line-clamp-3 mb-3">
-                    {proj.description}
-                  </p>
-                  <p className="text-[11px] font-mono text-[#181818]/70 dark:text-[#f2efe9]/70 mb-4">
-                    {proj.technologies.join(' · ')}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {proj.demo && (
-                    <a
-                      href={proj.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#E06300] text-[#181818] text-xs font-semibold neo-btn"
-                    >
-                      <span>Live Demo</span>
-                      <ArrowUpRight size={13} />
-                    </a>
-                  )}
-                  {proj.github ? (
-                    <a
-                      href={proj.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
-                    >
-                      <Github size={12} />
-                      <span>Source Code</span>
-                    </a>
-                  ) : (
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
-                    >
-                      <Mail size={12} />
-                      <span>Contact for Repo</span>
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
+          <div
+            aria-hidden={!showAllProjects}
+            className={`grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              showAllProjects ? 'grid-rows-[1fr] opacity-100 mt-4 lg:mt-5' : 'grid-rows-[0fr] opacity-0 mt-0'
+            }`}
+          >
+            <div className="overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 pb-1.5 pr-1.5">
+                {PROJECTS_DATA.slice(4).map(renderProjectCard)}
+              </div>
+            </div>
           </div>
 
           <div className="mt-8 flex justify-center">
             <button
               type="button"
               onClick={() => setShowAllProjects((prev) => !prev)}
+              aria-expanded={showAllProjects}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white text-sm font-semibold neo-btn cursor-pointer transition-colors"
             >
               <span>{showAllProjects ? 'Show Less Projects' : `View More Projects (${PROJECTS_DATA.length - 4})`}</span>
@@ -887,38 +937,34 @@ const NeoPortfolio: React.FC = () => {
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {INTERNSHIPS.map((intern) => (
-                <div
-                  key={`${intern.company}-${intern.period}`}
-                  className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 flex flex-col justify-between neo-card"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="text-xs font-mono font-semibold text-[#E06300]">{intern.period}</span>
-                      <span className="text-xs font-mono text-[#181818]/60 dark:text-[#f2efe9]/60">
-                        {intern.location}
-                      </span>
-                    </div>
-                    <h3 className="font-['Space_Grotesk'] font-bold text-xl">{intern.title}</h3>
-                    <p className="text-sm font-semibold text-[#181818]/75 dark:text-[#f2efe9]/75 mb-3">
-                      {intern.company}
-                    </p>
-                    <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed mb-4">
-                      {intern.desc}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {intern.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="px-2.5 py-0.5 rounded bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818]/40 dark:border-white/30 text-[11px] font-mono"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+              {INTERNSHIPS.slice(0, 2).map(renderInternshipCard)}
+            </div>
+
+            <div
+              aria-hidden={!showAllInternships}
+              className={`grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                showAllInternships ? 'grid-rows-[1fr] opacity-100 mt-6' : 'grid-rows-[0fr] opacity-0 mt-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-1.5 pr-1.5">
+                  {INTERNSHIPS.slice(2).map(renderInternshipCard)}
                 </div>
-              ))}
+              </div>
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllInternships((prev) => !prev)}
+                aria-expanded={showAllInternships}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white text-sm font-semibold neo-btn cursor-pointer transition-colors"
+              >
+                <span>
+                  {showAllInternships ? 'Show Less Internships' : `View More Internships (${INTERNSHIPS.length - 2})`}
+                </span>
+                {showAllInternships ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              </button>
             </div>
           </div>
 

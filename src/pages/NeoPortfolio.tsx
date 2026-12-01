@@ -519,7 +519,7 @@ const NeoPortfolio: React.FC = () => {
       `}</style>
 
       {/* ─── TOP STICKY NAVBAR ──────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 bg-[#EAE6DF]/95 dark:bg-[#121212]/95 backdrop-blur-sm border-b-2 border-[#181818] dark:border-white/20">
+      <header className="sticky top-0 z-50 transform-gpu bg-[#EAE6DF]/95 dark:bg-[#121212]/95 backdrop-blur-sm border-b-2 border-[#181818] dark:border-white/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <a href="#top" className="inline-flex items-center gap-2.5 font-['Space_Grotesk'] font-bold text-base tracking-tight">
             <span className="w-8 h-8 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] flex items-center justify-center text-xs font-['Space_Grotesk'] font-bold border-2 border-[#181818]">
@@ -580,35 +580,35 @@ const NeoPortfolio: React.FC = () => {
             </button>
           </div>
         </div>
-
-        {/* Mobile Overlay Drawer (fades/scales in place without sliding down or shifting layout) */}
-        <div
-          aria-hidden={!mobileMenuOpen}
-          className={`md:hidden absolute top-full left-0 right-0 z-40 border-t-2 border-b-2 border-[#181818] dark:border-white/20 bg-[#EAE6DF]/98 dark:bg-[#141414]/98 backdrop-blur-md shadow-[0_6px_0_rgba(24,24,24,0.16)] px-3 py-3 flex flex-nowrap items-center justify-between gap-1.5 origin-top transition-all duration-300 ease-out ${
-            mobileMenuOpen
-              ? 'opacity-100 scale-100 pointer-events-auto visible'
-              : 'opacity-0 scale-[0.97] pointer-events-none invisible'
-          }`}
-        >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              onClick={() => {
-                setActiveNav(item.id);
-                setMobileMenuOpen(false);
-              }}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-center flex-1 transition-all ${
-                activeNav === item.id
-                  ? 'bg-[#E06300] text-[#181818] font-semibold neo-btn'
-                  : 'bg-[#F2EFE9] dark:bg-[#1E1E1E] border border-[#181818]/30 dark:border-white/20 hover:border-[#181818]'
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
       </header>
+
+      {/* Mobile Overlay Drawer (fixed GPU layer below header, fades/scales in place without scroll jitter) */}
+      <div
+        aria-hidden={!mobileMenuOpen}
+        className={`md:hidden fixed top-16 left-0 right-0 z-40 transform-gpu border-b-2 border-[#181818] dark:border-white/20 bg-[#EAE6DF] dark:bg-[#141414] shadow-[0_6px_0_rgba(24,24,24,0.16)] px-3 py-3 flex flex-nowrap items-center justify-between gap-1.5 origin-top transition-all duration-300 ease-out ${
+          mobileMenuOpen
+            ? 'opacity-100 scale-100 pointer-events-auto visible'
+            : 'opacity-0 scale-[0.97] pointer-events-none invisible'
+        }`}
+      >
+        {NAV_ITEMS.map((item) => (
+          <a
+            key={item.id}
+            href={item.href}
+            onClick={() => {
+              setActiveNav(item.id);
+              setMobileMenuOpen(false);
+            }}
+            className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-center flex-1 transition-colors ${
+              activeNav === item.id
+                ? 'bg-[#E06300] text-[#181818] font-semibold neo-btn'
+                : 'bg-[#F2EFE9] dark:bg-[#1E1E1E] border border-[#181818]/30 dark:border-white/20 hover:border-[#181818]'
+            }`}
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
 
       {/* ─── HERO SECTION ──────────────────────────────────────────────── */}
       <section

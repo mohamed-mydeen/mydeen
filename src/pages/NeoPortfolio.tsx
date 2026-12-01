@@ -185,7 +185,7 @@ const NAV_ITEMS = [
 const NeoPortfolio: React.FC = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
   const isDark = theme === 'dark';
-  const [activeNav, setActiveNav] = useState('work');
+  const [activeNav, setActiveNav] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -195,8 +195,19 @@ const NeoPortfolio: React.FC = () => {
     );
     if (sections.length === 0) return;
 
+    const handleScroll = () => {
+      if (window.scrollY < 120) {
+        setActiveNav('');
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
     const observer = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 120) {
+          setActiveNav('');
+          return;
+        }
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setActiveNav(entry.target.id);
@@ -207,7 +218,10 @@ const NeoPortfolio: React.FC = () => {
     );
 
     sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   const handleCopyEmail = async () => {
@@ -355,7 +369,10 @@ const NeoPortfolio: React.FC = () => {
       </header>
 
       {/* ─── HERO SECTION ──────────────────────────────────────────────── */}
-      <section id="top" className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-14 sm:py-20 lg:py-24">
+      <section
+        id="top"
+        className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 min-h-[calc(100svh-4rem)] flex items-center py-12 sm:py-16 lg:py-20"
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
             <h1 className="font-['Space_Grotesk'] font-bold text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight">

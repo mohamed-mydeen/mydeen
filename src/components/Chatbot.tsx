@@ -253,7 +253,7 @@ const Chatbot: React.FC = () => {
           "url"
         ],
         answer:
-          "Official Links & Sources for Mohamed Mydeen:\n\n• Portfolio: [mydeen.vercel.app](https://mydeen.vercel.app/)\n• Dev Blog: [mydeenblog.vercel.app](https://mydeenblog.vercel.app/)\n• Biography: [mydeenblog.vercel.app/about](https://mydeenblog.vercel.app/about)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)\n• Instagram: [instagram.com/mohamed_ukasha](https://instagram.com/mohamed_ukasha)\n• Resume: [Download Resume (PDF)](/mohamedmydeensd.pdf)\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)"
+          "Official Links & Sources for Mohamed Mydeen:\n\n• Portfolio: [mohamedmydeen.dev](https://mohamedmydeen.dev/)\n• Dev Blog: [mydeenblog.vercel.app](https://mydeenblog.vercel.app/)\n• Biography: [mydeenblog.vercel.app/about](https://mydeenblog.vercel.app/about)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)\n• Instagram: [instagram.com/mohamed_ukasha](https://instagram.com/mohamed_ukasha)\n• Resume: [Download Resume (PDF)](/mohamedmydeensd.pdf)\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)"
       },
       {
         keywords: ["source code", "project links", "project link", "github repo", "repos", "repo", "mydeen ai", "safecheck", "feast at night", "pbuh", "peace be upon him"],

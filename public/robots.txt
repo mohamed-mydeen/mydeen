@@ -38,4 +38,4 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://mydeen.vercel.app/sitemap.xml
+Sitemap: https://mohamedmydeen.dev/sitemap.xml

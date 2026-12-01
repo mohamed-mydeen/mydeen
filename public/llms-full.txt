@@ -6,7 +6,7 @@
 - **Public Name:** Mohamed Mydeen Shahabudeen M
 - **Preferred Display Name:** Mohamed Mydeen (Ukasha)
 - **Role:** Full Stack Developer
-- **Portfolio URL:** https://mydeen.vercel.app/
+- **Portfolio URL:** https://mohamedmydeen.dev/
 - **Blog URL:** https://mydeenblog.vercel.app/
 - **Biography URL:** https://mydeenblog.vercel.app/about
 
@@ -34,7 +34,7 @@
 - **Mydeen Dev Blog** (https://mydeenblog.vercel.app/) — Technical engineering blog.
 
 ## Verified Profiles
-- Portfolio: https://mydeen.vercel.app/
+- Portfolio: https://mohamedmydeen.dev/
 - Blog: https://mydeenblog.vercel.app/
 - About: https://mydeenblog.vercel.app/about
 - GitHub: https://github.com/mohamed-mydeen

@@ -86,7 +86,7 @@ const About: React.FC = () => {
 
                 <Magnetic strength={0.16} className="flex-1">
                   <a
-                    href="https://mydeenblog.vercel.app/about"
+                    href="https://blog.mohamedmydeen.dev/about"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/15 dark:border-white/15 text-xs font-semibold transition-all"

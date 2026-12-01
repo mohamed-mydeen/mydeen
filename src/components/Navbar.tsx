@@ -103,7 +103,7 @@ const Navbar: React.FC = () => {
               );
             })}
             <a
-              href="https://mydeenblog.vercel.app/about"
+              href="https://blog.mohamedmydeen.dev/about"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-medium transition-colors text-[#181818]/70 dark:text-slate-300 hover:text-[#A5A79B] dark:hover:text-[#E8D2B5] inline-flex items-center gap-1.5 group"

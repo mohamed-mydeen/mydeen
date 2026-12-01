@@ -793,7 +793,7 @@ const NeoPortfolio: React.FC = () => {
                   <span>Resume</span>
                 </a>
                 <a
-                  href="https://mydeenblog.vercel.app/"
+                  href="https://blog.mohamedmydeen.dev/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
@@ -1216,7 +1216,7 @@ const NeoPortfolio: React.FC = () => {
                 </a>
               ))}
               <a
-                href="https://mydeenblog.vercel.app/about"
+                href="https://blog.mohamedmydeen.dev/about"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 hover:text-[#E06300] transition-colors"
@@ -1237,7 +1237,7 @@ const NeoPortfolio: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
-                href="https://mydeenblog.vercel.app/about"
+                href="https://blog.mohamedmydeen.dev/about"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 font-bold text-[#E06300] hover:underline underline-offset-4"
@@ -1270,7 +1270,7 @@ const NeoPortfolio: React.FC = () => {
                 { icon: Linkedin, href: 'https://linkedin.com/in/mohamed-mydeen4262', label: 'LinkedIn' },
                 { icon: Instagram, href: 'https://instagram.com/mohamed_ukasha', label: 'Instagram' },
                 { icon: Globe, href: 'https://about.me/mohamedmydeen', label: 'about.me' },
-                { icon: BookOpen, href: 'https://mydeenblog.vercel.app/about', label: 'Blog & Articles' },
+                { icon: BookOpen, href: 'https://blog.mohamedmydeen.dev/about', label: 'Blog & Articles' },
                 {
                   icon: MapPin,
                   href: 'https://www.google.com/maps/contrib/100933190595032532131/reviews/@10.100966,77.1627555,577893m/data=!3m2!1e3!4b1!4m3!8m2!3m1!1e1?authuser=1&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D',

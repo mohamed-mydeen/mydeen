@@ -31,12 +31,12 @@ const PRODUCTS: Product[] = [
     name: 'Mydeen Dev Blog',
     initial: 'B',
     gradient: 'from-blue-600 to-indigo-600',
-    liveUrl: 'https://mydeenblog.vercel.app/about',
+    liveUrl: 'https://blog.mohamedmydeen.dev/about',
     iconSources: [
       '/my%20photo.png',
       '/blog-icon.svg',
-      'https://mydeenblog.vercel.app/favicon.svg',
-      'https://mydeenblog.vercel.app/apple-touch-icon.png',
+      'https://blog.mohamedmydeen.dev/favicon.svg',
+      'https://blog.mohamedmydeen.dev/apple-touch-icon.png',
     ],
   },
   {

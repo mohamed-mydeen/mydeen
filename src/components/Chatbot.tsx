@@ -200,7 +200,7 @@ const Chatbot: React.FC = () => {
     };
   }, [open]);
 
-  // Comprehensive FAQs curated from https://mydeenblog.vercel.app/about and portfolio
+  // Comprehensive FAQs curated from https://blog.mohamedmydeen.dev/about and portfolio
   const faqs: FAQ[] = useMemo(
     () => [
       {
@@ -255,7 +255,7 @@ const Chatbot: React.FC = () => {
           "url"
         ],
         answer:
-          "Official Links & Sources for Mohamed Mydeen:\n\n• Portfolio: [mohamedmydeen.dev](https://mohamedmydeen.dev/)\n• Dev Blog: [mydeenblog.vercel.app](https://mydeenblog.vercel.app/)\n• Biography: [mydeenblog.vercel.app/about](https://mydeenblog.vercel.app/about)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)\n• Instagram: [instagram.com/mohamed_ukasha](https://instagram.com/mohamed_ukasha)\n• Resume: [Download Resume (PDF)](/mohamedmydeensd.pdf)\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)"
+          "Official Links & Sources for Mohamed Mydeen:\n\n• Portfolio: [mohamedmydeen.dev](https://mohamedmydeen.dev/)\n• Dev Blog: [blog.mohamedmydeen.dev](https://blog.mohamedmydeen.dev/)\n• Biography: [blog.mohamedmydeen.dev/about](https://blog.mohamedmydeen.dev/about)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)\n• Instagram: [instagram.com/mohamed_ukasha](https://instagram.com/mohamed_ukasha)\n• Resume: [Download Resume (PDF)](/mohamedmydeensd.pdf)\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)"
       },
       {
         keywords: ["source code", "project links", "project link", "github repo", "repos", "repo", "mydeen ai", "safecheck", "feast at night", "pbuh", "peace be upon him"],
@@ -269,7 +269,7 @@ const Chatbot: React.FC = () => {
       },
       {
         keywords: ["blog", "article", "articles", "writing", "news", "mydeenblog"],
-        answer: "Mohamed publishes engineering journals and tutorials on AI, full-stack systems, and modern web architecture:\n\n• [Mydeen Dev Blog](https://mydeenblog.vercel.app/)\n• [About Mohamed Mydeen](https://mydeenblog.vercel.app/about)"
+        answer: "Mohamed publishes engineering journals and tutorials on AI, full-stack systems, and modern web architecture:\n\n• [Mydeen Dev Blog](https://blog.mohamedmydeen.dev/)\n• [About Mohamed Mydeen](https://blog.mohamedmydeen.dev/about)"
       },
       {
         keywords: ["philosophy", "quote", "values", "faith", "motto"],
@@ -318,7 +318,7 @@ const Chatbot: React.FC = () => {
     const fallbacks = [
       "That's a thoughtful question! I know all about Mohamed's childhood turning point, role models (Prophet Muhammad ﷺ & Sundar Pichai), future visions, tech stack, and projects. Ask me about any of these!",
       "I'm here to share Mohamed's story and technical milestones! Would you like to know about his Best Student recognition, college education, or future aspirations?",
-      "Feel free to ask about Mohamed's projects like Mydeen AI, SafeCheck ML, Feast At Night, or his technical writing on [mydeenblog.vercel.app](https://mydeenblog.vercel.app/)!"
+      "Feel free to ask about Mohamed's projects like Mydeen AI, SafeCheck ML, Feast At Night, or his technical writing on [blog.mohamedmydeen.dev](https://blog.mohamedmydeen.dev/)!"
     ];
     return fallbacks[Math.floor(Math.random() * fallbacks.length)];
   }, [faqs]);

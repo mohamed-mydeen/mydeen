@@ -25,7 +25,7 @@ export const projectsData: ProjectType[] = [
     category: "web",
     technologies: ["React", "FastAPI", "TypeScript", "Tailwind CSS"],
     github: "https://github.com/mohamed-mydeen/mydeenblog",
-    demo: "https://mydeenblog.vercel.app/about"
+    demo: "https://blog.mohamedmydeen.dev/about"
   },
   {
     title: "Intelligent Business Card Data Extracter and Manager",

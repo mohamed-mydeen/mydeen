@@ -370,7 +370,7 @@ const Hero: React.FC = () => {
                   LINKEDIN
                 </a>
                 <a
-                  href="https://mydeenblog.vercel.app/about"
+                  href="https://blog.mohamedmydeen.dev/about"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:underline opacity-80 hover:opacity-100 transition-opacity tracking-wider uppercase text-[#181818] dark:text-[#f2efe9]"
@@ -492,7 +492,7 @@ const Hero: React.FC = () => {
                   <Linkedin size={16} />
                 </a>
                 <a 
-                  href="https://mydeenblog.vercel.app/about" 
+                  href="https://blog.mohamedmydeen.dev/about" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="w-9 h-9 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center hover:opacity-70 transition-opacity" 

@@ -13,8 +13,8 @@
 
 ## Key Links
 - [Official Portfolio](https://mohamedmydeen.dev/): Projects, internships, education, skills, and contact.
-- [Official Blog](https://mydeenblog.vercel.app/): Technical articles and engineering journal.
-- [Official Biography](https://mydeenblog.vercel.app/about): Full biography, academic background, and achievements.
+- [Official Blog](https://blog.mohamedmydeen.dev/): Technical articles and engineering journal.
+- [Official Biography](https://blog.mohamedmydeen.dev/about): Full biography, academic background, and achievements.
 - [Extended Portfolio Summary](https://mohamedmydeen.dev/llms-full.txt): Detailed public list of internships, projects, skills, and certifications.
 
 ## Verified Profiles

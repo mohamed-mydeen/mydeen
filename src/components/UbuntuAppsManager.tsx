@@ -64,7 +64,7 @@ const APPS_DATA: AppItem[] = [
     categoryLabel: 'Engineering Platform',
     description: 'Official tech blog and engineering platform featuring in-depth articles on AI engineering, full-stack systems, modern architectures, and tutorials.',
     technologies: ['React', 'FastAPI', 'TypeScript', 'Tailwind CSS'],
-    liveUrl: 'https://mydeenblog.vercel.app/about',
+    liveUrl: 'https://blog.mohamedmydeen.dev/about',
     iconPath: '/my%20photo.png',
     iconFallbackInitial: 'B',
     gradient: 'from-blue-600 to-indigo-600',

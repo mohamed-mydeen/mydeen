@@ -7,8 +7,8 @@
 - **Preferred Display Name:** Mohamed Mydeen
 - **Role:** Full Stack Developer
 - **Portfolio URL:** https://mohamedmydeen.dev/
-- **Blog URL:** https://mydeenblog.vercel.app/
-- **Biography URL:** https://mydeenblog.vercel.app/about
+- **Blog URL:** https://blog.mohamedmydeen.dev/
+- **Biography URL:** https://blog.mohamedmydeen.dev/about
 
 ## Education
 - **B.Tech in Computer Science & Business Systems (CSBS)** — Francis Xavier Engineering College, Tirunelveli, Tamil Nadu, India (2023 – 2027, expected graduation: 2027, CGPA: 7.81)
@@ -31,12 +31,12 @@
 - **SafeCheck ML** — Phishing and deceptive URL detection system using machine learning.
 - **Feast At Night** — Night food ordering and delivery PWA concept.
 - **Peace Be Upon Him (PBUH)** — Islamic spiritual companion web and mobile app.
-- **Mydeen Dev Blog** (https://mydeenblog.vercel.app/) — Technical engineering blog.
+- **Mydeen Dev Blog** (https://blog.mohamedmydeen.dev/) — Technical engineering blog.
 
 ## Verified Profiles
 - Portfolio: https://mohamedmydeen.dev/
-- Blog: https://mydeenblog.vercel.app/
-- About: https://mydeenblog.vercel.app/about
+- Blog: https://blog.mohamedmydeen.dev/
+- About: https://blog.mohamedmydeen.dev/about
 - GitHub: https://github.com/mohamed-mydeen
 - LinkedIn: https://linkedin.com/in/mohamed-mydeen4262
 - Instagram: https://instagram.com/mohamed_ukasha

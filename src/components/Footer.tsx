@@ -37,7 +37,7 @@ const Footer: React.FC = () => {
               <span>LinkedIn</span>
             </a>
             <a
-              href="https://mydeenblog.vercel.app/about"
+              href="https://blog.mohamedmydeen.dev/about"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-transparent border border-[#A5A79B]/40 dark:border-white/20 hover:bg-[#A5A79B]/15 dark:hover:bg-white/5 text-[#181818] dark:text-white px-5 py-2.5 rounded-md font-semibold transition-colors duration-200"
@@ -81,12 +81,12 @@ const Footer: React.FC = () => {
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 text-xs font-mono">
             <a 
-              href="https://mydeenblog.vercel.app/about"
+              href="https://blog.mohamedmydeen.dev/about"
               target="_blank" 
               rel="noopener noreferrer"
               className="opacity-60 hover:opacity-100 transition-opacity break-all underline underline-offset-2"
             >
-              https://mydeenblog.vercel.app/about
+              https://blog.mohamedmydeen.dev/about
             </a>
             <span className="opacity-30 hidden sm:inline">&bull;</span>
             <a 

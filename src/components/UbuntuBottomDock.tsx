@@ -88,7 +88,7 @@ export const UbuntuBottomDock: React.FC<UbuntuBottomDockProps> = ({
       id: 'blog',
       name: 'Mydeen Dev Blog',
       type: 'link',
-      url: 'https://mydeenblog.vercel.app/about',
+      url: 'https://blog.mohamedmydeen.dev/about',
       iconPath: '/my%20photo.png',
       isRunning: true
     },

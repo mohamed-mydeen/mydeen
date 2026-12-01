@@ -104,28 +104,43 @@ const BookPage: React.FC<BookPageProps> = ({
 }) => {
   const step = total > 1 ? 1 / (total - 1) : 1;
   const center = total > 1 ? index / (total - 1) : 0;
-  const inputRange: [number, number, number] = [center - step, center, center + step];
 
-  const rotateY = useTransform(
-    scrollXProgress,
-    inputRange,
-    prefersReducedMotion || total <= 1 ? [0, 0, 0] : [18, 0, -24]
-  );
-  const scale = useTransform(
-    scrollXProgress,
-    inputRange,
-    prefersReducedMotion || total <= 1 ? [1, 1, 1] : [0.96, 1, 0.96]
-  );
-  const opacity = useTransform(
-    scrollXProgress,
-    inputRange,
-    total <= 1 ? [1, 1, 1] : [0.58, 1, 0.58]
-  );
-  const foldShadowOpacity = useTransform(
-    scrollXProgress,
-    inputRange,
-    prefersReducedMotion || total <= 1 ? [0, 0, 0] : [0.14, 0, 0.16]
-  );
+  let inputRange: number[];
+  let rotateYRange: number[];
+  let scaleRange: number[];
+  let opacityRange: number[];
+  let shadowRange: number[];
+
+  if (total <= 1) {
+    inputRange = [0, 1];
+    rotateYRange = [0, 0];
+    scaleRange = [1, 1];
+    opacityRange = [1, 1];
+    shadowRange = [0, 0];
+  } else if (index === 0) {
+    inputRange = [0, step];
+    rotateYRange = prefersReducedMotion ? [0, 0] : [0, -24];
+    scaleRange = prefersReducedMotion ? [1, 1] : [1, 0.96];
+    opacityRange = [1, 0.58];
+    shadowRange = prefersReducedMotion ? [0, 0] : [0, 0.16];
+  } else if (index === total - 1) {
+    inputRange = [Math.max(0, 1 - step), 1];
+    rotateYRange = prefersReducedMotion ? [0, 0] : [18, 0];
+    scaleRange = prefersReducedMotion ? [1, 1] : [0.96, 1];
+    opacityRange = [0.58, 1];
+    shadowRange = prefersReducedMotion ? [0, 0] : [0.14, 0];
+  } else {
+    inputRange = [Math.max(0, center - step), center, Math.min(1, center + step)];
+    rotateYRange = prefersReducedMotion ? [0, 0, 0] : [18, 0, -24];
+    scaleRange = prefersReducedMotion ? [1, 1, 1] : [0.96, 1, 0.96];
+    opacityRange = [0.58, 1, 0.58];
+    shadowRange = prefersReducedMotion ? [0, 0, 0] : [0.14, 0, 0.16];
+  }
+
+  const rotateY = useTransform(scrollXProgress, inputRange, rotateYRange);
+  const scale = useTransform(scrollXProgress, inputRange, scaleRange);
+  const opacity = useTransform(scrollXProgress, inputRange, opacityRange);
+  const foldShadowOpacity = useTransform(scrollXProgress, inputRange, shadowRange);
 
   return (
     <article

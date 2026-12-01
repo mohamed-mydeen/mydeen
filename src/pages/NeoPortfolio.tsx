@@ -581,13 +581,13 @@ const NeoPortfolio: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Overlay Drawer (floats over hero without shifting layout) */}
+        {/* Mobile Overlay Drawer (fades/scales in place without sliding down or shifting layout) */}
         <div
           aria-hidden={!mobileMenuOpen}
-          className={`md:hidden absolute top-full left-0 right-0 z-40 border-t-2 border-b-2 border-[#181818] dark:border-white/20 bg-[#EAE6DF]/98 dark:bg-[#141414]/98 backdrop-blur-md shadow-[0_6px_0_rgba(24,24,24,0.16)] px-3 py-3 flex flex-nowrap items-center justify-between gap-1.5 transition-all duration-300 ease-out ${
+          className={`md:hidden absolute top-full left-0 right-0 z-40 border-t-2 border-b-2 border-[#181818] dark:border-white/20 bg-[#EAE6DF]/98 dark:bg-[#141414]/98 backdrop-blur-md shadow-[0_6px_0_rgba(24,24,24,0.16)] px-3 py-3 flex flex-nowrap items-center justify-between gap-1.5 origin-top transition-all duration-300 ease-out ${
             mobileMenuOpen
-              ? 'opacity-100 translate-y-0 pointer-events-auto visible'
-              : 'opacity-0 -translate-y-2 pointer-events-none invisible'
+              ? 'opacity-100 scale-100 pointer-events-auto visible'
+              : 'opacity-0 scale-[0.97] pointer-events-none invisible'
           }`}
         >
           {NAV_ITEMS.map((item) => (

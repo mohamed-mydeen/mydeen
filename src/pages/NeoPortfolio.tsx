@@ -845,16 +845,16 @@ const NeoPortfolio: React.FC = () => {
               {CERTIFICATIONS.map((cert) => (
                 <div
                   key={cert.name}
-                  className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-4 flex flex-col justify-between neo-card"
+                  className="rounded-xl bg-[#E06300] text-[#181818] p-4 flex flex-col justify-between neo-card"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-[11px] font-mono font-semibold text-[#E06300]">{cert.issuer}</span>
-                      <span className="px-2 py-0.5 rounded bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818] dark:border-white/40 text-[10px] font-mono font-semibold">
+                      <span className="text-[11px] font-mono font-bold text-[#181818]/85">{cert.issuer}</span>
+                      <span className="px-2 py-0.5 rounded bg-[#F2EFE9] text-[#181818] border border-[#181818] text-[10px] font-mono font-semibold">
                         {cert.detail}
                       </span>
                     </div>
-                    <h3 className="font-['Space_Grotesk'] font-bold text-base leading-snug">{cert.name}</h3>
+                    <h3 className="font-['Space_Grotesk'] font-bold text-base leading-snug text-[#181818]">{cert.name}</h3>
                   </div>
                 </div>
               ))}

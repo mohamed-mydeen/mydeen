@@ -661,7 +661,7 @@ const NeoPortfolio: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 w-72 sm:w-80 flex items-center justify-between gap-2.5">
+            <div className="mt-6 w-72 sm:w-80 flex items-center justify-center gap-3">
               {[
                 { icon: Github, href: 'https://github.com/mohamed-mydeen', label: 'GitHub' },
                 { icon: Linkedin, href: 'https://linkedin.com/in/mohamed-mydeen4262', label: 'LinkedIn' },
@@ -673,10 +673,10 @@ const NeoPortfolio: React.FC = () => {
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={label}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white text-xs font-semibold neo-btn transition-colors"
+                  title={label}
+                  className="w-10 h-10 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white flex items-center justify-center neo-btn transition-colors"
                 >
-                  <Icon size={14} />
-                  <span>{label}</span>
+                  <Icon size={17} />
                 </a>
               ))}
             </div>

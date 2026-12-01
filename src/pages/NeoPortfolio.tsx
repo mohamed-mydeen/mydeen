@@ -612,23 +612,23 @@ const NeoPortfolio: React.FC = () => {
       {/* ─── HERO SECTION ──────────────────────────────────────────────── */}
       <section
         id="top"
-        className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 min-h-[calc(100svh-4rem)] flex items-center py-12 sm:py-16 lg:py-20"
+        className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 min-h-[calc(100svh-4rem)] flex items-center py-5 sm:py-16 lg:py-20"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <h1 className="font-['Space_Grotesk'] font-bold text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-3 sm:space-y-6">
+            <h1 className="font-['Space_Grotesk'] font-bold text-[28px] sm:text-5xl lg:text-[52px] leading-[1.1] lg:leading-[1.08] tracking-tight">
               Hi, I&apos;m Mohamed Mydeen Shahabudeen M. Full Stack Developer.
             </h1>
 
-            <p className="text-base sm:text-lg text-[#181818]/75 dark:text-[#f2efe9]/75 max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-lg text-[#181818]/75 dark:text-[#f2efe9]/75 max-w-xl leading-snug sm:leading-relaxed">
               &ldquo;Whoever travels a path in search of knowledge, GOD will make easy for him a path to
               Paradise.&rdquo;
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E06300] text-[#181818] text-sm font-semibold neo-btn"
+                className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-[#E06300] text-[#181818] text-xs sm:text-sm font-semibold neo-btn"
               >
                 <span>See my work</span>
                 <ArrowRight size={15} />
@@ -637,7 +637,7 @@ const NeoPortfolio: React.FC = () => {
                 href="/mohamedmydeensd.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] text-sm font-semibold neo-btn"
+                className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] text-xs sm:text-sm font-semibold neo-btn"
               >
                 <FileDown size={15} />
                 <span>Download Resume</span>
@@ -647,7 +647,7 @@ const NeoPortfolio: React.FC = () => {
 
           {/* Portrait Card + Tilted Badge + Social Links */}
           <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
-            <div className="relative w-72 sm:w-80">
+            <div className="relative w-48 sm:w-80">
               <div className="rounded-xl overflow-hidden bg-[#DDD8CE] dark:bg-[#1E1E1E] neo-card aspect-[4/4.2]">
                 <img
                   src="/my photo.png"
@@ -655,12 +655,12 @@ const NeoPortfolio: React.FC = () => {
                   className="w-full h-full object-cover object-top"
                 />
               </div>
-              <div className="absolute -bottom-3 -left-3 sm:-left-4 px-3.5 py-1.5 rounded-lg bg-[#F2EFE9] dark:bg-[#181818] text-xs font-mono font-semibold -rotate-3 neo-btn">
+              <div className="absolute -bottom-2.5 -left-2.5 sm:-bottom-3 sm:-left-4 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg bg-[#F2EFE9] dark:bg-[#181818] text-[10px] sm:text-xs font-mono font-semibold -rotate-3 neo-btn">
                 Full Stack Developer
               </div>
             </div>
 
-            <div className="mt-10 w-72 sm:w-80 flex items-center justify-center gap-3">
+            <div className="mt-6 sm:mt-10 w-48 sm:w-80 flex items-center justify-center gap-2.5 sm:gap-3">
               {[
                 { icon: Github, href: 'https://github.com/mohamed-mydeen', label: 'GitHub' },
                 { icon: Linkedin, href: 'https://linkedin.com/in/mohamed-mydeen4262', label: 'LinkedIn' },
@@ -673,9 +673,9 @@ const NeoPortfolio: React.FC = () => {
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={label}
                   title={label}
-                  className="w-10 h-10 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white flex items-center justify-center neo-btn transition-colors"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white flex items-center justify-center neo-btn transition-colors"
                 >
-                  <Icon size={17} />
+                  <Icon size={16} />
                 </a>
               ))}
             </div>

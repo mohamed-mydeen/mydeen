@@ -584,7 +584,7 @@ const NeoPortfolio: React.FC = () => {
         {/* Mobile Overlay Drawer (floats over hero without shifting layout) */}
         <div
           aria-hidden={!mobileMenuOpen}
-          className={`md:hidden absolute top-full left-0 right-0 z-40 border-t-2 border-b-2 border-[#181818] dark:border-white/20 bg-[#EAE6DF]/98 dark:bg-[#141414]/98 backdrop-blur-md shadow-[0_6px_0_rgba(24,24,24,0.16)] px-4 py-3.5 flex flex-wrap gap-2 transition-all duration-300 ease-out ${
+          className={`md:hidden absolute top-full left-0 right-0 z-40 border-t-2 border-b-2 border-[#181818] dark:border-white/20 bg-[#EAE6DF]/98 dark:bg-[#141414]/98 backdrop-blur-md shadow-[0_6px_0_rgba(24,24,24,0.16)] px-3 py-3 flex flex-nowrap items-center justify-between gap-1.5 transition-all duration-300 ease-out ${
             mobileMenuOpen
               ? 'opacity-100 translate-y-0 pointer-events-auto visible'
               : 'opacity-0 -translate-y-2 pointer-events-none invisible'
@@ -598,7 +598,7 @@ const NeoPortfolio: React.FC = () => {
                 setActiveNav(item.id);
                 setMobileMenuOpen(false);
               }}
-              className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-center flex-1 transition-all ${
                 activeNav === item.id
                   ? 'bg-[#E06300] text-[#181818] font-semibold neo-btn'
                   : 'bg-[#F2EFE9] dark:bg-[#1E1E1E] border border-[#181818]/30 dark:border-white/20 hover:border-[#181818]'

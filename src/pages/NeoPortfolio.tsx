@@ -2,11 +2,15 @@ import React, { useContext, useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
+  BookOpen,
+  Briefcase,
   Check,
   Copy,
   FileDown,
   Github,
   Globe,
+  GraduationCap,
   Instagram,
   Linkedin,
   Mail,
@@ -17,131 +21,164 @@ import {
 } from 'lucide-react';
 import { ThemeContext } from '../context/ThemeContext';
 
-interface NeoProject {
-  status: string;
-  tagline: string;
+interface ProjectItem {
   title: string;
   description: string;
-  stack: string[];
-  image?: string;
+  category: string;
+  technologies: string[];
+  github?: string;
   demo?: string;
-  source?: string;
-  note?: string;
+  image?: string;
 }
 
-const NEO_PROJECTS: NeoProject[] = [
+const PROJECTS_DATA: ProjectItem[] = [
   {
-    status: 'Live',
-    tagline: 'Conversational AI platform',
-    title: 'Mydeen AI',
+    title: 'Mydeen AI – Conversational Platform',
     description:
-      'Full-stack conversational AI assistant supporting real-time streaming responses, contextual memory, web-grounded search, image analysis, and OCR document understanding.',
-    stack: ['React.js', 'FastAPI', 'Groq API', 'Supabase', 'PostgreSQL', 'YOLOv8'],
-    image: '/mydeenai-original-hd.png',
+      'Full-stack conversational AI assistant supporting real-time streaming responses, contextual memory, web-grounded search, image analysis, OCR document understanding, and an installable PWA experience.',
+    category: 'AI',
+    technologies: ['React.js', 'FastAPI', 'Groq API', 'Supabase', 'PostgreSQL', 'YOLOv8', 'PWA'],
+    github: 'https://github.com/mohamed-mydeen/mydeen',
     demo: 'https://mydeenai.vercel.app/',
-    source: 'https://github.com/mohamed-mydeen/mydeen',
+    image: '/mydeenai-original-hd.png',
   },
   {
-    status: 'Live',
-    tagline: 'ML phishing & URL security tool',
-    title: 'SafeCheck ML',
+    title: 'Food Ordering PWA',
     description:
-      'Event-driven security system to detect seasonal fraudulent websites using URL analysis, SSL validation, domain age checks, redirection tracking, and explainable risk scoring.',
-    stack: ['Python', 'Cybersecurity', 'Risk Analysis', 'Streamlit', 'SQLite'],
-    image: '/safecheck-icon.png',
-    demo: 'https://seasonal-deceptive-website-detector.streamlit.app/',
-    source: 'https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector',
-  },
-  {
-    status: 'Live',
-    tagline: 'Mobile-first food ordering PWA',
-    title: 'Feast At Night',
-    description:
-      'Full-stack Progressive Web Application for night food ordering with AI-driven recommendations, secure authentication flows, real-time cart management, and installable offline support.',
-    stack: ['React.js', 'Node.js', 'MongoDB', 'Tailwind CSS', 'PWA'],
-    image: '/preview.png',
+      'Full-stack Progressive Web Application for food delivery with AI-driven recommendations, secure authentication flows, real-time cart management, and a mobile-first interface.',
+    category: 'Web',
+    technologies: ['React.js', 'Node.js', 'MongoDB', 'Tailwind CSS', 'PWA'],
+    github: 'https://github.com/mohamed-mydeen/Food-order-app',
     demo: 'https://mpmhub.vercel.app/',
-    source: 'https://github.com/mohamed-mydeen/Food-order-app',
+    image: '/preview.png',
   },
   {
-    status: 'Live',
-    tagline: 'Islamic spiritual companion app',
-    title: 'Peace Be Upon Him',
+    title: 'Deceptive Website Detection System',
     description:
-      'Clean web application & Android APK built for daily spiritual reflection, accessible reading experience, and fast offline-friendly performance.',
-    stack: ['React.js', 'TypeScript', 'Tailwind CSS', 'PWA'],
-    image: '/pbuh-logo.png',
-    demo: 'https://pbuh.vercel.app/',
-    note: 'Contact for private source repository',
-  },
-];
-
-const SERVICES = [
-  {
-    title: 'Full-Stack Web Apps',
-    body: 'End-to-end web products using React, TypeScript, Spring Boot, or FastAPI with clean architecture, authentication, and fast responsive UI.',
-    cta: 'Start a project',
-    href: '#contact',
+      'Event-driven security tool to detect seasonal fraudulent websites using URL analysis, SSL validation, domain age checks, redirection detection, and explainable risk scoring.',
+    category: 'Software',
+    technologies: ['Python', 'Cybersecurity', 'Risk Analysis', 'Streamlit', 'SQLite'],
+    github: 'https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector',
+    demo: 'https://seasonal-deceptive-website-detector.streamlit.app/',
+    image: '/safecheck-icon.png',
   },
   {
-    title: 'AI & RAG Assistants',
-    body: 'Practical LLM integrations with streaming inference, document OCR, image analysis, and structured workflows built for real users.',
-    cta: 'Explore AI work',
-    href: '#work',
+    title: 'Intelligent Business Card Extractor',
+    description:
+      'Application that extracts structured contact details from business cards using OCR technology with database storage and real-time processing.',
+    category: 'Software',
+    technologies: ['Python', 'EasyOCR', 'MySQL', 'Streamlit'],
+    github: 'https://github.com/M-Mohamed-Mydeen-Shahabudeen/Intelligent-Business-Card-Data-Extractor-and-Manager',
   },
   {
-    title: 'Backend & API Systems',
-    body: 'Reliable REST APIs, database modeling in PostgreSQL/MySQL/MongoDB, automated pipelines, and production deployment.',
-    cta: 'Let’s work together',
-    href: '#contact',
+    title: 'Face Detection & Authentication System',
+    description:
+      'Real-time face detection and authentication system using computer vision techniques with credential validation.',
+    category: 'AI',
+    technologies: ['Python', 'OpenCV', 'Tkinter', 'pandas'],
+    github: 'https://github.com/M-Mohamed-Mydeen-Shahabudeen/Real-time-Face-Detection-and-Authentication-System-Using-OpenCV-',
   },
-];
-
-const MILESTONES = [
-  { date: '2005', label: 'Born in Melapalayam, Tirunelveli', href: 'https://mydeenblog.vercel.app/my-story' },
-  { date: '7th Std', label: 'Turning Point — 2nd Rank in Class', href: 'https://mydeenblog.vercel.app/about' },
-  { date: '2022–23', label: 'Best Student of the Year Award', href: 'https://mydeenblog.vercel.app/about' },
-  { date: '2023', label: 'Joined FXEC (B.Tech CSBS)', href: 'https://mydeenblog.vercel.app/who-is-mohamed-mydeen' },
-  { date: '2024', label: 'Shipped Mydeen AI & SafeCheck', href: 'https://mydeenai.vercel.app/' },
-  { date: '2025–26', label: 'Software Internships & Dev Blog', href: 'https://mydeenblog.vercel.app/' },
+  {
+    title: 'Music Player Using Data Structures',
+    description:
+      'Custom desktop music player built with a doubly circular linked list model and GUI to demonstrate practical data-structure engineering.',
+    category: 'Software',
+    technologies: ['Python', 'Data Structures', 'PyGame', 'Tkinter'],
+    github: 'https://github.com/M-Mohamed-Mydeen-Shahabudeen/Music-Player-Using-Double-Linked-List',
+  },
+  {
+    title: 'Symposium Website',
+    description:
+      'Responsive event and activity tracking application with customizable schedules and real-time analytics.',
+    category: 'Web',
+    technologies: ['React Native', 'Firebase', 'Redux', 'Chart.js'],
+  },
+  {
+    title: "Mydeen's Portfolio",
+    description:
+      'Centralized personal developer portfolio showcasing projects, internships, technical skills, and writing.',
+    category: 'Web',
+    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Vite'],
+  },
 ];
 
 const SKILLS_MATRIX = [
-  { group: 'Languages', items: ['Java', 'Python', 'TypeScript', 'JavaScript', 'SQL', 'C'] },
-  { group: 'Backend', items: ['FastAPI', 'Spring Boot', 'Node.js', 'Express'] },
-  { group: 'Frontend', items: ['React.js', 'Tailwind CSS', 'HTML5 / CSS3', 'PWA'] },
-  { group: 'Databases', items: ['PostgreSQL', 'MySQL', 'Supabase', 'MongoDB', 'SQLite'] },
-  { group: 'AI & ML', items: ['Groq API', 'YOLOv8', 'OpenCV', 'EasyOCR', 'Streamlit'] },
-  { group: 'Tools', items: ['Git', 'GitHub', 'Docker', 'Linux', 'Vercel'] },
+  { group: 'Languages', items: ['Java', 'C', 'Python', 'JavaScript'] },
+  { group: 'Web Tech', items: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'] },
+  { group: 'Backend', items: ['Spring Boot', 'REST APIs', 'Node.js'] },
+  { group: 'Databases', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'TiDB'] },
+  { group: 'Tools', items: ['Git', 'Docker', 'Postman', 'VS Code', 'MySQL Workbench'] },
+  {
+    group: 'Competencies',
+    items: [
+      'Problem Solving & Analytical Thinking',
+      'Team Collaboration & Adaptability',
+      'Time Management & Technical Leadership',
+    ],
+  },
 ];
 
-const BLOG_POSTS = [
+const INTERNSHIPS = [
   {
-    tag: 'AI Engineering',
-    title: 'Building Production-Ready AI APIs with FastAPI & Groq',
-    meta: 'May 10, 2025 · 12 min read',
-    href: 'https://mydeenblog.vercel.app/article/building-scalable-ai-with-fastapi-groq',
+    period: 'Remote USA • 1 Month',
+    title: 'Software Developer Intern',
+    company: 'Skill Software Inc',
+    location: 'USA (Remote)',
+    desc: 'Migrated legacy Selenium automation suites to Python Playwright, significantly improving automated test execution speed and pipeline reliability across cloud deployment workflows.',
+    tech: ['Python', 'Playwright', 'Selenium', 'AWS'],
   },
   {
-    tag: 'Backend',
-    title: 'Real-Time Features at Scale: Supabase Architecture Patterns',
-    meta: 'Apr 28, 2025 · 9 min read',
-    href: 'https://mydeenblog.vercel.app/article/supabase-real-time-architecture',
+    period: 'Jun 2024 – Jul 2024',
+    title: 'Full Stack Developer Intern',
+    company: 'Asta Systech Pvt. Ltd',
+    location: 'Tamil Nadu, India',
+    desc: 'Architected and engineered a full-stack CRUD web application with Java Spring Boot backend and React.js frontend, integrated with high-performance RESTful APIs.',
+    tech: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'REST API'],
   },
   {
-    tag: 'DevOps',
-    title: "What is DevOps? The Complete Beginner's Guide",
-    meta: 'Sep 1, 2026 · 8 min read',
-    href: 'https://mydeenblog.vercel.app/article/what-is-devops',
+    period: 'Jun 2025 – Jul 2025',
+    title: 'Full Stack Web Development Intern',
+    company: 'Gateway Software Solutions',
+    location: 'Coimbatore, India',
+    desc: 'Completed an intensive full-stack internship developing modern web platforms across frontend and backend technologies. Handled database layers and responsive client interfaces.',
+    tech: ['React.js', 'JavaScript', 'REST API', 'MySQL', 'Node.js'],
+  },
+  {
+    period: '2024 (1 Month)',
+    title: 'Data Application Intern',
+    company: 'IPCS Global',
+    location: 'Tamil Nadu, India',
+    desc: 'Engineered a data-driven web application using Python, Streamlit, and MySQL with responsive custom interface design and automated data processing.',
+    tech: ['Python', 'Streamlit', 'MySQL', 'HTML/CSS'],
+  },
+];
+
+const EDUCATION = [
+  {
+    period: '2023 – 2027',
+    degree: 'B.Tech in Computer Science & Business Systems',
+    institution: 'Francis Xavier Engineering College',
+    location: 'Tirunelveli, Tamil Nadu',
+    score: 'CGPA: 7.81',
+    desc: 'Rigorous computer science curriculum spanning Algorithms, Software Engineering, Database Architecture, Distributed Systems, Cloud Infrastructure, and Artificial Intelligence.',
+  },
+  {
+    period: '2021 – 2023',
+    degree: 'Higher Secondary Certificate (HSC)',
+    institution: 'Time Matric Higher Secondary School',
+    location: 'Tamil Nadu, India',
+    score: 'Percentage: 83.17%',
+    desc: 'Mathematics & Computer Science major. Built fundamental computer programming logic and algorithms.',
+    honors:
+      'Awarded Best Student of the Year (2022–2023) for outstanding character, discipline, consistency, and academic excellence.',
   },
 ];
 
 const NAV_ITEMS = [
   { label: 'Work', href: '#work', id: 'work' },
-  { label: 'Services', href: '#services', id: 'services' },
   { label: 'About', href: '#about', id: 'about' },
   { label: 'Skills', href: '#skills', id: 'skills' },
-  { label: 'Blog', href: '#blog', id: 'blog' },
+  { label: 'Experience', href: '#experience', id: 'experience' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
@@ -188,7 +225,6 @@ const NeoPortfolio: React.FC = () => {
       className="min-h-screen bg-[#EAE6DF] dark:bg-[#121212] text-[#181818] dark:text-[#f2efe9] selection:bg-[#E06300] selection:text-white transition-colors duration-300"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      {/* Subtle Graph Paper Grid CSS helper */}
       <style>{`
         .neo-grid-bg {
           background-image:
@@ -322,13 +358,13 @@ const NeoPortfolio: React.FC = () => {
       <section id="top" className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-14 sm:py-20 lg:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <h1 className="font-['Space_Grotesk'] font-bold text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] tracking-tight">
-              Hi, I&apos;m Mohamed Mydeen. I build AI systems and full-stack software.
+            <h1 className="font-['Space_Grotesk'] font-bold text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight">
+              Hi, I&apos;m Mohamed Mydeen Shahabudeen M. Full Stack Developer.
             </h1>
 
             <p className="text-base sm:text-lg text-[#181818]/75 dark:text-[#f2efe9]/75 max-w-xl leading-relaxed">
-              I&apos;m a Full Stack Developer and B.Tech CSBS student at Francis Xavier Engineering College. I turn ideas
-              into fast web applications, AI assistants, and reliable backend systems.
+              &ldquo;Whoever travels a path in search of knowledge, GOD will make easy for him a path to
+              Paradise.&rdquo;
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -362,40 +398,44 @@ const NeoPortfolio: React.FC = () => {
                 />
               </div>
               <div className="absolute -bottom-3 -left-3 sm:-left-4 px-3.5 py-1.5 rounded-lg bg-[#F2EFE9] dark:bg-[#181818] text-xs font-mono font-semibold -rotate-3 neo-btn">
-                aka Mydeen
+                Full Stack Developer
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── WORK / PROJECTS SECTION ───────────────────────────────────── */}
+      {/* ─── WORK / PROJECTS SECTION (ALL 8 ORIGINAL PROJECTS) ────────── */}
       <section id="work" className="bg-[#DDD8CE] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">Selected Work</h2>
+            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">Featured Projects</h2>
             <p className="text-sm sm:text-base text-[#181818]/70 dark:text-[#f2efe9]/70 mt-1.5">
-              Production builds, AI tools, and full-stack applications I&apos;ve shipped.
+              Explore individual builds—spanning AI systems, full-stack web apps, and software tools.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
-            {NEO_PROJECTS.map((proj) => (
+            {PROJECTS_DATA.map((proj) => (
               <article
                 key={proj.title}
                 className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] overflow-hidden flex flex-col justify-between neo-card"
               >
                 {/* Visual Preview Header */}
-                <div className="relative h-48 sm:h-52 bg-[#E3DFD7] dark:bg-[#141414] border-b-2 border-[#181818] dark:border-white/20 flex items-center justify-center p-6 overflow-hidden">
+                <div className="relative h-44 sm:h-48 bg-[#E3DFD7] dark:bg-[#141414] border-b-2 border-[#181818] dark:border-white/20 flex items-center justify-center p-6 overflow-hidden">
                   <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-[#E06300] text-[#181818] text-[11px] font-mono font-bold border border-[#181818]">
-                    {proj.status}
+                    {proj.demo ? 'Live' : proj.category}
                   </span>
-                  {proj.image && (
+                  {proj.image ? (
                     <img
                       src={proj.image}
                       alt={proj.title}
-                      className="max-h-36 max-w-[80%] object-contain rounded-lg"
+                      className="max-h-32 max-w-[80%] object-contain rounded-lg"
                     />
+                  ) : (
+                    <div className="px-4 py-2 rounded-lg border-2 border-[#181818] dark:border-white/50 bg-[#F2EFE9] dark:bg-[#202020] font-mono text-xs font-bold uppercase tracking-wider">
+                      // {proj.category}
+                    </div>
                   )}
                 </div>
 
@@ -403,56 +443,49 @@ const NeoPortfolio: React.FC = () => {
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <p className="text-xs font-mono text-[#181818]/65 dark:text-[#f2efe9]/65 mb-1">
-                      {proj.tagline}
+                      // {proj.category}
                     </p>
-                    <h3 className="font-['Space_Grotesk'] font-bold text-2xl tracking-tight mb-2.5">
+                    <h3 className="font-['Space_Grotesk'] font-bold text-xl sm:text-2xl tracking-tight mb-2.5">
                       {proj.title}
                     </h3>
                     <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed mb-4">
                       {proj.description}
                     </p>
                     <p className="text-xs font-mono text-[#181818]/70 dark:text-[#f2efe9]/70 mb-5">
-                      {proj.stack.join(' · ')}
+                      {proj.technologies.join(' · ')}
                     </p>
                   </div>
 
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      {proj.demo && (
-                        <a
-                          href={proj.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#E06300] text-[#181818] text-xs font-semibold neo-btn"
-                        >
-                          <span>Visit live</span>
-                          <ArrowUpRight size={14} />
-                        </a>
-                      )}
-                      {proj.source ? (
-                        <a
-                          href={proj.source}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
-                        >
-                          <Github size={13} />
-                          <span>Source</span>
-                        </a>
-                      ) : (
-                        <a
-                          href="#contact"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
-                        >
-                          <Mail size={13} />
-                          <span>Request Repo</span>
-                        </a>
-                      )}
-                    </div>
-                    {proj.note && (
-                      <p className="text-[11px] font-mono text-[#181818]/60 dark:text-[#f2efe9]/60 mt-3">
-                        {proj.note}
-                      </p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {proj.demo && (
+                      <a
+                        href={proj.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#E06300] text-[#181818] text-xs font-semibold neo-btn"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                    {proj.github ? (
+                      <a
+                        href={proj.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
+                      >
+                        <Github size={13} />
+                        <span>Source Code</span>
+                      </a>
+                    ) : (
+                      <a
+                        href="#contact"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
+                      >
+                        <Mail size={13} />
+                        <span>Contact for Repo</span>
+                      </a>
                     )}
                   </div>
                 </div>
@@ -462,93 +495,96 @@ const NeoPortfolio: React.FC = () => {
         </div>
       </section>
 
-      {/* ─── SERVICES SECTION ──────────────────────────────────────────── */}
-      <section id="services" className="bg-[#DDD8CE] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/20 py-14 lg:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">Services</h2>
-            <p className="text-sm sm:text-base text-[#181818]/70 dark:text-[#f2efe9]/70 mt-1">
-              How I can help your product or engineering team.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SERVICES.map((svc) => (
-              <div
-                key={svc.title}
-                className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 flex flex-col justify-between neo-card"
-              >
-                <div>
-                  <h3 className="font-['Space_Grotesk'] font-bold text-xl mb-2.5">{svc.title}</h3>
-                  <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed mb-6">
-                    {svc.body}
-                  </p>
-                </div>
-                <a
-                  href={svc.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold underline decoration-[#E06300] decoration-2 underline-offset-4 hover:text-[#E06300] transition-colors w-fit"
-                >
-                  <span>{svc.cta}</span>
-                  <ArrowRight size={14} />
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── ABOUT + TIMELINE CARD ─────────────────────────────────────── */}
+      {/* ─── ABOUT SECTION (EXACT ORIGINAL CONTENT) ────────────────────── */}
       <section id="about" className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 space-y-4">
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight mb-4">About</h2>
+          <div className="lg:col-span-7 space-y-5">
+            <div>
+              <p className="text-xs font-mono font-bold uppercase tracking-widest text-[#E06300] mb-1.5">
+                // PERSONAL INTRODUCTION
+              </p>
+              <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">
+                Building useful software with clarity, discipline, and steady curiosity.
+              </h2>
+            </div>
+
             <p className="text-sm sm:text-base text-[#181818]/85 dark:text-[#f2efe9]/85 leading-relaxed">
-              I&apos;m <strong>Mohamed Mydeen Shahabudeen M</strong> (also known as <strong>Mohamed Mydeen</strong>), born in
-              2005 in Melapalayam, Tirunelveli. I focus on software that is fast, dependable, and built with care.
+              I&apos;m <strong>Mohamed Mydeen Shahabudeen M</strong> (<span>Mohamed Mydeen</span>), a Full Stack
+              Developer studying <strong>B.Tech CSBS</strong> at <strong>Francis Xavier Engineering College</strong>{' '}
+              (expected <strong>2027</strong>). I build practical web and AI applications that solve real problems.
             </p>
-            <p className="text-sm sm:text-base text-[#181818]/85 dark:text-[#f2efe9]/85 leading-relaxed">
-              After an early turning point in 7th standard and earning the{' '}
-              <strong>Best Student of the Year (2022–2023)</strong> award, I joined{' '}
-              <strong>Francis Xavier Engineering College</strong> to pursue B.Tech CSBS (graduating 2027).
-            </p>
-            <p className="text-sm sm:text-base text-[#181818]/85 dark:text-[#f2efe9]/85 leading-relaxed">
-              Across four software internships and personal products like Mydeen AI and SafeCheck, I&apos;ve built across
-              React, TypeScript, Python (FastAPI), Java (Spring Boot), and SQL/NoSQL systems.
-            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
+              <div className="space-y-1.5">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider">Beyond Technology</h3>
+                <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed">
+                  I value discipline, curiosity, and exploring nature. Recognized as{' '}
+                  <strong>Best Student of the Year (2022–2023)</strong> for character and consistency.
+                </p>
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider">How I Work</h3>
+                <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed">
+                  Understand the problem first, keep code clean, learn from mistakes, and focus on tools people enjoy
+                  using.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-1.5 pt-1">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider">Technical Journey</h3>
+              <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed">
+                Experience across React, TypeScript, Python (FastAPI), Java (Spring Boot), and SQL/NoSQL databases
+                through four software internships and projects like Mydeen AI and SafeCheck.
+              </p>
+            </div>
           </div>
 
+          {/* Right Profile Terminal Card (Original About Terminal & CTAs) */}
           <div className="lg:col-span-5">
-            <div className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 neo-card">
-              <h3 className="font-['Space_Grotesk'] font-bold text-base mb-4">Timeline</h3>
-              <div className="divide-y divide-[#181818]/15 dark:divide-white/15">
-                {MILESTONES.map((item) => (
-                  <div key={item.date} className="py-3 first:pt-0 last:pb-0 flex items-baseline gap-4">
-                    <span className="w-16 shrink-0 font-mono text-xs text-[#181818]/60 dark:text-[#f2efe9]/60">
-                      {item.date}
-                    </span>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-semibold underline decoration-[#E06300] decoration-2 underline-offset-4 hover:text-[#E06300] transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  </div>
-                ))}
+            <div className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 space-y-5 neo-card">
+              <div className="rounded-lg bg-[#181818] text-[#E8D2B5] p-4 font-mono text-xs border border-[#181818]">
+                <p className="text-white/50 mb-2">~/profile/about-mydeen.md</p>
+                <p className="text-emerald-400 mb-1">$ cat philosophy.txt</p>
+                <p className="leading-relaxed opacity-90">
+                  &ldquo;Whoever travels a path in search of knowledge, GOD will make easy for him a path to
+                  Paradise.&rdquo;
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="/mohamedmydeensd.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#E06300] text-[#181818] text-xs font-semibold neo-btn"
+                >
+                  <FileDown size={14} />
+                  <span>Resume</span>
+                </a>
+                <a
+                  href="https://mydeenblog.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
+                >
+                  <BookOpen size={14} />
+                  <span>Read Blog</span>
+                  <ArrowUpRight size={13} />
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── SKILLS MATRIX ─────────────────────────────────────────────── */}
+      {/* ─── SKILLS MATRIX (EXACT ORIGINAL SKILLS DATA) ─────────────────── */}
       <section id="skills" className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">Skills</h2>
+            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">Skills &amp; Expertise</h2>
             <p className="text-sm sm:text-base text-[#181818]/70 dark:text-[#f2efe9]/70 mt-1">
-              What I use to build and ship software.
+              A clean, structured overview of programming languages, frameworks, database architectures, and software tools.
             </p>
           </div>
 
@@ -575,58 +611,99 @@ const NeoPortfolio: React.FC = () => {
         </div>
       </section>
 
-      {/* ─── BLOG CARDS SECTION ────────────────────────────────────────── */}
-      <section id="blog" className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">Mydeen Dev Log</h2>
-            <p className="text-sm sm:text-base text-[#181818]/70 dark:text-[#f2efe9]/70 mt-1">
-              Engineering articles and notes from building AI systems and web apps.
-            </p>
-          </div>
+      {/* ─── EXPERIENCE & EDUCATION (EXACT ORIGINAL DATA) ───────────────── */}
+      <section id="experience" className="bg-[#DDD8CE] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div>
+            <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold uppercase tracking-wider text-[#E06300]">
+              <Briefcase size={14} />
+              <span>Internships</span>
+            </div>
+            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight mb-8">
+              Work Experience
+            </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-7">
-            {BLOG_POSTS.map((post) => (
-              <a
-                key={post.title}
-                href={post.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-5 flex flex-col justify-between hover:-translate-y-0.5 transition-transform neo-card"
-              >
-                <div>
-                  <span className="inline-block px-2.5 py-0.5 rounded-md border border-[#181818] dark:border-white/40 bg-[#EAE6DF] dark:bg-[#141414] text-[11px] font-mono mb-3">
-                    {post.tag}
-                  </span>
-                  <h3 className="font-['Space_Grotesk'] font-bold text-lg leading-snug mb-4">{post.title}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {INTERNSHIPS.map((intern) => (
+                <div
+                  key={`${intern.company}-${intern.period}`}
+                  className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 flex flex-col justify-between neo-card"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="text-xs font-mono font-semibold text-[#E06300]">{intern.period}</span>
+                      <span className="text-xs font-mono text-[#181818]/60 dark:text-[#f2efe9]/60">
+                        {intern.location}
+                      </span>
+                    </div>
+                    <h3 className="font-['Space_Grotesk'] font-bold text-xl">{intern.title}</h3>
+                    <p className="text-sm font-semibold text-[#181818]/75 dark:text-[#f2efe9]/75 mb-3">
+                      {intern.company}
+                    </p>
+                    <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed mb-4">
+                      {intern.desc}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {intern.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2.5 py-0.5 rounded bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818]/40 dark:border-white/30 text-[11px] font-mono"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <p className="text-xs font-mono text-[#181818]/60 dark:text-[#f2efe9]/60">{post.meta}</p>
-              </a>
-            ))}
+              ))}
+            </div>
           </div>
 
-          <a
-            href="https://mydeenblog.vercel.app/blog"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] text-xs font-semibold neo-btn"
-          >
-            <span>All posts</span>
-            <ArrowRight size={14} />
-          </a>
+          <div>
+            <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold uppercase tracking-wider text-[#E06300]">
+              <GraduationCap size={14} />
+              <span>Academic Background</span>
+            </div>
+            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight mb-8">
+              Education
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {EDUCATION.map((edu) => (
+                <div key={edu.degree} className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 neo-card">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span className="text-xs font-mono font-semibold text-[#E06300]">{edu.period}</span>
+                    <span className="px-2.5 py-0.5 rounded bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818] dark:border-white/40 text-xs font-mono font-semibold">
+                      {edu.score}
+                    </span>
+                  </div>
+                  <h3 className="font-['Space_Grotesk'] font-bold text-xl mb-1">{edu.degree}</h3>
+                  <p className="text-sm font-semibold text-[#181818]/75 dark:text-[#f2efe9]/75 mb-3">
+                    {edu.institution} · {edu.location}
+                  </p>
+                  <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed">{edu.desc}</p>
+                  {edu.honors && (
+                    <div className="mt-4 pt-3 border-t border-[#181818]/15 dark:border-white/15 flex items-start gap-2 text-xs font-medium">
+                      <Award size={15} className="text-[#E06300] shrink-0 mt-0.5" />
+                      <span>{edu.honors}</span>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ─── ORANGE CONTACT CTA CARD ───────────────────────────────────── */}
-      <section id="contact" className="bg-[#DDD8CE] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
+      <section id="contact" className="bg-[#EAE6DF] dark:bg-[#121212] neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-xl bg-[#E06300] text-[#181818] p-7 sm:p-10 neo-card">
             <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl leading-tight max-w-xl mb-3">
-              Got a project, internship, or an idea to build?
+              Let&apos;s build something meaningful together.
             </h2>
             <p className="text-sm sm:text-base text-[#181818]/85 max-w-lg mb-6">
-              Reach out directly by email or download my resume. I respond promptly to engineering roles and
-              collaborations.
+              Open to software engineering internships, full-stack roles, and project collaborations.
             </p>
 
             <div className="flex flex-wrap gap-3 mb-7">
@@ -681,7 +758,7 @@ const NeoPortfolio: React.FC = () => {
                 </span>
               </a>
               <p className="text-xs text-[#181818]/70 dark:text-[#f2efe9]/70 mt-2">
-                Full Stack &amp; AI software built with clarity and craft.
+                Full Stack Developer · Tirunelveli, Tamil Nadu, India
               </p>
             </div>
 

@@ -19,6 +19,7 @@ import {
   Instagram,
   Linkedin,
   Mail,
+  MapPin,
   Menu,
   Moon,
   Send,
@@ -1122,11 +1123,11 @@ const NeoPortfolio: React.FC = () => {
       {/* ─── FOOTER ────────────────────────────────────────────────────── */}
       <footer className="bg-[#DDD8CE] dark:bg-[#141414] py-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-[#181818]/15 dark:border-white/15">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#181818]/15 dark:border-white/15">
             <div>
               <a href="#top" className="inline-flex items-center gap-2 font-['Space_Grotesk'] font-bold text-base">
-                <span className="w-7 h-7 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] flex items-center justify-center text-[11px] font-mono">
-                  MM
+                <span className="w-7 h-7 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] flex items-center justify-center text-[11px] font-['Space_Grotesk'] font-bold">
+                  /m
                 </span>
                 <span>
                   mohamedmydeen<span className="text-[#E06300]">.dev</span>
@@ -1137,12 +1138,54 @@ const NeoPortfolio: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-4 text-xs sm:text-sm font-medium">
+            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium">
               {NAV_ITEMS.map((item) => (
                 <a key={item.id} href={item.href} className="hover:text-[#E06300] transition-colors">
                   {item.label}
                 </a>
               ))}
+              <a
+                href="https://mydeenblog.vercel.app/about"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#E06300] transition-colors"
+              >
+                <BookOpen size={13} />
+                <span>Blog</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="py-4 border-b border-[#181818]/15 dark:border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono">
+            <div className="flex items-center gap-2 text-[#181818]/85 dark:text-[#f2efe9]/85">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <span className="italic">
+                &ldquo;Traveler by heart, explorer by soul &mdash; discovering nature &amp; new experiences 🌿✈️&rdquo;
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="https://mydeenblog.vercel.app/about"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-bold text-[#E06300] hover:underline underline-offset-4"
+              >
+                <BookOpen size={13} />
+                <span>Blog &amp; Articles</span>
+                <ArrowUpRight size={12} />
+              </a>
+              <span className="opacity-30">•</span>
+              <a
+                href="https://www.google.com/maps/contrib/100933190595032532131/reviews/@10.100966,77.1627555,577893m/data=!3m2!1e3!4b1!4m3!8m2!3m1!1e1?authuser=1&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-bold text-[#E06300] hover:underline underline-offset-4"
+              >
+                <MapPin size={13} />
+                <span>Google Maps Contributions</span>
+                <ArrowUpRight size={12} />
+              </a>
             </div>
           </div>
 
@@ -1156,6 +1199,12 @@ const NeoPortfolio: React.FC = () => {
                 { icon: Linkedin, href: 'https://linkedin.com/in/mohamed-mydeen4262', label: 'LinkedIn' },
                 { icon: Instagram, href: 'https://instagram.com/mohamed_ukasha', label: 'Instagram' },
                 { icon: Globe, href: 'https://about.me/mohamedmydeen', label: 'about.me' },
+                { icon: BookOpen, href: 'https://mydeenblog.vercel.app/about', label: 'Blog & Articles' },
+                {
+                  icon: MapPin,
+                  href: 'https://www.google.com/maps/contrib/100933190595032532131/reviews/@10.100966,77.1627555,577893m/data=!3m2!1e3!4b1!4m3!8m2!3m1!1e1?authuser=1&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D',
+                  label: 'Google Maps Contributions',
+                },
                 { icon: Mail, href: 'mailto:mohamedmydeen.sd@gmail.com', label: 'Email' },
               ].map(({ icon: Icon, href, label }) => (
                 <a
@@ -1164,6 +1213,7 @@ const NeoPortfolio: React.FC = () => {
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={label}
+                  title={label}
                   className="w-9 h-9 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] flex items-center justify-center neo-btn"
                 >
                   <Icon size={15} />

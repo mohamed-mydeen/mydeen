@@ -8,6 +8,8 @@ import {
   Briefcase,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Copy,
   FileDown,
   Github,
@@ -90,6 +92,14 @@ const PROJECTS_DATA: ProjectItem[] = [
     demo: 'https://seasonal-deceptive-website-detector.streamlit.app/',
   },
   {
+    title: 'Music Player Using Data Structures',
+    description:
+      'Custom desktop music player built with a doubly circular linked list model and GUI to demonstrate practical data-structure engineering.',
+    category: 'Software',
+    technologies: ['Python', 'Data Structures', 'PyGame', 'Tkinter'],
+    github: 'https://github.com/M-Mohamed-Mydeen-Shahabudeen/Music-Player-Using-Double-Linked-List',
+  },
+  {
     title: 'Intelligent Business Card Extractor',
     description:
       'Application that extracts structured contact details from business cards using OCR technology with database storage and real-time processing.',
@@ -104,14 +114,6 @@ const PROJECTS_DATA: ProjectItem[] = [
     category: 'AI',
     technologies: ['Python', 'OpenCV', 'Tkinter', 'pandas'],
     github: 'https://github.com/M-Mohamed-Mydeen-Shahabudeen/Real-time-Face-Detection-and-Authentication-System-Using-OpenCV-',
-  },
-  {
-    title: 'Music Player Using Data Structures',
-    description:
-      'Custom desktop music player built with a doubly circular linked list model and GUI to demonstrate practical data-structure engineering.',
-    category: 'Software',
-    technologies: ['Python', 'Data Structures', 'PyGame', 'Tkinter'],
-    github: 'https://github.com/M-Mohamed-Mydeen-Shahabudeen/Music-Player-Using-Double-Linked-List',
   },
   {
     title: 'Symposium Website',
@@ -214,6 +216,7 @@ const NeoPortfolio: React.FC = () => {
   const isDark = theme === 'dark';
   const [activeNav, setActiveNav] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [form, setForm] = useState<ContactFormState>(INITIAL_CONTACT_FORM);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ContactFormState, string>>>({});
@@ -546,7 +549,7 @@ const NeoPortfolio: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-            {PROJECTS_DATA.map((proj) => (
+            {(showAllProjects ? PROJECTS_DATA : PROJECTS_DATA.slice(0, 4)).map((proj) => (
               <article
                 key={proj.title}
                 className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-5 flex flex-col justify-between neo-card"
@@ -608,6 +611,17 @@ const NeoPortfolio: React.FC = () => {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllProjects((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white text-sm font-semibold neo-btn cursor-pointer transition-colors"
+            >
+              <span>{showAllProjects ? 'Show Less Projects' : `View More Projects (${PROJECTS_DATA.length - 4})`}</span>
+              {showAllProjects ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
           </div>
         </div>
       </section>

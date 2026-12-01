@@ -522,6 +522,28 @@ const NeoPortfolio: React.FC = () => {
         .dark .neo-btn:hover {
           box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.35);
         }
+        @keyframes heroEnter {
+          from {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .hero-enter {
+          animation: heroEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .hero-enter-delay {
+          animation: heroEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-enter,
+          .hero-enter-delay {
+            animation: none;
+          }
+        }
       `}</style>
 
       {/* ─── TOP STICKY NAVBAR ──────────────────────────────────────────── */}
@@ -622,7 +644,7 @@ const NeoPortfolio: React.FC = () => {
         className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 min-h-[calc(100svh-4rem)] flex items-center py-5 sm:py-16 lg:py-20"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7 space-y-3 sm:space-y-6">
+          <div className="lg:col-span-7 space-y-3 sm:space-y-6 hero-enter">
             <h1 className="font-['Space_Grotesk'] font-bold text-[28px] sm:text-5xl lg:text-[52px] leading-[1.1] lg:leading-[1.08] tracking-tight">
               Hi, I&apos;m Mohamed Mydeen Shahabudeen M. Full Stack Developer.
             </h1>
@@ -653,7 +675,7 @@ const NeoPortfolio: React.FC = () => {
           </div>
 
           {/* Portrait Card + Tilted Badge + Social Links */}
-          <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
+          <div className="lg:col-span-5 flex flex-col items-center lg:items-end hero-enter-delay">
             <div className="relative w-48 sm:w-80">
               <div className="rounded-xl overflow-hidden bg-[#DDD8CE] dark:bg-[#1E1E1E] neo-card aspect-[4/4.2]">
                 <img

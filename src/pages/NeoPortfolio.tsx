@@ -11,6 +11,7 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
+  FileCode,
   FileDown,
   Github,
   Globe,
@@ -132,12 +133,13 @@ const PROJECTS_DATA: ProjectItem[] = [
 ];
 
 const SKILLS_MATRIX = [
-  { group: 'Languages', items: ['Java', 'C', 'Python', 'JavaScript'] },
-  { group: 'Web Tech', items: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'] },
-  { group: 'Backend', items: ['Spring Boot', 'REST APIs', 'Node.js'] },
-  { group: 'Databases', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'TiDB'] },
-  { group: 'Tools', items: ['Git', 'Docker', 'Postman', 'VS Code', 'MySQL Workbench'] },
+  { key: 'programming_languages', group: 'Languages', items: ['Java', 'C', 'Python', 'JavaScript'] },
+  { key: 'web_technologies', group: 'Web Tech', items: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'] },
+  { key: 'backend_and_frameworks', group: 'Backend', items: ['Spring Boot', 'REST APIs', 'Node.js'] },
+  { key: 'databases', group: 'Databases', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'TiDB'] },
+  { key: 'tools_and_platforms', group: 'Tools', items: ['Git', 'Docker', 'Postman', 'VS Code', 'MySQL Workbench'] },
   {
+    key: 'core_competencies',
     group: 'Competencies',
     items: [
       'Problem Solving & Analytical Thinking',
@@ -226,6 +228,7 @@ const NeoPortfolio: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedSkills, setCopiedSkills] = useState(false);
   const [form, setForm] = useState<ContactFormState>(INITIAL_CONTACT_FORM);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ContactFormState, string>>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -355,6 +358,17 @@ const NeoPortfolio: React.FC = () => {
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
       window.location.href = 'mailto:mohamedmydeen.sd@gmail.com';
+    }
+  };
+
+  const handleCopySkills = async () => {
+    const skillsObject = Object.fromEntries(SKILLS_MATRIX.map((row) => [row.key, row.items]));
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(skillsObject, null, 2));
+      setCopiedSkills(true);
+      setTimeout(() => setCopiedSkills(false), 2000);
+    } catch {
+      // Clipboard API unavailable
     }
   };
 
@@ -717,35 +731,138 @@ const NeoPortfolio: React.FC = () => {
         </div>
       </section>
 
-      {/* ─── SKILLS MATRIX (EXACT ORIGINAL SKILLS DATA) ─────────────────── */}
+      {/* ─── SKILLS (JSON IDE) & CERTIFICATIONS (ORANGE CARD) ────────────── */}
       <section id="skills" className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">Skills &amp; Expertise</h2>
+            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">
+              Skills &amp; Certifications
+            </h2>
             <p className="text-sm sm:text-base text-[#181818]/70 dark:text-[#f2efe9]/70 mt-1">
-              A clean, structured overview of programming languages, frameworks, database architectures, and software tools.
+              A structured JSON overview of programming languages, frameworks, and tools alongside verified credentials.
             </p>
           </div>
 
-          <div className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-5 sm:p-7 divide-y divide-[#181818]/15 dark:divide-white/15 neo-card">
-            {SKILLS_MATRIX.map((row) => (
-              <div
-                key={row.group}
-                className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6"
-              >
-                <span className="sm:w-32 shrink-0 text-sm font-bold">{row.group}</span>
-                <div className="flex flex-wrap gap-2">
-                  {row.items.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 rounded-md bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818] dark:border-white/40 text-xs font-mono font-medium cursor-default transition-all duration-200 hover:bg-[#E06300] hover:text-white hover:border-[#181818] dark:hover:bg-[#E06300] dark:hover:text-white dark:hover:border-white/80 hover:-translate-y-0.5 hover:shadow-[2px_2px_0_#181818] dark:hover:shadow-[2px_2px_0_rgba(255,255,255,0.28)]"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Left: Old Design JSON IDE Terminal */}
+            <div className="lg:col-span-7 rounded-xl bg-[#0d1117] text-slate-200 overflow-hidden flex flex-col justify-between neo-card">
+              {/* IDE Window Bar */}
+              <div className="flex items-center justify-between px-4 py-3 bg-[#161b22] border-b border-slate-800">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+                  <span className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+                  <span className="w-3 h-3 rounded-full bg-[#27c93f]" />
+
+                  <div className="ml-2 flex items-center gap-1.5 px-2.5 py-1 bg-[#0d1117] rounded-md border border-slate-800 text-xs font-mono text-slate-300">
+                    <FileCode className="w-3.5 h-3.5 text-[#E06300]" />
+                    <span>skills.json</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopySkills}
+                  className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono text-slate-300 hover:text-white bg-slate-800/60 hover:bg-[#E06300] border border-slate-700 rounded-md transition-colors cursor-pointer"
+                  title="Copy JSON string"
+                >
+                  {copiedSkills ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy JSON</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* JSON Code Body */}
+              <div className="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto select-text flex-1">
+                <div className="flex">
+                  <div className="pr-4 text-slate-600 text-right select-none space-y-1">
+                    <div>1</div>
+                    {SKILLS_MATRIX.map((_, i) => (
+                      <React.Fragment key={i}>
+                        <div>{i * 2 + 2}</div>
+                        <div>{i * 2 + 3}</div>
+                      </React.Fragment>
+                    ))}
+                    <div>{SKILLS_MATRIX.length * 2 + 2}</div>
+                  </div>
+
+                  <div className="flex-1 space-y-1">
+                    <div>
+                      <span className="text-amber-300 font-bold">{'{'}</span>
+                    </div>
+
+                    {SKILLS_MATRIX.map((cat, i) => (
+                      <div key={cat.key} className="pl-3 sm:pl-5 hover:bg-slate-800/40 rounded transition-colors py-0.5">
+                        <span className="text-indigo-400 font-semibold">&quot;{cat.key}&quot;</span>
+                        <span className="text-slate-400">: </span>
+                        <span className="text-sky-300 font-semibold">[</span>
+                        {cat.items.map((val, j) => (
+                          <span key={val}>
+                            <span className="text-emerald-400 hover:text-[#ff8b38] transition-colors">&quot;{val}&quot;</span>
+                            {j < cat.items.length - 1 && <span className="text-slate-400">, </span>}
+                          </span>
+                        ))}
+                        <span className="text-sky-300 font-semibold">]</span>
+                        {i < SKILLS_MATRIX.length - 1 && <span className="text-slate-400">,</span>}
+                      </div>
+                    ))}
+
+                    <div>
+                      <span className="text-amber-300 font-bold">{'}'}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Terminal Footer Bar */}
+              <div className="px-4 py-2.5 bg-[#161b22] border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <div className="flex items-center gap-3">
+                  <span className="flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    JSON Validated
+                  </span>
+                  <span>UTF-8</span>
+                </div>
+                <span>{SKILLS_MATRIX.length} Schema Categories</span>
+              </div>
+            </div>
+
+            {/* Right: Certifications (Orange Neo-Brutalist Card, Non-JSON) */}
+            <div className="lg:col-span-5 rounded-xl bg-[#E06300] text-[#181818] p-5 sm:p-6 flex flex-col justify-between neo-card">
+              <div>
+                <div className="flex items-center gap-2 mb-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#181818]/85">
+                  <Award size={14} />
+                  <span>Verified Credentials</span>
+                </div>
+                <h3 className="font-['Space_Grotesk'] font-bold text-2xl tracking-tight mb-4">
+                  Certifications
+                </h3>
+
+                <div className="space-y-2.5">
+                  {CERTIFICATIONS.map((cert) => (
+                    <div
+                      key={cert.name}
+                      className="rounded-lg bg-[#F2EFE9] text-[#181818] border-2 border-[#181818] px-3.5 py-2.5 shadow-[2px_2px_0_#181818] transition-transform duration-150 hover:-translate-y-0.5"
                     >
-                      {tech}
-                    </span>
+                      <div className="flex items-center justify-between gap-2 mb-0.5">
+                        <span className="text-[11px] font-mono font-bold text-[#E06300]">{cert.issuer}</span>
+                        <span className="px-2 py-0.5 rounded bg-[#EAE6DF] border border-[#181818] text-[10px] font-mono font-semibold">
+                          {cert.detail}
+                        </span>
+                      </div>
+                      <p className="font-['Space_Grotesk'] font-bold text-sm leading-snug">{cert.name}</p>
+                    </div>
                   ))}
                 </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
@@ -827,35 +944,6 @@ const NeoPortfolio: React.FC = () => {
                       <span>{edu.honors}</span>
                     </div>
                   )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold uppercase tracking-wider text-[#E06300]">
-              <Award size={14} />
-              <span>Verified Credentials</span>
-            </div>
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight mb-6">
-              Certifications
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {CERTIFICATIONS.map((cert) => (
-                <div
-                  key={cert.name}
-                  className="rounded-xl bg-[#E06300] text-[#181818] p-4 flex flex-col justify-between neo-card"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-[11px] font-mono font-bold text-[#181818]/85">{cert.issuer}</span>
-                      <span className="px-2 py-0.5 rounded bg-[#F2EFE9] text-[#181818] border border-[#181818] text-[10px] font-mono font-semibold">
-                        {cert.detail}
-                      </span>
-                    </div>
-                    <h3 className="font-['Space_Grotesk'] font-bold text-base leading-snug text-[#181818]">{cert.name}</h3>
-                  </div>
                 </div>
               ))}
             </div>

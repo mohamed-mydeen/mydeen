@@ -1,5 +1,5 @@
 # https://www.robotstxt.org/robotstxt.html
-# Allow traditional search engines and search-enabled AI assistants
+# Allow search engines and AI assistants
 User-agent: Googlebot
 Allow: /
 
@@ -15,24 +15,14 @@ Allow: /
 User-agent: Claude-SearchBot
 Allow: /
 
-# Disallow AI model-training crawlers
 User-agent: GPTBot
-Disallow: /
+Allow: /
 
 User-agent: Google-Extended
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
+Allow: /
 
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Bytespider
-Disallow: /
-
-User-agent: meta-externalagent
-Disallow: /
+Allow: /
 
 # Default rule for all other standard crawlers
 User-agent: *

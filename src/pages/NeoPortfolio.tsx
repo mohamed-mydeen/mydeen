@@ -130,14 +130,6 @@ const PROJECTS_DATA: ProjectItem[] = [
     category: 'Web',
     technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Vite'],
   },
-  {
-    title: 'BRUTALinux',
-    description:
-      'Open-source Linux desktop customization with a Neo-Brutalist visual identity. Features user-level installation and uninstallation, backup management, dry-run support, and versioned GitHub releases (latest: v1.0.1).',
-    category: 'Open-Source Linux Desktop Customization',
-    technologies: ['Bash', 'Linux', 'GTK', 'Git', 'GitHub'],
-    github: 'https://github.com/mohamed-mydeen/BrutalLinux',
-  },
 ];
 
 const SKILLS_MATRIX = [
@@ -759,6 +751,46 @@ const NeoPortfolio: React.FC = () => {
               </button>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* ─── COMPACT OPEN-SOURCE RELEASE: BRUTALINUX ────────────────────── */}
+      <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 border-t border-[#181818]/10 dark:border-white/10">
+        <div className="max-w-7xl mx-auto">
+          <div className="neo-card rounded-xl bg-[#EAE6DF] dark:bg-[#1E1E1E] p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="space-y-1.5 min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#E06300] text-[#181818] font-bold border border-[#181818]">
+                  Open Source • v1.0.1
+                </span>
+                <h3 className="font-['Space_Grotesk'] font-bold text-base sm:text-lg">
+                  BRUTALinux
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm opacity-80 leading-relaxed max-w-3xl">
+                Neo-Brutalist Linux desktop customization with user-level install/uninstall, backup management, dry-run support, and versioned GitHub releases.
+              </p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {['Bash', 'Linux', 'GTK', 'Git', 'GitHub'].map((tech) => (
+                  <span
+                    key={tech}
+                    className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F2EFE9] dark:bg-[#262626] border border-[#181818]/20 dark:border-white/20"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <a
+              href="https://github.com/mohamed-mydeen/BrutalLinux"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#181818] text-[#F2EFE9] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold neo-btn shrink-0 self-start md:self-center"
+            >
+              <span>View on GitHub</span>
+            </a>
+          </div>
         </div>
       </section>
 

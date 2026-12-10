@@ -130,6 +130,14 @@ const PROJECTS_DATA: ProjectItem[] = [
     category: 'Web',
     technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Vite'],
   },
+  {
+    title: 'BRUTALinux',
+    description:
+      'Open-source Linux desktop customization with a Neo-Brutalist visual identity. Features user-level installation and uninstallation, backup management, dry-run support, and versioned GitHub releases (latest: v1.0.1).',
+    category: 'Open-Source Linux Desktop Customization',
+    technologies: ['Bash', 'Linux', 'GTK', 'Git', 'GitHub'],
+    github: 'https://github.com/mohamed-mydeen/BrutalLinux',
+  },
 ];
 
 const SKILLS_MATRIX = [

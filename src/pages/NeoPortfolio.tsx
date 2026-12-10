@@ -754,7 +754,7 @@ const NeoPortfolio: React.FC = () => {
       {/* ─── COMPACT OPEN-SOURCE RELEASE: BRUTALINUX ────────────────────── */}
       <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 border-t border-[#181818]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto">
-          <div className="neo-card rounded-xl bg-[#EAE6DF] dark:bg-[#1E1E1E] p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="neo-card rounded-xl bg-[#181818] text-[#F2EFE9] dark:bg-[#242424] p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#E06300] text-[#181818] font-bold border border-[#181818]">
@@ -771,7 +771,7 @@ const NeoPortfolio: React.FC = () => {
                 {['Bash', 'Linux', 'GTK', 'Git', 'GitHub'].map((tech) => (
                   <span
                     key={tech}
-                    className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F2EFE9] dark:bg-[#262626] border border-[#181818]/20 dark:border-white/20"
+                    className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#262626] text-[#F2EFE9] border border-white/20"
                   >
                     {tech}
                   </span>
@@ -783,7 +783,7 @@ const NeoPortfolio: React.FC = () => {
               href="https://github.com/mohamed-mydeen/BrutalLinux"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#181818] text-[#F2EFE9] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold neo-btn shrink-0 self-start md:self-center"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#E06300] text-[#181818] text-xs font-bold neo-btn shrink-0 self-start md:self-center"
             >
               <span>View on GitHub</span>
             </a>

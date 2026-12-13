@@ -44,7 +44,7 @@ function AppInner() {
       const href = target.getAttribute('href') || '';
       const lowerHref = href.toLowerCase();
 
-      if (lowerHref.includes('mohamedmydeensd.pdf') || target.hasAttribute('download')) {
+      if (lowerHref.includes('mydeenresumes.pdf') || target.hasAttribute('download')) {
         trackEvent('resume_downloaded');
       } else if (lowerHref.includes('github.com')) {
         trackEvent('github_clicked', { url: href });

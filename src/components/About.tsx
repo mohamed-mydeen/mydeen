@@ -75,8 +75,8 @@ const About: React.FC = () => {
               <div className="flex items-center gap-2.5 w-full">
                 <Magnetic strength={0.16} className="flex-1">
                   <a
-                    href="/mohamedmydeensd.pdf"
-                    download="mohamedmydeensd.pdf"
+                    href="/mydeenresumes.pdf"
+                    download="mydeenresumes.pdf"
                     className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold hover:opacity-90 transition-all shadow-sm cursor-pointer"
                   >
                     <Download size={14} />

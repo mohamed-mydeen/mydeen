@@ -255,7 +255,7 @@ const Chatbot: React.FC = () => {
           "url"
         ],
         answer:
-          "Official Links & Sources for Mohamed Mydeen:\n\n• Portfolio: [mohamedmydeen.dev](https://mohamedmydeen.dev/)\n• Dev Blog: [blog.mohamedmydeen.dev](https://blog.mohamedmydeen.dev/)\n• Biography: [blog.mohamedmydeen.dev/about](https://blog.mohamedmydeen.dev/about)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)\n• Instagram: [instagram.com/mohamed_ukasha](https://instagram.com/mohamed_ukasha)\n• Resume: [Download Resume (PDF)](/mohamedmydeensd.pdf)\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)"
+          "Official Links & Sources for Mohamed Mydeen:\n\n• Portfolio: [mohamedmydeen.dev](https://mohamedmydeen.dev/)\n• Dev Blog: [blog.mohamedmydeen.dev](https://blog.mohamedmydeen.dev/)\n• Biography: [blog.mohamedmydeen.dev/about](https://blog.mohamedmydeen.dev/about)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)\n• Instagram: [instagram.com/mohamed_ukasha](https://instagram.com/mohamed_ukasha)\n          • Resume: [Download Resume (PDF)](/mydeenresumes.pdf)\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)"
       },
       {
         keywords: ["source code", "project links", "project link", "github repo", "repos", "repo", "mydeen ai", "safecheck", "feast at night", "pbuh", "peace be upon him"],
@@ -277,7 +277,7 @@ const Chatbot: React.FC = () => {
       },
       {
         keywords: ["resume", "cv", "biodata", "download resume"],
-        answer: "You can download Mohamed's verified technical resume directly here:\n\n📄 [Download Mohamed's Resume (PDF)](/mohamedmydeensd.pdf)"
+        answer: "You can download Mohamed's verified technical resume directly here:\n\n        📄 [Download Mohamed's Resume (PDF)](/mydeenresumes.pdf)"
       },
       {
         keywords: ["contact", "email", "phone", "whatsapp", "hire", "reach", "instagram", "linkedin", "github", "socials", "social", "about.me"],

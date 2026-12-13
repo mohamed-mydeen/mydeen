@@ -659,7 +659,7 @@ const NeoPortfolio: React.FC = () => {
                 <ArrowRight size={15} />
               </a>
               <a
-                href="/mohamedmydeensd.pdf"
+                href="/mydeenresumes.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] text-xs sm:text-sm font-semibold neo-btn"
@@ -850,7 +850,7 @@ const NeoPortfolio: React.FC = () => {
 
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="/mohamedmydeensd.pdf"
+                  href="/mydeenresumes.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#E06300] text-[#181818] text-xs font-semibold neo-btn"
@@ -1102,7 +1102,7 @@ const NeoPortfolio: React.FC = () => {
               </p>
 
               <a
-                href="/mohamedmydeensd.pdf"
+                href="/mydeenresumes.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#181818] text-[#F2EFE9] text-xs font-semibold border-2 border-[#181818] hover:opacity-90 transition-opacity mb-5"

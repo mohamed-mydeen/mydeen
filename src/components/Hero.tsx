@@ -464,8 +464,8 @@ const Hero: React.FC = () => {
             {/* Actions & Social Links */}
             <div className="flex flex-col items-center gap-6">
               <a
-                href="/mohamedmydeensd.pdf"
-                download="mohamedmydeensd.pdf"
+                href="/mydeenresumes.pdf"
+                download="mydeenresumes.pdf"
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-black/20 dark:border-white/20 bg-black/5 dark:bg-white/5 text-xs font-semibold shadow-sm hover:opacity-80 transition-all"
               >
                 <Download size={16} />

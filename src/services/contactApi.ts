@@ -26,7 +26,7 @@ export const INITIAL_CONTACT_DRAFT: ChatbotContactDraft = {
   attachment: null,
 };
 
-export const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024; // 5 MB
+export const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024; // 3 MB (stays under Vercel 4.5 MB limit as base64)
 const ALLOWED_EXTENSIONS = new Set(['pdf', 'docx']);
 const ALLOWED_MIME_TYPES = new Set([
   'application/pdf',
@@ -124,7 +124,7 @@ export async function validateAttachmentFile(file: File): Promise<string | null>
     return 'The selected file is empty.';
   }
   if (file.size > MAX_ATTACHMENT_BYTES) {
-    return 'File exceeds the 5 MB size limit.';
+    return 'File exceeds the 3 MB size limit.';
   }
   try {
     const headerBuf = await file.slice(0, 4).arrayBuffer();
@@ -141,16 +141,35 @@ export type ContactSubmitResult =
   | { ok: true; id?: string; createdAt?: string }
   | { ok: false; error: string; stage?: 'upload' | 'submit' };
 
+async function fileToBase64(file: File): Promise<string> {
+  const buf = await file.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
 async function uploadAttachmentWithProgress(
   file: File,
   uploadUrl: string,
   onProgress?: (pct: number) => void
 ): Promise<{ ok: true; attachmentPath: string } | { ok: false; error: string }> {
+  const contentBase64 = await fileToBase64(file);
+  const jsonPayload = JSON.stringify({
+    filename: file.name,
+    mime: file.type || 'application/octet-stream',
+    contentBase64,
+  });
+
   // Use XMLHttpRequest in browser for real upload progress events
   if (typeof XMLHttpRequest !== 'undefined') {
     return new Promise((resolve) => {
       const xhr = new XMLHttpRequest();
       xhr.open('POST', uploadUrl, true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
 
       xhr.upload.onprogress = (evt) => {
         if (evt.lengthComputable && onProgress) {
@@ -189,16 +208,16 @@ async function uploadAttachmentWithProgress(
         });
       };
 
-      const formData = new FormData();
-      formData.append('file', file);
-      xhr.send(formData);
+      xhr.send(jsonPayload);
     });
   }
 
   // Fallback for non-browser test environments
-  const formData = new FormData();
-  formData.append('file', file);
-  const res = await fetch(uploadUrl, { method: 'POST', body: formData });
+  const res = await fetch(uploadUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: jsonPayload,
+  });
   const data = (await res.json().catch(() => ({}))) as {
     ok?: boolean;
     attachment_path?: string;

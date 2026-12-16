@@ -129,6 +129,57 @@ test('validates PDF/DOCX magic bytes, rejects executables and oversized files', 
   const oversized = new File([new Uint8Array(MAX_ATTACHMENT_BYTES + 1)], 'huge.pdf', {
     type: 'application/pdf',
   });
-  assert.equal(await validateAttachmentFile(oversized), 'File exceeds the 5 MB size limit.');
+  assert.equal(await validateAttachmentFile(oversized), 'File exceeds the 3 MB size limit.');
   assert.equal(formatFileSize(1536), '1.5 KB');
+});
+
+test('submitChatbotContact uploads valid PDF as JSON base64 and attaches metadata to contact payload', async () => {
+  const originalFetch = globalThis.fetch;
+  let capturedUploadBody: Record<string, unknown> | null = null;
+  let capturedContactBody: Record<string, unknown> | null = null;
+
+  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    const target = String(url);
+    if (target.includes('/api/contact-attachment')) {
+      capturedUploadBody = JSON.parse(String(init?.body || '{}'));
+      return new Response(JSON.stringify({ ok: true, attachment_path: 'enquiries/uuid-123.pdf' }), {
+        status: 201,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    capturedContactBody = JSON.parse(String(init?.body || '{}'));
+    return new Response(JSON.stringify({ ok: true, id: 'msg_456' }), {
+      status: 201,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }) as typeof fetch;
+
+  try {
+    const validPdf = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])], 'resume.pdf', {
+      type: 'application/pdf',
+    });
+    const res = await submitChatbotContact(
+      {
+        purpose: 'Job opportunity',
+        name: 'Alex Johnson',
+        email: 'alex@company.com',
+        company: 'Acme',
+        message: 'Attached my resume for the role.',
+        attachment: validPdf,
+      },
+      {
+        endpoint: 'https://metricsbox.vercel.app/api/contact',
+        uploadEndpoint: 'https://metricsbox.vercel.app/api/contact-attachment',
+      }
+    );
+
+    assert.equal(res.ok, true);
+    assert.equal(capturedUploadBody?.['filename'], 'resume.pdf');
+    assert.equal(capturedUploadBody?.['mime'], 'application/pdf');
+    assert.ok(typeof capturedUploadBody?.['contentBase64'] === 'string');
+    assert.equal(capturedContactBody?.['attachment_path'], 'enquiries/uuid-123.pdf');
+    assert.equal(capturedContactBody?.['attachment_name'], 'resume.pdf');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

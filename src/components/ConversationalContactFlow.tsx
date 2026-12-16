@@ -226,8 +226,9 @@ export const ConversationalContactFlow: React.FC<ConversationalContactFlowProps>
                 setDraft((prev) => ({ ...prev, name: e.target.value }));
               }}
               onKeyDown={(e) => e.key === 'Enter' && handleNameNext()}
+              onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })}
               placeholder="e.g. Alex Johnson"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#191919] border border-white/15 focus:border-[#E9D18B] outline-none text-[14px] text-[#F5F5F5]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#191919] border border-white/15 focus:border-[#E9D18B] outline-none text-[16px] sm:text-[14px] text-[#F5F5F5]"
             />
             {error && <p className="text-xs text-red-400">{error}</p>}
             <div className="flex items-center justify-between pt-1">
@@ -268,8 +269,9 @@ export const ConversationalContactFlow: React.FC<ConversationalContactFlowProps>
                 setDraft((prev) => ({ ...prev, email: e.target.value }));
               }}
               onKeyDown={(e) => e.key === 'Enter' && handleEmailNext()}
+              onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })}
               placeholder="you@company.com"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#191919] border border-white/15 focus:border-[#E9D18B] outline-none text-[14px] text-[#F5F5F5]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#191919] border border-white/15 focus:border-[#E9D18B] outline-none text-[16px] sm:text-[14px] text-[#F5F5F5]"
             />
             {error && <p className="text-xs text-red-400">{error}</p>}
             <div className="flex items-center justify-between pt-1">
@@ -309,8 +311,9 @@ export const ConversationalContactFlow: React.FC<ConversationalContactFlowProps>
               value={draft.company}
               onChange={(e) => setDraft((prev) => ({ ...prev, company: e.target.value }))}
               onKeyDown={(e) => e.key === 'Enter' && goToStep(5)}
+              onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })}
               placeholder="Company name"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#191919] border border-white/15 focus:border-[#E9D18B] outline-none text-[14px] text-[#F5F5F5]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#191919] border border-white/15 focus:border-[#E9D18B] outline-none text-[16px] sm:text-[14px] text-[#F5F5F5]"
             />
             <div className="flex items-center justify-between pt-1">
               <button
@@ -361,8 +364,9 @@ export const ConversationalContactFlow: React.FC<ConversationalContactFlowProps>
                 setError(null);
                 setDraft((prev) => ({ ...prev, message: e.target.value }));
               }}
+              onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })}
               placeholder="Role details, project scope, timeline..."
-              className="w-full resize-none px-3.5 py-2.5 rounded-xl bg-[#191919] border border-white/15 focus:border-[#E9D18B] outline-none text-[14px] text-[#F5F5F5]"
+              className="w-full resize-none px-3.5 py-2.5 rounded-xl bg-[#191919] border border-white/15 focus:border-[#E9D18B] outline-none text-[16px] sm:text-[14px] text-[#F5F5F5]"
             />
             {error && <p className="text-xs text-red-400">{error}</p>}
             <div className="flex items-center justify-between pt-1">
@@ -394,7 +398,7 @@ export const ConversationalContactFlow: React.FC<ConversationalContactFlowProps>
             className="space-y-3"
           >
             <p className="text-[14.5px] font-medium">
-              Attach a document? <span className="text-xs text-[#A1A1A1]">(Optional • PDF or DOCX, max 5 MB)</span>
+              Attach a document? <span className="text-xs text-[#A1A1A1]">(Optional • PDF or DOCX, max 3 MB)</span>
             </p>
 
             <input
@@ -436,7 +440,7 @@ export const ConversationalContactFlow: React.FC<ConversationalContactFlowProps>
                 <p className="text-xs font-medium text-[#F5F5F5]">
                   Drop resume, JD, or proposal here, or tap to browse
                 </p>
-                <p className="text-[11px] text-[#A1A1A1] mt-0.5">PDF or DOCX • Up to 5 MB</p>
+                <p className="text-[11px] text-[#A1A1A1] mt-0.5">PDF or DOCX • Up to 3 MB</p>
               </div>
             ) : (
               <div className="rounded-xl bg-[#191919] border border-white/15 p-3 flex items-center justify-between gap-3">

@@ -262,7 +262,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
                   animate={{ opacity: 0.65, y: 0 }}
                   exit={reduced ? { opacity: 0 } : { opacity: 0, y: -5 }}
                   transition={{ duration: 0.2, ease: 'easeOut' }}
-                  className="text-[15px] font-sans text-[#A1A1A1] truncate select-none"
+                  className="text-[16px] sm:text-[15px] font-sans text-[#A1A1A1] truncate select-none"
                 >
                   {ROTATING_PLACEHOLDERS[placeholderIdx]}
                 </motion.span>
@@ -274,7 +274,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
           {ghostSuffix && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 py-0.5 text-[15px] font-sans leading-[1.65] whitespace-pre overflow-hidden"
+              className="pointer-events-none absolute inset-0 py-0.5 text-[16px] sm:text-[15px] font-sans leading-[1.65] whitespace-pre overflow-hidden"
             >
               <span className="invisible">{value}</span>
               <span className="text-[#A1A1A1]/60">{ghostSuffix}</span>
@@ -291,7 +291,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
             }}
             onKeyDown={handleKeyDown}
             aria-label="Message Mydeen AI"
-            className="relative z-10 w-full resize-none outline-none text-[15px] font-sans leading-[1.65] bg-transparent text-[#F5F5F5] font-normal max-h-[124px] py-0.5"
+            className="relative z-10 w-full resize-none outline-none text-[16px] sm:text-[15px] font-sans leading-[1.65] bg-transparent text-[#F5F5F5] font-normal max-h-[124px] py-0.5"
           />
         </div>
 

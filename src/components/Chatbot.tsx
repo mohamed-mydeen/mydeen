@@ -67,6 +67,9 @@ const Chatbot: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [contactFlowActive, setContactFlowActive] = useState<boolean>(false);
   const [isScrolling, setIsScrolling] = useState<boolean>(false);
+  const [mobileViewport, setMobileViewport] = useState<{ height: number; offsetTop: number } | null>(
+    null
+  );
   const scrollHideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -75,22 +78,65 @@ const Chatbot: React.FC = () => {
   const activeRequestIdRef = useRef<number>(0);
   const userScrolledUpRef = useRef<boolean>(false);
 
-  // Freeze background scrolling when chat is opened
+  // Freeze background scrolling when chat is opened (iOS Safari safe scroll-lock)
   useEffect(() => {
     const lenis = (window as Window & { lenis?: { stop: () => void; start: () => void } }).lenis;
-    if (open) {
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "hidden";
-      if (lenis) lenis.stop();
-    } else {
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-      if (lenis) lenis.start();
+    if (!open) {
+      return;
     }
+
+    const scrollY = window.scrollY;
+    const isMobile = window.innerWidth < 640;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    if (isMobile) {
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = "100%";
+    }
+    if (lenis) lenis.stop();
+
     return () => {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
+      if (isMobile) {
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+        window.scrollTo(0, scrollY);
+      }
       if (lenis) lenis.start();
+    };
+  }, [open]);
+
+  // VisualViewport tracking for native mobile virtual keyboard resizing
+  useEffect(() => {
+    if (!open || typeof window === "undefined") {
+      setMobileViewport(null);
+      return;
+    }
+    const updateViewport = () => {
+      if (window.innerWidth >= 640) {
+        setMobileViewport(null);
+        return;
+      }
+      const vv = window.visualViewport;
+      if (vv) {
+        setMobileViewport({ height: Math.round(vv.height), offsetTop: Math.round(vv.offsetTop) });
+      } else {
+        setMobileViewport({ height: window.innerHeight, offsetTop: 0 });
+      }
+    };
+
+    updateViewport();
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", updateViewport);
+    vv?.addEventListener("scroll", updateViewport);
+    window.addEventListener("resize", updateViewport);
+    return () => {
+      vv?.removeEventListener("resize", updateViewport);
+      vv?.removeEventListener("scroll", updateViewport);
+      window.removeEventListener("resize", updateViewport);
     };
   }, [open]);
 
@@ -573,11 +619,20 @@ const Chatbot: React.FC = () => {
       {typeof document !== "undefined" &&
         createPortal(
           <div
+            style={
+              open && mobileViewport
+                ? {
+                    top: `${mobileViewport.offsetTop}px`,
+                    height: `${mobileViewport.height}px`,
+                    maxHeight: `${mobileViewport.height}px`,
+                  }
+                : undefined
+            }
             className={
               expanded && open
                 ? "fixed inset-0 z-[100] flex items-center justify-center sm:p-6 pointer-events-auto"
                 : open
-                ? "fixed inset-0 z-[100] sm:inset-auto sm:bottom-4 sm:right-4 pointer-events-auto"
+                ? "fixed inset-x-0 top-0 z-[100] sm:inset-auto sm:bottom-4 sm:right-4 pointer-events-auto"
                 : "fixed z-[100] inset-0 sm:inset-auto sm:bottom-4 sm:right-4 pointer-events-none"
             }
           >
@@ -608,8 +663,8 @@ const Chatbot: React.FC = () => {
               aria-label="Mohamed Mydeen AI Assistant"
               className={`relative z-10 flex flex-col select-none font-sans overflow-hidden ${
                 expanded
-                  ? "w-full h-[100dvh] max-h-[100dvh] sm:w-[min(880px,calc(100vw-48px))] sm:h-[min(760px,calc(100dvh-64px))] sm:max-h-[calc(100dvh-64px)] sm:rounded-[24px]"
-                  : "w-full h-[100dvh] max-h-[100dvh] sm:w-[400px] sm:h-[min(584px,calc(100dvh-2rem))] sm:max-h-[calc(100dvh-2rem)] sm:rounded-[24px]"
+                  ? "w-full h-full sm:w-[min(880px,calc(100vw-48px))] sm:h-[min(760px,calc(100dvh-64px))] sm:max-h-[calc(100dvh-64px)] sm:rounded-[24px]"
+                  : "w-full h-full sm:w-[400px] sm:h-[min(584px,calc(100dvh-2rem))] sm:max-h-[calc(100dvh-2rem)] sm:rounded-[24px]"
               } pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] sm:pt-0 sm:pb-0 border-0 sm:border sm:border-white/10 bg-[#191919] text-[#F5F5F5] sm:shadow-[0_24px_64px_rgba(0,0,0,0.45)]`}
             >
         {/* ─── iOS-INSPIRED FLOATING NAVIGATION BAR ─────────────────────────── */}

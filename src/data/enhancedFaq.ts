@@ -10,6 +10,12 @@ export interface EnhancedFAQ {
  */
 export const ENHANCED_FAQS: EnhancedFAQ[] = [
   {
+    id: 'assistant-identity',
+    keywords: ['who are you', 'what are you', 'introduce yourself', 'what can you do', 'how can you help'],
+    answer:
+      "I'm **Mydeen AI**, Mohamed Mydeen's personal AI assistant. I help recruiters, employers, and visitors explore his projects, internships, technical skills, and resume—or reach out to him directly.",
+  },
+  {
     id: 'serveqr',
     keywords: ['serveqr', 'qr restaurant', 'kitchen display', 'kds', 'razorpay', 'multi-tenant restaurant'],
     answer:

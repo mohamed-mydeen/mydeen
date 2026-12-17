@@ -17,6 +17,7 @@ interface ChatComposerProps {
   isDark: boolean;
   recentContext?: string;
   autoFocusTrigger?: boolean;
+  keyboardOpen?: boolean;
   onStartContact?: () => void;
 }
 
@@ -49,6 +50,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
   loading,
   recentContext = '',
   autoFocusTrigger = false,
+  keyboardOpen = false,
   onStartContact,
 }) => {
   const reduced = useReducedMotion();
@@ -84,6 +86,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
     if (!el) return;
     el.style.height = 'auto';
     el.style.height = `${Math.min(el.scrollHeight, 116)}px`;
+    el.style.overflowY = value.length > 0 && el.scrollHeight > 116 ? 'auto' : 'hidden';
   }, [value]);
 
   // Rotate placeholder every 4s only when input is empty and not loading
@@ -160,7 +163,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
   };
 
   return (
-    <div className="relative px-3 pb-3 pt-1.5 shrink-0">
+    <div className={`relative px-3 pt-1.5 shrink-0 ${keyboardOpen ? 'pb-1.5 sm:pb-3' : 'pb-3'}`}>
       {/* Contextual Autocomplete Popover (Max 3 Suggestions) */}
       <AnimatePresence>
         {suggestions.length > 0 && (
@@ -262,7 +265,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
                   animate={{ opacity: 0.65, y: 0 }}
                   exit={reduced ? { opacity: 0 } : { opacity: 0, y: -5 }}
                   transition={{ duration: 0.2, ease: 'easeOut' }}
-                  className="text-[16px] sm:text-[15px] font-sans text-[#A1A1A1] truncate select-none"
+                  className="block max-w-full text-[16px] sm:text-[15px] font-sans text-[#A1A1A1] truncate select-none"
                 >
                   {ROTATING_PLACEHOLDERS[placeholderIdx]}
                 </motion.span>
@@ -291,7 +294,9 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
             }}
             onKeyDown={handleKeyDown}
             aria-label="Message Mydeen AI"
-            className="relative z-10 w-full resize-none outline-none text-[16px] sm:text-[15px] font-sans leading-[1.65] bg-transparent text-[#F5F5F5] font-normal max-h-[124px] py-0.5"
+            className={`chat-composer-textarea relative z-10 w-full resize-none outline-none text-[16px] sm:text-[15px] font-sans leading-[1.65] bg-transparent text-[#F5F5F5] font-normal max-h-[116px] py-0.5 overflow-x-hidden ${
+              value.length === 0 ? 'overflow-y-hidden' : ''
+            }`}
           />
         </div>
 

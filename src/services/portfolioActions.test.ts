@@ -3,14 +3,31 @@ import assert from 'node:assert/strict';
 import { detectPortfolioAction, RESUME_URL } from './portfolioActions.ts';
 
 test('detects resume download and view actions requiring explicit user click', () => {
-  const dl = detectPortfolioAction('Download resume');
-  assert.equal(dl?.card.type, 'DOWNLOAD_RESUME');
-  assert.equal(dl?.card.url, RESUME_URL);
-  assert.equal(dl?.executeImmediately, false);
+  for (const prompt of [
+    'Download resume',
+    'resume',
+    'resume?',
+    '  CV  ',
+    'send resume',
+    'Share his CV please!',
+    'Can I get his resume?',
+  ]) {
+    const dl = detectPortfolioAction(prompt);
+    assert.equal(dl?.card.type, 'DOWNLOAD_RESUME', `Expected DOWNLOAD_RESUME for "${prompt}"`);
+    assert.equal(dl?.card.url, RESUME_URL);
+    assert.equal(dl?.executeImmediately, false);
+  }
 
   const view = detectPortfolioAction('View his CV');
   assert.equal(view?.card.type, 'VIEW_RESUME');
   assert.equal(view?.executeImmediately, false);
+});
+
+test('distinguishes resume content or attachment questions from download actions', () => {
+  assert.equal(detectPortfolioAction("What is on Mohamed's resume?"), null);
+  assert.equal(detectPortfolioAction('What projects are listed in his CV?'), null);
+  assert.equal(detectPortfolioAction('How can I attach my resume?'), null);
+  assert.equal(detectPortfolioAction('Can I upload my CV here?'), null);
 });
 
 test('detects explicit internal section navigation and theme commands', () => {

@@ -1,7 +1,9 @@
 import React, { useMemo, useState, useEffect, useRef, useCallback, useContext } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import {
+  IosArrowUpRightIcon,
   IosCloseIcon,
   IosExpandIcon,
   IosMenuIcon,
@@ -9,6 +11,7 @@ import {
   IosRestoreIcon,
   IosTrashIcon,
 } from "./IosChatIcons";
+import { PORTFOLIO_URL, STANDALONE_AI_URL } from "../utils/appMode";
 import { ThemeContext } from "../context/ThemeContext";
 import { matchEnhancedFaq } from "../data/enhancedFaq";
 import { sendPortfolioChatRequest, type ChatTurn } from "../services/portfolioChatApi";
@@ -25,6 +28,8 @@ type FAQ = {
   answer: string;
 };
 
+const MYDEEN_BOT_LOTTIE_SRC = "/mydeen-bot.lottie";
+
 const SUGGESTED_PROMPTS = [
   { label: "ServeQR SaaS", query: "Tell me about ServeQR" },
   { label: "BRUTALinux", query: "What is BRUTALinux?" },
@@ -39,22 +44,36 @@ function makeId(): string {
 }
 
 // ── Subtle Thinking Indicator ──
-const LoadingIndicator = React.memo(() => {
-  return (
-    <div className="flex items-center gap-1.5 px-4 py-3 rounded-[20px] rounded-tl-sm bg-[#242424] w-fit">
-      <span className="w-1.5 h-1.5 bg-[#A1A1A1] rounded-full animate-bounce" style={{ animationDelay: "0s" }} />
-      <span className="w-1.5 h-1.5 bg-[#A1A1A1] rounded-full animate-bounce" style={{ animationDelay: "0.18s" }} />
-      <span className="w-1.5 h-1.5 bg-[#A1A1A1] rounded-full animate-bounce" style={{ animationDelay: "0.36s" }} />
-      <span className="text-xs font-sans text-[#A1A1A1] ml-1.5">Thinking...</span>
-    </div>
-  );
-});
+const LoadingIndicator = React.memo(
+  ({ reduced, lottieData }: { reduced: boolean; lottieData: ArrayBuffer | null }) => {
+    return (
+      <div className="flex items-center gap-2 px-3.5 py-2 rounded-[20px] rounded-tl-sm bg-[#242424] w-fit">
+        <div className="w-6 h-6 shrink-0 flex items-center justify-center pointer-events-none">
+          <DotLottieReact
+            src={lottieData ? undefined : MYDEEN_BOT_LOTTIE_SRC}
+            data={lottieData ?? undefined}
+            loop={!reduced}
+            autoplay={!reduced}
+            className="w-full h-full"
+          />
+        </div>
+        <span className="text-xs font-sans text-[#A1A1A1]">Thinking...</span>
+      </div>
+    );
+  }
+);
 LoadingIndicator.displayName = "LoadingIndicator";
 
+interface ChatbotProps {
+  standalone?: boolean;
+}
+
 // ── Main Chatbot Component ──
-const Chatbot: React.FC = () => {
-  const [open, setOpen] = useState<boolean>(false);
+const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
+  const [open, setOpen] = useState<boolean>(standalone);
   const [expanded, setExpanded] = useState<boolean>(false);
+  const isOpen = standalone ? true : open;
+  const isExpanded = standalone ? false : expanded;
   const [input, setInput] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [thinking, setThinking] = useState<boolean>(false);
@@ -67,9 +86,27 @@ const Chatbot: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [contactFlowActive, setContactFlowActive] = useState<boolean>(false);
   const [isScrolling, setIsScrolling] = useState<boolean>(false);
-  const [mobileViewport, setMobileViewport] = useState<{ height: number; offsetTop: number } | null>(
-    null
-  );
+  const [mobileViewport, setMobileViewport] = useState<{
+    height: number;
+    offsetTop: number;
+    keyboardOpen: boolean;
+  } | null>(null);
+  const [lottieData, setLottieData] = useState<ArrayBuffer | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch(MYDEEN_BOT_LOTTIE_SRC)
+      .then((res) => (res.ok ? res.arrayBuffer() : null))
+      .then((buf) => {
+        if (active && buf) setLottieData(buf);
+      })
+      .catch(() => {
+        // Fallback to src prop if preload fails
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
   const scrollHideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -81,7 +118,7 @@ const Chatbot: React.FC = () => {
   // Freeze background scrolling when chat is opened (iOS Safari safe scroll-lock)
   useEffect(() => {
     const lenis = (window as Window & { lenis?: { stop: () => void; start: () => void } }).lenis;
-    if (!open) {
+    if (!isOpen) {
       return;
     }
 
@@ -107,11 +144,11 @@ const Chatbot: React.FC = () => {
       }
       if (lenis) lenis.start();
     };
-  }, [open]);
+  }, [isOpen]);
 
   // VisualViewport tracking for native mobile virtual keyboard resizing
   useEffect(() => {
-    if (!open || typeof window === "undefined") {
+    if (!isOpen || typeof window === "undefined") {
       setMobileViewport(null);
       return;
     }
@@ -122,9 +159,14 @@ const Chatbot: React.FC = () => {
       }
       const vv = window.visualViewport;
       if (vv) {
-        setMobileViewport({ height: Math.round(vv.height), offsetTop: Math.round(vv.offsetTop) });
+        const keyboardOpen = vv.height < window.innerHeight - 100;
+        setMobileViewport({
+          height: Math.round(vv.height),
+          offsetTop: Math.round(vv.offsetTop),
+          keyboardOpen,
+        });
       } else {
-        setMobileViewport({ height: window.innerHeight, offsetTop: 0 });
+        setMobileViewport({ height: window.innerHeight, offsetTop: 0, keyboardOpen: false });
       }
     };
 
@@ -149,7 +191,7 @@ const Chatbot: React.FC = () => {
 
   // Restore compact mode on Escape when expanded
   useEffect(() => {
-    if (!open || !expanded) return;
+    if (!isOpen || !isExpanded) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !e.defaultPrevented) {
         setExpanded(false);
@@ -157,7 +199,7 @@ const Chatbot: React.FC = () => {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, expanded]);
+  }, [isOpen, isExpanded]);
 
   // Close floating nav menu on outside click
   useEffect(() => {
@@ -177,17 +219,17 @@ const Chatbot: React.FC = () => {
       {
         keywords: ["hi", "hello", "hey", "hii", "hlo", "hai", "vanakkam", "start"],
         answer:
-          "Hello! Welcome to Mohamed's portfolio! How can I help you today? You can ask me about his engineering path, role models, future goals, or projects.",
+          "Hello! I'm **Mydeen AI**, Mohamed Mydeen's personal AI assistant. Feel free to ask about his projects, internships, technical skills, or how to get in touch with him.",
       },
       {
         keywords: ["assalamu alaikum", "assalamualaikum", "salam", "salaam"],
         answer:
-          "Wa alaikum assalam wa rahmatullahi wa barakatuh. Welcome to Mydeen's portfolio! Feel free to ask anything.",
+          "Wa alaikum assalam! I'm **Mydeen AI**, Mohamed Mydeen's personal AI assistant. How can I help you explore his projects, experience, or skills today?",
       },
       {
-        keywords: ["who are you", "about me", "about you", "introduce", "biography", "background", "profile", "summary"],
+        keywords: ["about mohamed", "who is mohamed", "biography", "background", "profile", "summary"],
         answer:
-          "Mohamed Mydeen Shahabudeen M (Mohamed Mydeen) is a Full Stack Developer & Aspiring AI Engineer currently pursuing a B.Tech in Computer Science & Business Systems at Francis Xavier Engineering College (expected graduation: 2027). He specializes in React, TypeScript, Python, FastAPI, Spring Boot, and AI architectures.",
+          "Mohamed Mydeen Shahabudeen M (Mohamed Mydeen) is a Full Stack Developer & Aspiring AI Engineer pursuing a B.Tech in Computer Science & Business Systems at Francis Xavier Engineering College (expected graduation: 2027). He specializes in React, TypeScript, Python, FastAPI, Spring Boot, and AI architectures.",
       },
       {
         keywords: ["turning point", "childhood", "7th standard", "struggle", "teacher", "story", "transformation", "early life"],
@@ -303,8 +345,8 @@ const Chatbot: React.FC = () => {
       }
 
       const defaults = [
-        "That's a thoughtful question! I can help with Mohamed's skills, internships (Skill Software Inc & Asta Systech), or projects like ServeQR, BRUTALinux, MetricBox, and Mydeen AI.",
-        "Feel free to ask about Mohamed's projects, tech stack, education, or technical blog on [blog.mohamedmydeen.dev](https://blog.mohamedmydeen.dev/)!",
+        "I'm Mydeen AI, Mohamed Mydeen's personal AI assistant. Ask me about his skills, internships (Skill Software Inc & Asta Systech), or projects like ServeQR, BRUTALinux, MetricBox, and Mydeen AI.",
+        "I can help you explore Mohamed's projects, tech stack, experience, or connect you with him directly. You can also read his technical blog at [blog.mohamedmydeen.dev](https://blog.mohamedmydeen.dev/).",
       ];
       return defaults[Math.floor(Math.random() * defaults.length)];
     },
@@ -464,6 +506,12 @@ const Chatbot: React.FC = () => {
       }
 
       if (card.sectionId) {
+        if (standalone) {
+          const targetUrl =
+            card.sectionId === "top" ? PORTFOLIO_URL : `${PORTFOLIO_URL}/#${card.sectionId}`;
+          window.open(targetUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
         const scrollToTarget = () => {
           const lenis = (
             window as Window & {
@@ -499,7 +547,7 @@ const Chatbot: React.FC = () => {
         }
       }
     },
-    [toggleTheme]
+    [toggleTheme, standalone]
   );
 
   const handleSend = useCallback(
@@ -516,19 +564,37 @@ const Chatbot: React.FC = () => {
 
       const detectedAction = detectPortfolioAction(trimmed);
       if (detectedAction) {
+        const resolvedCard: PortfolioActionCard =
+          standalone && detectedAction.card.sectionId
+            ? {
+                ...detectedAction.card,
+                url:
+                  detectedAction.card.sectionId === "top"
+                    ? PORTFOLIO_URL
+                    : `${PORTFOLIO_URL}/#${detectedAction.card.sectionId}`,
+                external: true,
+              }
+            : detectedAction.card;
+        const resolvedReply =
+          standalone && detectedAction.card.sectionId
+            ? `Click below to open **${detectedAction.card.title}** on Mohamed’s portfolio.`
+            : detectedAction.reply;
+        const shouldExecuteNow =
+          standalone && detectedAction.card.sectionId ? false : detectedAction.executeImmediately;
+
         setMessages((prev) => [
           ...prev,
           { id: makeId(), sender: "user", text: trimmed },
           {
             id: makeId(),
             sender: "bot",
-            text: detectedAction.reply,
-            actions: [detectedAction.card],
+            text: resolvedReply,
+            actions: [resolvedCard],
           },
         ]);
         setInput("");
-        if (detectedAction.executeImmediately) {
-          executeActionCard(detectedAction.card, detectedAction.minimizeOnExecute);
+        if (shouldExecuteNow) {
+          executeActionCard(resolvedCard, detectedAction.minimizeOnExecute);
         }
         return;
       }
@@ -542,7 +608,7 @@ const Chatbot: React.FC = () => {
         }));
       void executePrompt(trimmed, historyTurns, true);
     },
-    [loading, messages, executePrompt, executeActionCard]
+    [loading, messages, executePrompt, executeActionCard, standalone]
   );
 
   const handleRegenerate = useCallback(() => {
@@ -584,6 +650,7 @@ const Chatbot: React.FC = () => {
   return (
     <>
       {/* ─── FLOATING LAUNCHER BUTTON (Preserves Portfolio Neo-Brutalist Style) ─── */}
+      {!standalone && (
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -614,13 +681,14 @@ const Chatbot: React.FC = () => {
           <span className="text-[10px] font-mono opacity-70">Portfolio Assistant</span>
         </div>
       </button>
+      )}
 
       {/* ─── PORTALED CHAT WORKSPACE (PREVENTS CLIPPING & TRANSFORM CONFLICTS) ─ */}
       {typeof document !== "undefined" &&
         createPortal(
           <div
             style={
-              open && mobileViewport
+              isOpen && mobileViewport
                 ? {
                     top: `${mobileViewport.offsetTop}px`,
                     height: `${mobileViewport.height}px`,
@@ -629,16 +697,18 @@ const Chatbot: React.FC = () => {
                 : undefined
             }
             className={
-              expanded && open
+              standalone
+                ? "fixed inset-0 z-[100] flex flex-col pointer-events-auto bg-[#191919]"
+                : isExpanded && isOpen
                 ? "fixed inset-0 z-[100] flex items-center justify-center sm:p-6 pointer-events-auto"
-                : open
+                : isOpen
                 ? "fixed inset-x-0 top-0 z-[100] sm:inset-auto sm:bottom-4 sm:right-4 pointer-events-auto"
                 : "fixed z-[100] inset-0 sm:inset-auto sm:bottom-4 sm:right-4 pointer-events-none"
             }
           >
             {/* Frosted Glass Backdrop (Expanded Desktop Mode) */}
             <AnimatePresence>
-              {open && expanded && (
+              {!standalone && isOpen && isExpanded && (
                 <motion.div
                   initial={reduced ? { opacity: 1 } : { opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -655,30 +725,35 @@ const Chatbot: React.FC = () => {
             <motion.div
               initial={false}
               animate={{
-                opacity: open ? 1 : 0,
-                scale: open ? 1 : 0.96,
+                opacity: isOpen ? 1 : 0,
+                scale: isOpen ? 1 : 0.96,
               }}
               transition={{ duration: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
               role="dialog"
               aria-label="Mohamed Mydeen AI Assistant"
               className={`relative z-10 flex flex-col select-none font-sans overflow-hidden ${
-                expanded
-                  ? "w-full h-full sm:w-[min(880px,calc(100vw-48px))] sm:h-[min(760px,calc(100dvh-64px))] sm:max-h-[calc(100dvh-64px)] sm:rounded-[24px]"
-                  : "w-full h-full sm:w-[400px] sm:h-[min(584px,calc(100dvh-2rem))] sm:max-h-[calc(100dvh-2rem)] sm:rounded-[24px]"
-              } pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] sm:pt-0 sm:pb-0 border-0 sm:border sm:border-white/10 bg-[#191919] text-[#F5F5F5] sm:shadow-[0_24px_64px_rgba(0,0,0,0.45)]`}
+                standalone
+                  ? "w-full h-full rounded-none border-0"
+                  : isExpanded
+                  ? "w-full h-full sm:w-[min(880px,calc(100vw-48px))] sm:h-[min(760px,calc(100dvh-64px))] sm:max-h-[calc(100dvh-64px)] sm:rounded-[24px] border-0 sm:border sm:border-white/10 sm:shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
+                  : "w-full h-full sm:w-[400px] sm:h-[min(584px,calc(100dvh-2rem))] sm:max-h-[calc(100dvh-2rem)] sm:rounded-[24px] border-0 sm:border sm:border-white/10 sm:shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
+              } pt-[env(safe-area-inset-top)] ${
+                mobileViewport?.keyboardOpen ? "pb-0" : "pb-[env(safe-area-inset-bottom)]"
+              } sm:pt-0 sm:pb-0 bg-[#191919] text-[#F5F5F5]`}
             >
         {/* ─── iOS-INSPIRED FLOATING NAVIGATION BAR ─────────────────────────── */}
         <div className="relative h-[72px] px-5 sticky top-0 z-20 shrink-0 flex items-center justify-between">
-          {/* Left Circular Frosted Glass Menu Button */}
+          {/* Left Circular Liquid Glass Menu Button */}
           <div ref={menuRef} className="relative">
             <motion.button
               type="button"
+              whileHover={reduced ? undefined : { scale: 1.04 }}
               whileTap={reduced ? undefined : { scale: 0.92 }}
-              transition={{ type: "spring", stiffness: 450, damping: 28 }}
+              transition={{ type: "spring", stiffness: 460, damping: 28, mass: 0.7 }}
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Open chat menu"
               aria-expanded={menuOpen}
-              className="w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-xl border border-white/10 bg-[#252525]/90 text-[#F5F5F5] shadow-[0_4px_14px_rgba(0,0,0,0.35)] hover:bg-[#2E2E2E] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.14] text-[#F5F5F5] shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.22),inset_0_-1px_1px_rgba(0,0,0,0.18),0_2px_10px_rgba(0,0,0,0.22)] transition-colors cursor-pointer"
             >
               <IosMenuIcon size={20} />
             </motion.button>
@@ -686,13 +761,18 @@ const Chatbot: React.FC = () => {
             <AnimatePresence>
               {menuOpen && (
                 <motion.div
-                  initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.92, y: -6 }}
+                  initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.92, y: -4 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: -6 }}
-                  transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: -4 }}
+                  transition={
+                    reduced
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 480, damping: 32, mass: 0.8 }
+                  }
                   role="menu"
-                  className="absolute left-0 top-13 w-60 rounded-[20px] border border-white/10 bg-[#252525]/92 text-[#F5F5F5] backdrop-blur-2xl divide-y divide-white/8 overflow-hidden z-30 shadow-[0_16px_40px_rgba(0,0,0,0.48)]"
+                  className="origin-top-left absolute left-0 top-[calc(100%+8px)] w-56 max-w-[calc(100vw-40px)] rounded-[16px] border border-white/[0.08] bg-[#242424]/95 text-[#F5F5F5] backdrop-blur-xl divide-y divide-white/[0.06] overflow-hidden z-30 shadow-[0_12px_32px_rgba(0,0,0,0.38)]"
                 >
+                  {!standalone && (
                   <motion.button
                     type="button"
                     role="menuitem"
@@ -701,15 +781,18 @@ const Chatbot: React.FC = () => {
                       setExpanded((prev) => !prev);
                       setMenuOpen(false);
                     }}
-                    className="hidden sm:flex w-full items-center justify-between px-4 py-3 text-[14px] font-normal hover:bg-white/8 active:bg-white/12 transition-colors cursor-pointer"
+                    className="hidden sm:flex w-full h-11 items-center justify-between gap-3 px-4 text-left text-[14px] font-medium hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors cursor-pointer"
                   >
-                    <span>{expanded ? "Restore compact view" : "Expand workspace"}</span>
-                    {expanded ? (
-                      <IosRestoreIcon size={20} className="text-[#A1A1A1]" />
+                    <span className="truncate">
+                      {isExpanded ? "Restore workspace" : "Expand workspace"}
+                    </span>
+                    {isExpanded ? (
+                      <IosRestoreIcon size={20} className="shrink-0 text-[#A1A1A1]" />
                     ) : (
-                      <IosExpandIcon size={20} className="text-[#A1A1A1]" />
+                      <IosExpandIcon size={20} className="shrink-0 text-[#A1A1A1]" />
                     )}
                   </motion.button>
+                  )}
                   <motion.button
                     type="button"
                     role="menuitem"
@@ -718,10 +801,29 @@ const Chatbot: React.FC = () => {
                       clearChat();
                       setMenuOpen(false);
                     }}
-                    className="flex w-full items-center justify-between px-4 py-3 text-[14px] font-normal hover:bg-white/8 active:bg-white/12 transition-colors cursor-pointer"
+                    className="flex w-full h-11 items-center justify-between gap-3 px-4 text-left text-[14px] font-medium hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors cursor-pointer"
                   >
-                    <span>New conversation</span>
-                    <IosNewChatIcon size={20} className="text-[#A1A1A1]" />
+                    <span className="truncate">New conversation</span>
+                    <IosNewChatIcon size={20} className="shrink-0 text-[#A1A1A1]" />
+                  </motion.button>
+                  <motion.button
+                    type="button"
+                    role="menuitem"
+                    whileTap={reduced ? undefined : { scale: 0.98 }}
+                    onClick={() => {
+                      window.open(
+                        standalone ? PORTFOLIO_URL : STANDALONE_AI_URL,
+                        "_blank",
+                        "noopener,noreferrer"
+                      );
+                      setMenuOpen(false);
+                    }}
+                    className="flex w-full h-11 items-center justify-between gap-3 px-4 text-left text-[14px] font-medium hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors cursor-pointer"
+                  >
+                    <span className="truncate">
+                      {standalone ? "Visit Portfolio" : "Open Mydeen AI"}
+                    </span>
+                    <IosArrowUpRightIcon size={20} className="shrink-0 text-[#A1A1A1]" />
                   </motion.button>
                   <motion.button
                     type="button"
@@ -731,42 +833,45 @@ const Chatbot: React.FC = () => {
                       clearChat();
                       setMenuOpen(false);
                     }}
-                    className="flex w-full items-center justify-between px-4 py-3 text-[14px] font-normal text-[#FF453A] hover:bg-white/8 active:bg-white/12 transition-colors cursor-pointer"
+                    className="flex w-full h-11 items-center justify-between gap-3 px-4 text-left text-[14px] font-medium text-[#FF453A] hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors cursor-pointer"
                   >
-                    <span>Clear conversation</span>
-                    <IosTrashIcon size={20} className="text-[#FF453A]" />
+                    <span className="truncate">Clear conversation</span>
+                    <IosTrashIcon size={20} className="shrink-0 text-[#FF453A]" />
                   </motion.button>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Precisely Centered Title & Subtle Online Status */}
+          {/* Precisely Centered Title */}
           <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 flex flex-col items-center text-center">
             <h3 className="text-[18px] font-semibold tracking-tight font-sans text-[#F5F5F5] leading-tight">
               Mydeen AI
             </h3>
-            <p className="text-[11px] font-sans text-[#A1A1A1] flex items-center gap-1.5 mt-0.5">
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  offlineMode ? "bg-[#E9D18B]" : "bg-emerald-500"
-                }`}
-              />
-              <span>{offlineMode ? "Offline FAQ" : "Online"}</span>
-            </p>
+            {offlineMode && (
+              <p className="text-[11px] font-sans text-[#A1A1A1] flex items-center gap-1.5 mt-0.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E9D18B]" />
+                <span>Offline FAQ</span>
+              </p>
+            )}
           </div>
 
-          {/* Right Circular Frosted Glass Close Button */}
+          {/* Right Circular Liquid Glass Close Button (Hidden in Standalone Mode) */}
+          {standalone ? (
+            <div className="w-11 h-11 shrink-0" aria-hidden="true" />
+          ) : (
           <motion.button
             type="button"
+            whileHover={reduced ? undefined : { scale: 1.04 }}
             whileTap={reduced ? undefined : { scale: 0.92 }}
-            transition={{ type: "spring", stiffness: 450, damping: 28 }}
+            transition={{ type: "spring", stiffness: 460, damping: 28, mass: 0.7 }}
             onClick={() => setOpen(false)}
             aria-label="Close chat"
-            className="w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-xl border border-white/10 bg-[#252525]/90 text-[#F5F5F5] shadow-[0_4px_14px_rgba(0,0,0,0.35)] hover:bg-[#2E2E2E] transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.14] text-[#F5F5F5] shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.22),inset_0_-1px_1px_rgba(0,0,0,0.18),0_2px_10px_rgba(0,0,0,0.22)] transition-colors cursor-pointer"
           >
             <IosCloseIcon size={20} />
           </motion.button>
+          )}
         </div>
 
         {/* Dedicated Scrollable Message Area */}
@@ -780,12 +885,21 @@ const Chatbot: React.FC = () => {
         >
           <div
             className={`w-full flex-1 flex flex-col space-y-4 ${
-              expanded ? "sm:max-w-[720px] sm:mx-auto" : ""
+              isExpanded || standalone ? "sm:max-w-[720px] sm:mx-auto" : ""
             }`}
           >
             {messages.length === 0 ? (
               /* Centered Welcome Screen */
               <div className="flex-1 flex flex-col items-center justify-center text-center px-2 py-4">
+                <div className="w-20 h-20 mb-2 flex items-center justify-center pointer-events-none">
+                  <DotLottieReact
+                    src={lottieData ? undefined : MYDEEN_BOT_LOTTIE_SRC}
+                    data={lottieData ?? undefined}
+                    loop={!reduced}
+                    autoplay={!reduced}
+                    className="w-full h-full"
+                  />
+                </div>
                 <h4 className="text-[18px] font-sans font-semibold tracking-tight text-[#F5F5F5]">
                   How can I help you?
                 </h4>
@@ -822,7 +936,7 @@ const Chatbot: React.FC = () => {
                     onExecuteAction={(card) => executeActionCard(card, Boolean(card.sectionId))}
                   />
                 ))}
-                {thinking && <LoadingIndicator />}
+                {thinking && <LoadingIndicator reduced={Boolean(reduced)} lottieData={lottieData} />}
                 {contactFlowActive && (
                   <ConversationalContactFlow
                     onCancel={() => {
@@ -852,7 +966,7 @@ const Chatbot: React.FC = () => {
         </div>
 
         {/* Liquid Glass Composer with Contextual Autocomplete */}
-        <div className={`w-full shrink-0 ${expanded ? "sm:max-w-[720px] sm:mx-auto" : ""}`}>
+        <div className={`w-full shrink-0 ${isExpanded || standalone ? "sm:max-w-[720px] sm:mx-auto" : ""}`}>
           <ChatComposer
             value={input}
             onChange={setInput}
@@ -861,7 +975,8 @@ const Chatbot: React.FC = () => {
             loading={loading}
             isDark={isDark}
             recentContext={messages.slice(-2).map((m) => m.text).join(" ")}
-            autoFocusTrigger={open}
+            autoFocusTrigger={isOpen}
+            keyboardOpen={Boolean(mobileViewport?.keyboardOpen)}
             onStartContact={() => {
               if (!contactFlowActive) {
                 setMessages((prev) => [

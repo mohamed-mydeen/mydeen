@@ -5,6 +5,7 @@ import Chatbot from './components/Chatbot';
 import NeoPortfolio from './pages/NeoPortfolio';
 import { useLenis } from './hooks/useLenis';
 import { initAnalytics, trackPageView, trackEvent, startHeartbeat } from './utils/analytics';
+import { isStandaloneAiHost } from './utils/appMode';
 
 const LegacyPortfolio = lazy(() => import('./pages/LegacyPortfolio'));
 
@@ -73,6 +74,10 @@ function AppInner() {
       document.removeEventListener('cut', preventCut);
     };
   }, [location.pathname]);
+
+  if (isStandaloneAiHost()) {
+    return <Chatbot standalone />;
+  }
 
   if (location.pathname === '/legacy') {
     return (

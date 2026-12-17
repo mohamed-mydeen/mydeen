@@ -14,6 +14,7 @@ import {
   Check,
 } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
+import { getContactApiUrl } from '../services/contactApi';
 
 const ENQUIRY_CATEGORIES = [
   'Website Development',
@@ -50,15 +51,6 @@ const DEVELOPER_SVG_PATH =
   'M 0 0 L 40 0 L 40 10 L 50 10 L 50 20 L 60 20 L 60 70 L 50 70 L 50 80 L 40 80 L 40 90 L 0 90 Z M 30 20 L 20 20 L 20 70 L 40 70 L 40 20 Z M 74 0 L 134 0 L 134 20 L 94 20 L 94 40 L 124 40 L 124 50 L 94 50 L 94 70 L 134 70 L 134 90 L 74 90 Z M 148 0 L 168 0 L 168 60 L 188 60 L 188 0 L 208 0 L 208 60 L 198 60 L 198 80 L 188 80 L 188 90 L 168 90 L 168 80 L 158 80 L 158 60 L 148 60 Z M 222 0 L 282 0 L 282 20 L 242 20 L 242 40 L 272 40 L 272 50 L 242 50 L 242 70 L 282 70 L 282 90 L 222 90 Z M 296 0 L 316 0 L 316 70 L 356 70 L 356 90 L 296 90 Z M 380 0 L 420 0 L 420 10 L 430 10 L 430 80 L 420 80 L 420 90 L 380 90 L 380 80 L 370 80 L 370 10 L 380 10 Z M 400 20 L 390 20 L 390 70 L 410 70 L 410 20 Z M 444 0 L 494 0 L 494 10 L 504 10 L 504 50 L 494 50 L 494 60 L 464 60 L 464 90 L 444 90 Z M 474 20 L 464 20 L 464 40 L 484 40 L 484 20 Z M 518 0 L 578 0 L 578 20 L 538 20 L 538 40 L 568 40 L 568 50 L 538 50 L 538 70 L 578 70 L 578 90 L 518 90 Z M 592 0 L 642 0 L 642 10 L 652 10 L 652 40 L 642 40 L 642 50 L 632 50 L 632 60 L 642 60 L 642 70 L 652 70 L 652 90 L 632 90 L 632 70 L 622 70 L 622 60 L 612 60 L 612 90 L 592 90 Z M 622 20 L 612 20 L 612 40 L 632 40 L 632 20 Z';
 
 const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
-
-function getContactEndpoint(): string {
-  const configured = import.meta.env.VITE_CONTACT_API_URL as string | undefined;
-  if (configured) return configured;
-  if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-    return 'http://localhost:5174/api/contact';
-  }
-  return 'https://mydeenlabs.vercel.app/api/contact';
-}
 
 const Contact: React.FC = () => {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
@@ -141,7 +133,7 @@ const Contact: React.FC = () => {
     const effectiveCategory = isMobile ? 'General Enquiry' : form.enquiry_category;
 
     try {
-      const response = await fetch(getContactEndpoint(), {
+      const response = await fetch(getContactApiUrl(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

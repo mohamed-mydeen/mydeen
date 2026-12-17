@@ -114,3 +114,10 @@ export const IosPaperclipIcon: React.FC<IconProps> = ({ size = 20, className }) 
     <path d="M18.5 10.5 10.6 18.4a4.2 4.2 0 0 1-5.9-5.9l8.5-8.5a2.8 2.8 0 0 1 4 4l-8.5 8.5a1.4 1.4 0 0 1-2-2l7.4-7.4" />
   </svg>
 );
+
+export const IosArrowUpRightIcon: React.FC<IconProps> = ({ size = 20, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M7 17 17 7" />
+    <polyline points="8 7 17 7 17 16" />
+  </svg>
+);

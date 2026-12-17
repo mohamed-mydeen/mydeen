@@ -7,6 +7,7 @@ import {
   DEFAULT_GROQ_MODEL,
   extractVisibleAssistantContent,
   extractVisibleStreamDelta,
+  getGreetingOrIdentityReply,
   isAllowedOrigin,
   isPromptInjectionAttempt,
   rankAndFilterDocs,
@@ -131,6 +132,7 @@ test('retrieves internship and technical skills chunks even with moderate cosine
 
 test('enforces strict CORS for production and localhost only', () => {
   assert.equal(isAllowedOrigin('https://mohamedmydeen.dev'), 'https://mohamedmydeen.dev');
+  assert.equal(isAllowedOrigin('https://ai.mohamedmydeen.dev'), 'https://ai.mohamedmydeen.dev');
   assert.equal(isAllowedOrigin('http://localhost:5173'), 'http://localhost:5173');
   assert.equal(isAllowedOrigin('https://evil-site.example.com'), null);
 });
@@ -254,4 +256,16 @@ test('extractVisibleStreamDelta ignores delta.reasoning and returns only delta.c
     }),
     'ServeQR '
   );
+});
+
+test('getGreetingOrIdentityReply introduces Mydeen AI naturally for visitors without hijacking portfolio queries', () => {
+  const whoAreYou = getGreetingOrIdentityReply('Who are you?');
+  assert.ok(whoAreYou && whoAreYou.includes('Mydeen AI'));
+  assert.ok(whoAreYou.includes("Mohamed Mydeen's personal AI assistant"));
+
+  const hi = getGreetingOrIdentityReply('hi!');
+  assert.ok(hi && hi.includes('Mydeen AI'));
+
+  assert.equal(getGreetingOrIdentityReply('Who is Mohamed Mydeen?'), null);
+  assert.equal(getGreetingOrIdentityReply('Explain Mydeen AI'), null);
 });

@@ -72,40 +72,58 @@ const COMMAND_PREFIX_REGEX =
   /^(go to|navigate to|scroll to|take me to|show me|show|open|jump to|switch|change|toggle|download|view|back to)\b/i;
 
 export function detectPortfolioAction(rawInput: string): DetectedActionResult | null {
-  const query = rawInput.trim().toLowerCase();
+  const query = rawInput
+    .trim()
+    .toLowerCase()
+    .replace(/[?!.,;:]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!query) return null;
 
   const isExplicitCommand = COMMAND_PREFIX_REGEX.test(query);
 
   // 1. Resume Download / View (always requires user click on action card)
-  if (/\b(download|get|save)\b.*\b(resume|cv)\b|\b(resume|cv)\s+download\b/.test(query)) {
-    return {
-      reply: 'Click below to download Mohamed Mydeen’s resume (PDF).',
-      executeImmediately: false,
-      minimizeOnExecute: false,
-      card: {
-        type: 'DOWNLOAD_RESUME',
-        title: 'Download Resume',
-        description: 'Mohamed Mydeen Resume (PDF)',
-        url: RESUME_URL,
-        downloadFilename: 'Mohamed_Mydeen_Resume.pdf',
-      },
-    };
-  }
+  const isResumeContentOrAttachmentQuery =
+    /\b(attach|attachment|upload|submit)\b/.test(query) ||
+    /\b(what('s| is)|which|mention|mentions|listed|included|about|inside|on)\b.*\b(resume|cv)\b/.test(
+      query
+    );
 
-  if (/\b(view|open|show|see|read)\b.*\b(resume|cv)\b/.test(query)) {
-    return {
-      reply: 'You can open Mohamed Mydeen’s resume in a new tab below.',
-      executeImmediately: false,
-      minimizeOnExecute: false,
-      card: {
-        type: 'VIEW_RESUME',
-        title: 'View Resume',
-        description: 'Open PDF in a new tab',
-        url: RESUME_URL,
-        external: true,
-      },
-    };
+  if (!isResumeContentOrAttachmentQuery) {
+    if (/\b(view|open|show|see|read|preview)\b.*\b(resume|cv)\b/.test(query)) {
+      return {
+        reply: 'You can open Mohamed Mydeen’s resume in a new tab below.',
+        executeImmediately: false,
+        minimizeOnExecute: false,
+        card: {
+          type: 'VIEW_RESUME',
+          title: 'View Resume',
+          description: 'Open PDF in a new tab',
+          url: RESUME_URL,
+          external: true,
+        },
+      };
+    }
+
+    if (
+      /^(?:mohamed(?:'s|s)?\s+|his\s+|my\s+)?(?:resume|cv)(?:\s+please)?$/.test(query) ||
+      /\b(download|get|save|send|share|give|need|want|provide|fetch|export)\b.*\b(resume|cv)\b|\b(resume|cv)\s+(download|link|pdf|file)\b/.test(
+        query
+      )
+    ) {
+      return {
+        reply: 'Click below to download Mohamed Mydeen’s resume (PDF).',
+        executeImmediately: false,
+        minimizeOnExecute: false,
+        card: {
+          type: 'DOWNLOAD_RESUME',
+          title: 'Download Resume',
+          description: 'Mohamed Mydeen Resume (PDF)',
+          url: RESUME_URL,
+          downloadFilename: 'Mohamed_Mydeen_Resume.pdf',
+        },
+      };
+    }
   }
 
   // 2. Theme Switching (explicit command)

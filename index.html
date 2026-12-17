@@ -10,6 +10,52 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#EAE6DF" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script>
+      (function () {
+        var host = window.location.hostname.toLowerCase();
+        var isAi =
+          host === 'ai.mohamedmydeen.dev' ||
+          host === 'ai.localhost' ||
+          ((host === 'localhost' || host === '127.0.0.1') &&
+            new URLSearchParams(window.location.search).get('mode') === 'ai');
+        if (!isAi) return;
+
+        document.title = 'Mydeen AI | Mohamed Mydeen Assistant';
+        var setMeta = function (attr, key, val) {
+          var el = document.querySelector('meta[' + attr + '="' + key + '"]');
+          if (!el) {
+            el = document.createElement('meta');
+            el.setAttribute(attr, key);
+            document.head.appendChild(el);
+          }
+          el.setAttribute('content', val);
+        };
+        setMeta('name', 'theme-color', '#191919');
+        setMeta('name', 'description', "Chat with Mydeen AI to explore Mohamed Mydeen's projects, internships, technical skills, resume, and contact options.");
+        setMeta('name', 'apple-mobile-web-app-capable', 'yes');
+        setMeta('name', 'apple-mobile-web-app-status-bar-style', 'black-translucent');
+        setMeta('name', 'apple-mobile-web-app-title', 'Mydeen AI');
+        setMeta('property', 'og:site_name', 'Mydeen AI');
+        setMeta('property', 'og:title', 'Mydeen AI | Mohamed Mydeen Assistant');
+        setMeta('property', 'og:description', "Interactive AI assistant for Mohamed Mydeen's portfolio, projects, skills, and direct contact.");
+        setMeta('property', 'og:url', 'https://ai.mohamedmydeen.dev/');
+
+        var canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.setAttribute('href', 'https://ai.mohamedmydeen.dev/');
+
+        document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach(function (link) {
+          link.setAttribute('href', '/mydeenai-icon.png');
+          if (link.getAttribute('type') === 'image/svg+xml') {
+            link.setAttribute('type', 'image/png');
+          }
+        });
+
+        var manifest = document.createElement('link');
+        manifest.rel = 'manifest';
+        manifest.href = '/manifest-ai.webmanifest';
+        document.head.appendChild(manifest);
+      })();
+    </script>
     <title>Mohamed Mydeen Shahabudeen M | Full Stack Developer Portfolio</title>
     <meta name="description" content="Official portfolio of Mohamed Mydeen Shahabudeen M (Mohamed Mydeen), a Full Stack Developer and B.Tech Computer Science and Business Systems student at Francis Xavier Engineering College (expected graduation 2027). Explore projects, internships, skills, and technical blog." />
     <meta name="keywords" content="Mohamed Mydeen, Mohamed Mydeen Shahabudeen, Mohamed Mydeen Shahabudeen M, Full Stack Developer, software developer in tirunelveli, mohamed mydeen fxec, Francis Xavier Engineering College, React Developer, Spring Boot, Python, FastAPI, mydeenblog" />

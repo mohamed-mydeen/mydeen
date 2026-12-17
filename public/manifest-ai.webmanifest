@@ -1,0 +1,21 @@
+{
+  "name": "Mydeen AI",
+  "short_name": "Mydeen AI",
+  "description": "AI assistant for Mohamed Mydeen's portfolio, projects, internships, skills, and contact.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#191919",
+  "theme_color": "#191919",
+  "icons": [
+    {
+      "src": "/mydeenai-icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/mydeenai-original-hd.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import {
   DEFAULT_REASONING_EFFORT,
   extractVisibleAssistantContent,
   extractVisibleStreamDelta,
+  getGreetingOrIdentityReply,
   INJECTION_REFUSAL,
   isAllowedOrigin,
   isPromptInjectionAttempt,
@@ -153,6 +154,19 @@ Deno.serve(async (req: Request) => {
       'Too many requests. Please wait a moment and try again.',
       true,
       corsHeaders
+    );
+  }
+
+  const greetingReply = getGreetingOrIdentityReply(message);
+  if (greetingReply) {
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        reply: greetingReply,
+        grounded: true,
+        sources: [],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders } }
     );
   }
 

@@ -2,9 +2,18 @@ import React from 'react';
 import { isSafeUrl, isTableSeparatorLine, parseTableRow } from '../utils/markdownHelpers';
 
 const INLINE_TOKEN_REGEX =
-  /\[([^\]]+)\]\(((?:https?:\/\/|\/|mailto:)[^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*\n]+)\*|(https?:\/\/[^\s<)]+)|([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+  /\[([^\]]+)\]\(((?:https?:\/\/|\/|mailto:)[^)\s]+)\)|`([^`]+)`|\*\*([^\n]+?)\*\*|\*([^*\n]+)\*|(https?:\/\/[^\s<)]+)|([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
 
-function renderInline(text: string, isUser: boolean, isDark: boolean): React.ReactNode[] {
+function cleanDanglingMarkers(segment: string): string {
+  return segment.replace(/\*\*/g, '');
+}
+
+function renderInline(
+  text: string,
+  isUser: boolean,
+  isDark: boolean,
+  depth = 0
+): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
 
@@ -15,7 +24,7 @@ function renderInline(text: string, isUser: boolean, isDark: boolean): React.Rea
   for (const match of text.matchAll(INLINE_TOKEN_REGEX)) {
     const idx = match.index ?? 0;
     if (idx > lastIndex) {
-      nodes.push(text.slice(lastIndex, idx));
+      nodes.push(cleanDanglingMarkers(text.slice(lastIndex, idx)));
     }
 
     const [, mdLabel, mdUrl, codeText, boldText, italicText, bareUrl, email] = match;
@@ -28,7 +37,7 @@ function renderInline(text: string, isUser: boolean, isDark: boolean): React.Rea
           rel={mdUrl.startsWith('mailto:') || mdUrl.startsWith('/') ? undefined : 'noopener noreferrer'}
           className={linkClass}
         >
-          {mdLabel}
+          {depth < 2 ? renderInline(mdLabel, isUser, isDark, depth + 1) : cleanDanglingMarkers(mdLabel)}
         </a>
       );
     } else if (codeText) {
@@ -43,7 +52,7 @@ function renderInline(text: string, isUser: boolean, isDark: boolean): React.Rea
     } else if (boldText) {
       nodes.push(
         <strong key={`${idx}-bold`} className="font-semibold">
-          {boldText}
+          {depth < 2 ? renderInline(boldText, isUser, isDark, depth + 1) : cleanDanglingMarkers(boldText)}
         </strong>
       );
     } else if (italicText) {
@@ -70,14 +79,14 @@ function renderInline(text: string, isUser: boolean, isDark: boolean): React.Rea
         </a>
       );
     } else {
-      nodes.push(match[0]);
+      nodes.push(cleanDanglingMarkers(match[0]));
     }
 
     lastIndex = idx + match[0].length;
   }
 
   if (lastIndex < text.length) {
-    nodes.push(text.slice(lastIndex));
+    nodes.push(cleanDanglingMarkers(text.slice(lastIndex)));
   }
 
   return nodes;

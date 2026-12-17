@@ -163,7 +163,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
   };
 
   return (
-    <div className={`relative px-3 pt-1.5 shrink-0 ${keyboardOpen ? 'pb-1.5 sm:pb-3' : 'pb-3'}`}>
+    <div className={`relative px-3 pt-1.5 shrink-0 ${keyboardOpen ? 'pb-1.5 lg:pb-3' : 'pb-3'}`}>
       {/* Contextual Autocomplete Popover (Max 3 Suggestions) */}
       <AnimatePresence>
         {suggestions.length > 0 && (

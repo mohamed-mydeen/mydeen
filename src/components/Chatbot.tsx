@@ -114,6 +114,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
   const abortControllerRef = useRef<AbortController | null>(null);
   const activeRequestIdRef = useRef<number>(0);
   const userScrolledUpRef = useRef<boolean>(false);
+  const baselineViewportHeightRef = useRef<number>(0);
 
   // Freeze background scrolling when chat is opened (iOS Safari safe scroll-lock)
   useEffect(() => {
@@ -123,10 +124,10 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
     }
 
     const scrollY = window.scrollY;
-    const isMobile = window.innerWidth < 640;
+    const isFullscreenViewport = window.innerWidth < 1024;
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
-    if (isMobile) {
+    if (isFullscreenViewport) {
       document.body.style.position = "fixed";
       document.body.style.top = `-${scrollY}px`;
       document.body.style.width = "100%";
@@ -136,7 +137,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
     return () => {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
-      if (isMobile) {
+      if (isFullscreenViewport) {
         document.body.style.position = "";
         document.body.style.top = "";
         document.body.style.width = "";
@@ -150,37 +151,56 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
   useEffect(() => {
     if (!isOpen || typeof window === "undefined") {
       setMobileViewport(null);
+      baselineViewportHeightRef.current = 0;
       return;
     }
-    const updateViewport = () => {
-      if (window.innerWidth >= 640) {
+
+    let rafId: number | null = null;
+    let settleTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const applyViewport = () => {
+      if (window.innerWidth >= 1024) {
         setMobileViewport(null);
         return;
       }
       const vv = window.visualViewport;
-      if (vv) {
-        const keyboardOpen = vv.height < window.innerHeight - 100;
-        setMobileViewport({
-          height: Math.round(vv.height),
-          offsetTop: Math.round(vv.offsetTop),
-          keyboardOpen,
-        });
-      } else {
-        setMobileViewport({ height: window.innerHeight, offsetTop: 0, keyboardOpen: false });
+      const currentHeight = vv ? Math.round(vv.height) : window.innerHeight;
+      const offsetTop = vv ? Math.round(vv.offsetTop) : 0;
+
+      if (baselineViewportHeightRef.current === 0 || currentHeight > baselineViewportHeightRef.current) {
+        baselineViewportHeightRef.current = currentHeight;
       }
+      const baseline = Math.max(baselineViewportHeightRef.current, window.innerHeight);
+      const keyboardOpen = currentHeight < baseline - 100;
+
+      setMobileViewport({
+        height: currentHeight,
+        offsetTop,
+        keyboardOpen,
+      });
     };
 
-    updateViewport();
-    const vv = window.visualViewport;
-    vv?.addEventListener("resize", updateViewport);
-    vv?.addEventListener("scroll", updateViewport);
-    window.addEventListener("resize", updateViewport);
-    return () => {
-      vv?.removeEventListener("resize", updateViewport);
-      vv?.removeEventListener("scroll", updateViewport);
-      window.removeEventListener("resize", updateViewport);
+    const scheduleViewportUpdate = () => {
+      applyViewport();
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(applyViewport);
+      if (settleTimer !== null) clearTimeout(settleTimer);
+      settleTimer = setTimeout(applyViewport, 80);
     };
-  }, [open]);
+
+    scheduleViewportUpdate();
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", scheduleViewportUpdate);
+    vv?.addEventListener("scroll", scheduleViewportUpdate);
+    window.addEventListener("resize", scheduleViewportUpdate);
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (settleTimer !== null) clearTimeout(settleTimer);
+      vv?.removeEventListener("resize", scheduleViewportUpdate);
+      vv?.removeEventListener("scroll", scheduleViewportUpdate);
+      window.removeEventListener("resize", scheduleViewportUpdate);
+    };
+  }, [isOpen]);
 
   // Cleanup active request on unmount
   useEffect(() => {
@@ -700,12 +720,19 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
               standalone
                 ? "fixed inset-0 z-[100] flex flex-col pointer-events-auto bg-[#191919]"
                 : isExpanded && isOpen
-                ? "fixed inset-0 z-[100] flex items-center justify-center sm:p-6 pointer-events-auto"
+                ? "fixed inset-0 z-[100] flex items-center justify-center lg:p-6 pointer-events-auto"
                 : isOpen
-                ? "fixed inset-x-0 top-0 z-[100] sm:inset-auto sm:bottom-4 sm:right-4 pointer-events-auto"
-                : "fixed z-[100] inset-0 sm:inset-auto sm:bottom-4 sm:right-4 pointer-events-none"
+                ? "fixed inset-x-0 top-0 z-[100] lg:inset-auto lg:bottom-4 lg:right-4 pointer-events-auto"
+                : "fixed z-[100] inset-0 lg:inset-auto lg:bottom-4 lg:right-4 pointer-events-none"
             }
           >
+            {/* Opaque Mobile & Tablet Backing: never expose underlying portfolio during keyboard animations */}
+            {isOpen && (
+              <div
+                aria-hidden="true"
+                className="lg:hidden fixed inset-0 bg-[#191919] pointer-events-none"
+              />
+            )}
             {/* Frosted Glass Backdrop (Expanded Desktop Mode) */}
             <AnimatePresence>
               {!standalone && isOpen && isExpanded && (
@@ -716,7 +743,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
                   transition={{ duration: 0.2 }}
                   onClick={() => setExpanded(false)}
                   aria-hidden="true"
-                  className="hidden sm:block fixed inset-0 bg-black/35 backdrop-blur-md"
+                  className="hidden lg:block fixed inset-0 bg-black/35 backdrop-blur-md"
                 />
               )}
             </AnimatePresence>
@@ -735,11 +762,11 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
                 standalone
                   ? "w-full h-full rounded-none border-0"
                   : isExpanded
-                  ? "w-full h-full sm:w-[min(880px,calc(100vw-48px))] sm:h-[min(760px,calc(100dvh-64px))] sm:max-h-[calc(100dvh-64px)] sm:rounded-[24px] border-0 sm:border sm:border-white/10 sm:shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
-                  : "w-full h-full sm:w-[400px] sm:h-[min(584px,calc(100dvh-2rem))] sm:max-h-[calc(100dvh-2rem)] sm:rounded-[24px] border-0 sm:border sm:border-white/10 sm:shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
+                  ? "w-full h-full lg:w-[min(880px,calc(100vw-48px))] lg:h-[min(760px,calc(100dvh-64px))] lg:max-h-[calc(100dvh-64px)] lg:rounded-[24px] border-0 lg:border lg:border-white/10 lg:shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
+                  : "w-full h-full lg:w-[400px] lg:h-[min(584px,calc(100dvh-2rem))] lg:max-h-[calc(100dvh-2rem)] lg:rounded-[24px] border-0 lg:border lg:border-white/10 lg:shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
               } pt-[env(safe-area-inset-top)] ${
                 mobileViewport?.keyboardOpen ? "pb-0" : "pb-[env(safe-area-inset-bottom)]"
-              } sm:pt-0 sm:pb-0 bg-[#191919] text-[#F5F5F5]`}
+              } lg:pt-0 lg:pb-0 bg-[#191919] text-[#F5F5F5]`}
             >
         {/* ─── iOS-INSPIRED FLOATING NAVIGATION BAR ─────────────────────────── */}
         <div className="relative h-[72px] px-5 sticky top-0 z-20 shrink-0 flex items-center justify-between">
@@ -781,7 +808,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
                       setExpanded((prev) => !prev);
                       setMenuOpen(false);
                     }}
-                    className="hidden sm:flex w-full h-11 items-center justify-between gap-3 px-4 text-left text-[14px] font-medium hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors cursor-pointer"
+                    className="hidden lg:flex w-full h-11 items-center justify-between gap-3 px-4 text-left text-[14px] font-medium hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors cursor-pointer"
                   >
                     <span className="truncate">
                       {isExpanded ? "Restore workspace" : "Expand workspace"}
@@ -885,7 +912,9 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
         >
           <div
             className={`w-full flex-1 flex flex-col space-y-4 ${
-              isExpanded || standalone ? "sm:max-w-[720px] sm:mx-auto" : ""
+              isExpanded || standalone
+                ? "sm:max-w-[720px] sm:mx-auto"
+                : "md:max-w-[720px] md:mx-auto lg:max-w-none"
             }`}
           >
             {messages.length === 0 ? (
@@ -966,7 +995,13 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
         </div>
 
         {/* Liquid Glass Composer with Contextual Autocomplete */}
-        <div className={`w-full shrink-0 ${isExpanded || standalone ? "sm:max-w-[720px] sm:mx-auto" : ""}`}>
+        <div
+          className={`w-full shrink-0 ${
+            isExpanded || standalone
+              ? "sm:max-w-[720px] sm:mx-auto"
+              : "md:max-w-[720px] md:mx-auto lg:max-w-none"
+          }`}
+        >
           <ChatComposer
             value={input}
             onChange={setInput}

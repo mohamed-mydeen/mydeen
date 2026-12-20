@@ -11,6 +11,19 @@
       "destination": "/ai-robots.txt"
     },
     {
+      "source": "/sitemap.xml",
+      "has": [{ "type": "host", "value": "ai.mohamedmydeen.dev" }],
+      "destination": "/ai-sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/portfolio-robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/portfolio-sitemap.xml"
+    },
+    {
       "source": "/((?!.*\\.).*)",
       "destination": "/index.html"
     }

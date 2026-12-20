@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, rename } from 'node:fs/promises';
 
 const source = await readFile('dist/index.html', 'utf8');
 const title = 'Mydeen AI | Mohamed Mydeen’s Portfolio Assistant';
@@ -26,3 +26,8 @@ html = html.replace('</head>', '<link rel="manifest" href="/manifest-ai.webmanif
 // Preserve the existing AI favicon asset.
 html = html.replace(/<link rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>/g, '').replace('</head>', '<link rel="icon" type="image/png" href="/mydeenai-icon.png" /><link rel="apple-touch-icon" href="/mydeenai-icon.png" /></head>');
 await writeFile('dist/ai.html', html);
+
+// Vercel gives static files precedence over rewrites. Preserve the main
+// portfolio files under internal names so the public URLs can be host-aware.
+await rename('dist/robots.txt', 'dist/portfolio-robots.txt');
+await rename('dist/sitemap.xml', 'dist/portfolio-sitemap.xml');

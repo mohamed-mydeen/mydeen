@@ -28,7 +28,7 @@ type FAQ = {
 };
 
 const MYDEEN_BOT_LOTTIE_SRC = "/mydeen-bot.lottie";
-const INTRO_SEEN_KEY = "mydeen-ai-intro-seen";
+const INTRO_SEEN_KEY = "mydeen-ai-intro-v2-seen";
 
 const SUGGESTED_PROMPTS = [
   { label: "ServeQR SaaS", query: "Tell me about ServeQR" },
@@ -83,6 +83,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
   const reduced = useReducedMotion();
   const [showIntro, setShowIntro] = useState(() => {
     if (!standalone || typeof window === "undefined") return false;
+    if (new URLSearchParams(window.location.search).get("intro") === "1") return true;
     try { return window.localStorage.getItem(INTRO_SEEN_KEY) !== "1"; }
     catch { return true; }
   });
@@ -681,23 +682,54 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
     return -1;
   }, [messages]);
 
-  if (showIntro && typeof document !== "undefined") {
-    return createPortal(
-      <div role="dialog" aria-label="Welcome to Mydeen AI" className="fixed inset-0 z-[110] flex flex-col items-center justify-center bg-[#191919] px-6 text-center text-[#F5F5F5]">
-        <button type="button" onClick={dismissIntro} className="absolute right-5 top-[max(1.25rem,env(safe-area-inset-top))] rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/75 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E9D18B]">
-          Skip <span className="sr-only">introduction</span>
-        </button>
-        <motion.div initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : 0.5 }} className="flex flex-col items-center">
-          <img src="/mydeenai-icon.png" alt="" className="h-16 w-16 rounded-2xl object-contain" />
-          <h1 className="mt-5 text-xl font-semibold tracking-tight">Mydeen AI</h1>
-          <p className="mt-2 text-sm text-[#A1A1A1]">Explore Mohamed&apos;s work with AI.</p>
-        </motion.div>
-      </div>, document.body
-    );
-  }
-
   return (
     <>
+      {standalone && typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {showIntro && (
+            <motion.div
+              key="mydeen-intro"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Welcome to Mydeen AI"
+              initial={false}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.28, ease: "easeOut" }}
+              className="fixed inset-0 z-[110] isolate flex flex-col overflow-hidden bg-[#191919] text-[#F5F5F5]"
+            >
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(233,209,139,0.10),transparent_58%)]" />
+              <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center px-6 pb-2 text-center">
+                <motion.div
+                  initial={reduced ? false : { opacity: 0, scale: 0.82, rotate: -12 }}
+                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative flex h-[clamp(128px,46vw,176px)] w-[clamp(128px,46vw,176px)] shrink-0 items-center justify-center mix-blend-screen"
+                >
+                  <motion.div aria-hidden="true" initial={reduced ? false : { scale: 0.86, opacity: 0 }} animate={{ scale: 1.16, opacity: 1 }} transition={{ duration: reduced ? 0 : 1.15, ease: "easeOut" }} className="absolute inset-0 rounded-full border border-[#E9D18B]/15" />
+                  <img src="/mydeenai-original.png" alt="Mydeen AI logo" className="relative h-full w-full object-contain invert" draggable={false} />
+                </motion.div>
+                <motion.div
+                  initial={reduced ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-8"
+                >
+                  <h1 className="font-['Space_Grotesk'] text-[clamp(30px,9vw,44px)] font-semibold leading-none tracking-[-0.045em]">Mydeen <span className="text-[#E9D18B]">AI</span></h1>
+                  <p className="mx-auto mt-3 max-w-[260px] text-sm leading-relaxed text-[#B8B8B8]">Discover Mohamed&apos;s projects, skills and experience.</p>
+                </motion.div>
+              </div>
+              <div className="relative mx-auto w-full max-w-[340px] shrink-0 px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+                <button type="button" onClick={dismissIntro} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#E9D18B] px-5 text-sm font-semibold text-[#191919] transition-colors hover:bg-[#F3E1AC] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9D18B]">
+                  Skip intro <span aria-hidden="true">→</span>
+                </button>
+                <div aria-hidden="true" className="mx-auto mt-4 h-0.5 w-24 overflow-hidden rounded-full bg-white/15">
+                  <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: reduced ? 0 : 3, ease: "linear" }} className="h-full origin-left rounded-full bg-[#E9D18B]" />
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>, document.body
+      )}
       {/* ─── FLOATING LAUNCHER BUTTON (Preserves Portfolio Neo-Brutalist Style) ─── */}
       {!standalone && (
       <button
@@ -733,7 +765,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
       )}
 
       {/* ─── PORTALED CHAT WORKSPACE (PREVENTS CLIPPING & TRANSFORM CONFLICTS) ─ */}
-      {typeof document !== "undefined" &&
+      {!showIntro && typeof document !== "undefined" &&
         createPortal(
           <div
             style={

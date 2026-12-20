@@ -99,7 +99,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = React.memo(
         </div>
 
         {!msg.streaming && (
-          <div className="mt-1 px-1 flex items-center gap-1 opacity-75 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+          <div className="mt-1 px-1 flex items-center gap-1 opacity-75 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
             <motion.button
               type="button"
               whileTap={reduced ? undefined : { scale: 0.9 }}
@@ -132,3 +132,4 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = React.memo(
   }
 );
 ChatMessageBubble.displayName = 'ChatMessageBubble';
+

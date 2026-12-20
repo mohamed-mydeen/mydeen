@@ -62,8 +62,9 @@ function AppInner() {
       }
     };
 
-    const preventCopy = (e: Event) => { e.preventDefault(); };
-    const preventCut = (e: Event) => { e.preventDefault(); };
+    const isChatSelection = () => Boolean(window.getSelection()?.anchorNode?.parentElement?.closest('[aria-label="Mohamed Mydeen AI Assistant"]'));
+    const preventCopy = (e: Event) => { if (!isChatSelection() && !(e.target instanceof Element && e.target.closest('[aria-label="Mohamed Mydeen AI Assistant"]'))) e.preventDefault(); };
+    const preventCut = (e: Event) => { if (!(e.target instanceof Element && e.target.closest('[aria-label="Mohamed Mydeen AI Assistant"]'))) e.preventDefault(); };
     document.addEventListener('click', handleGlobalClick);
     document.addEventListener('copy', preventCopy);
     document.addEventListener('cut', preventCut);
@@ -112,3 +113,4 @@ function App() {
 }
 
 export default App;
+

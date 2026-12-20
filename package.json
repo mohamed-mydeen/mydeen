@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-ai-html.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -40,3 +40,4 @@
     "vite": "^5.4.2"
   }
 }
+

@@ -9,7 +9,6 @@ import {
   IosMenuIcon,
   IosNewChatIcon,
   IosRestoreIcon,
-  IosTrashIcon,
 } from "./IosChatIcons";
 import { PORTFOLIO_URL, STANDALONE_AI_URL } from "../utils/appMode";
 import { ThemeContext } from "../context/ThemeContext";
@@ -43,7 +42,7 @@ function makeId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-// ── Subtle Thinking Indicator ──
+// �� Subtle Thinking Indicator ��
 const LoadingIndicator = React.memo(
   ({ reduced, lottieData }: { reduced: boolean; lottieData: ArrayBuffer | null }) => {
     return (
@@ -68,7 +67,7 @@ interface ChatbotProps {
   standalone?: boolean;
 }
 
-// ── Main Chatbot Component ──
+// �� Main Chatbot Component ��
 const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
   const [open, setOpen] = useState<boolean>(standalone);
   const [expanded, setExpanded] = useState<boolean>(false);
@@ -94,6 +93,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
   const [lottieData, setLottieData] = useState<ArrayBuffer | null>(null);
 
   useEffect(() => {
+    if (!isOpen) return;
     let active = true;
     fetch(MYDEEN_BOT_LOTTIE_SRC)
       .then((res) => (res.ok ? res.arrayBuffer() : null))
@@ -106,7 +106,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
     return () => {
       active = false;
     };
-  }, []);
+  }, [isOpen]);
   const scrollHideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -269,17 +269,17 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
       {
         keywords: ["best student", "award", "recognition", "honors", "school award", "best student of the year"],
         answer:
-          "Best Student of the Year (2022–2023):\nMohamed was recognized as Best Student of the Year at Time Matric Higher Secondary School. This prestigious honor was awarded through teacher nominations and school-wide voting for consistent character, discipline, responsibility, respectful conduct, and academic excellence.",
+          "Best Student of the Year (2022-2023):\nMohamed was recognized as Best Student of the Year at Time Matric Higher Secondary School. This prestigious honor was awarded through teacher nominations and school-wide voting for consistent character, discipline, responsibility, respectful conduct, and academic excellence.",
       },
       {
         keywords: ["education", "college", "degree", "btech", "university", "cgpa", "school"],
         answer:
-          "Academic Background:\n\n• College (2023 – 2027): B.Tech in Computer Science & Business Systems @ Francis Xavier Engineering College (CGPA: 7.81)\n• High School (2021 – 2023): Higher Secondary Certificate (HSC) in Maths & Computer Science @ Time Matric Higher Secondary School (Score: 83.2%, Awarded Best Student)",
+          "Academic Background:\n\n College (2023 - 2027): B.Tech in Computer Science & Business Systems @ Francis Xavier Engineering College (CGPA: 7.81)\n High School (2021 - 2023): Higher Secondary Certificate (HSC) in Maths & Computer Science @ Time Matric Higher Secondary School (Score: 83.2%, Awarded Best Student)",
       },
       {
         keywords: ["skills", "tech stack", "technologies", "languages", "tools", "mern"],
         answer:
-          "Technical Arsenal:\n• Frontend: React.js, TypeScript, Tailwind CSS, HTML5/CSS3, PWA engineering\n• Backend: Java, Spring Boot, Python, FastAPI, Node.js, Express.js\n• Databases: PostgreSQL, MongoDB, MySQL, Supabase\n• AI & ML: LLMs, RAG pipelines, OpenCV Biometrics, Streamlit heuristic scanners\n• Cloud & Tools: AWS, Docker, Git, Playwright test automation",
+          "Technical Arsenal:\n Frontend: React.js, TypeScript, Tailwind CSS, HTML5/CSS3, PWA engineering\n Backend: Java, Spring Boot, Python, FastAPI, Node.js, Express.js\n Databases: PostgreSQL, MongoDB, MySQL, Supabase\n AI & ML: LLMs, RAG pipelines, OpenCV Biometrics, Streamlit heuristic scanners\n Cloud & Tools: AWS, Docker, Git, Playwright test automation",
       },
       {
         keywords: [
@@ -297,27 +297,27 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
           "url",
         ],
         answer:
-          "Official Links & Sources for Mohamed Mydeen:\n\n• Portfolio: [mohamedmydeen.dev](https://mohamedmydeen.dev/)\n• Dev Blog: [blog.mohamedmydeen.dev](https://blog.mohamedmydeen.dev/)\n• Biography: [blog.mohamedmydeen.dev/about](https://blog.mohamedmydeen.dev/about)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)\n• Resume: [Download Resume (PDF)](/mohamedmydeensd.pdf)\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)",
+          "Official Links & Sources for Mohamed Mydeen:\n\n Portfolio: [mohamedmydeen.dev](https://mohamedmydeen.dev/)\n Dev Blog: [blog.mohamedmydeen.dev](https://blog.mohamedmydeen.dev/)\n Biography: [blog.mohamedmydeen.dev/about](https://blog.mohamedmydeen.dev/about)\n GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)\n Resume: [Download Resume (PDF)](/mohamedmydeensd.pdf)\n Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)",
       },
       {
         keywords: ["source code", "project links", "project link", "github repo", "repos", "repo", "mydeen ai", "safecheck", "feast at night", "pbuh", "peace be upon him"],
         answer:
-          "Live Demos & Verified Repositories:\n\n• Mydeen AI — [Live App](https://mydeenai.vercel.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/mydeen)\n• Feast At Night — [Live PWA](https://mpmhub.vercel.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/Food-order-app)\n• SafeCheck ML — [Live Demo](https://seasonal-deceptive-website-detector.streamlit.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector)\n• BRUTALinux — [GitHub Repo](https://github.com/mohamed-mydeen/BrutalLinux)\n• MetricBox — [Live App](https://metricsbox.vercel.app/)",
+          "Live Demos & Verified Repositories:\n\n Mydeen AI - [Live App](https://mydeenai.vercel.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/mydeen)\n Feast At Night - [Live PWA](https://mpmhub.vercel.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/Food-order-app)\n SafeCheck ML - [Live Demo](https://seasonal-deceptive-website-detector.streamlit.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector)\n BRUTALinux - [GitHub Repo](https://github.com/mohamed-mydeen/BrutalLinux)\n MetricBox - [Live App](https://metricsbox.vercel.app/)",
       },
       {
         keywords: ["projects", "what projects", "apps", "work", "portfolio projects"],
         answer:
-          "Key Applications Built by Mohamed:\n\n1. ServeQR — Multi-Tenant Restaurant Management SaaS\n2. Mydeen AI — [Live App](https://mydeenai.vercel.app/) | [Source](https://github.com/mohamed-mydeen/mydeen)\n3. BRUTALinux (v1.0.1) — [Source](https://github.com/mohamed-mydeen/BrutalLinux)\n4. MetricBox — [Live App](https://metricsbox.vercel.app/)\n5. SafeCheck ML — [Source](https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector)\n6. Feast At Night — [Source](https://github.com/mohamed-mydeen/FeastAtNight)",
+          "Key Applications Built by Mohamed:\n\n1. ServeQR - Multi-Tenant Restaurant Management SaaS\n2. Mydeen AI - [Live App](https://mydeenai.vercel.app/) | [Source](https://github.com/mohamed-mydeen/mydeen)\n3. BRUTALinux (v1.0.1) - [Source](https://github.com/mohamed-mydeen/BrutalLinux)\n4. MetricBox - [Live App](https://metricsbox.vercel.app/)\n5. SafeCheck ML - [Source](https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector)\n6. Feast At Night - [Source](https://github.com/mohamed-mydeen/FeastAtNight)",
       },
       {
         keywords: ["blog", "article", "articles", "writing", "news", "mydeenblog"],
         answer:
-          "Mohamed publishes engineering journals and tutorials on AI, full-stack systems, and modern web architecture:\n\n• [Mydeen Dev Blog](https://blog.mohamedmydeen.dev/)\n• [About Mohamed Mydeen](https://blog.mohamedmydeen.dev/about)",
+          "Mohamed publishes engineering journals and tutorials on AI, full-stack systems, and modern web architecture:\n\n [Mydeen Dev Blog](https://blog.mohamedmydeen.dev/)\n [About Mohamed Mydeen](https://blog.mohamedmydeen.dev/about)",
       },
       {
         keywords: ["philosophy", "quote", "values", "faith", "motto"],
         answer:
-          "'Your circumstances do not define your future. Your faith, mindset, discipline, and determination do.'\n\n'And that there is not for man except that [good] for which he strives.' — Qur'an 53:39",
+          "'Your circumstances do not define your future. Your faith, mindset, discipline, and determination do.'\n\n'And that there is not for man except that [good] for which he strives.' - Qur'an 53:39",
       },
       {
         keywords: ["resume", "cv", "biodata", "download resume"],
@@ -327,17 +327,17 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
       {
         keywords: ["contact", "email", "phone", "whatsapp", "hire", "reach", "instagram", "linkedin", "github", "socials", "social", "about.me"],
         answer:
-          "Get in touch directly with Mohamed:\n\n• Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)\n• LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n• GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n• about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)",
+          "Get in touch directly with Mohamed:\n\n Email: [mohamedmydeen.sd@gmail.com](mailto:mohamedmydeen.sd@gmail.com)\n LinkedIn: [linkedin.com/in/mohamed-mydeen4262](https://linkedin.com/in/mohamed-mydeen4262)\n GitHub: [github.com/mohamed-mydeen](https://github.com/mohamed-mydeen)\n about.me: [about.me/mohamedmydeen](https://about.me/mohamedmydeen)",
       },
       {
         keywords: ["internship", "experience", "intern", "company"],
         answer:
-          "Professional Experience:\n1. Software Developer Intern @ Skill Software Inc (Remote USA, Jan 2026 – Apr 2026): Migrated Selenium suites to Playwright in Python; configured AWS infrastructure.\n2. Full Stack Developer Intern @ Asta Systech Pvt. Ltd (Jul 2025 – Oct 2025): Built CRUD apps with Java Spring Boot, React.js & SQL.",
+          "Professional Experience:\n1. Software Developer Intern @ Skill Software Inc (Remote USA, Jan 2026 - Apr 2026): Migrated Selenium suites to Playwright in Python; configured AWS infrastructure.\n2. Full Stack Developer Intern @ Asta Systech Pvt. Ltd (Jul 2025 - Oct 2025): Built CRUD apps with Java Spring Boot, React.js & SQL.",
       },
       {
         keywords: ["certifications", "certificates", "credentials"],
         answer:
-          "Verified Credentials:\n• IIT Kharagpur (NPTEL) – Internet of Things (80%)\n• LinkedIn Learning – Java Essentials & Git Essential Training\n• Cisco Networking Academy – Python Essentials 1\n• Udemy – Web Development & C Programming",
+          "Verified Credentials:\n IIT Kharagpur (NPTEL) - Internet of Things (80%)\n LinkedIn Learning - Java Essentials & Git Essential Training\n Cisco Networking Academy - Python Essentials 1\n Udemy - Web Development & C Programming",
       },
       {
         keywords: ["where are you from", "hometown", "native", "melapalayam", "tirunelveli"],
@@ -364,11 +364,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
         }
       }
 
-      const defaults = [
-        "I'm Mydeen AI, Mohamed Mydeen's personal AI assistant. Ask me about his skills, internships (Skill Software Inc & Asta Systech), or projects like ServeQR, BRUTALinux, MetricBox, and Mydeen AI.",
-        "I can help you explore Mohamed's projects, tech stack, experience, or connect you with him directly. You can also read his technical blog at [blog.mohamedmydeen.dev](https://blog.mohamedmydeen.dev/).",
-      ];
-      return defaults[Math.floor(Math.random() * defaults.length)];
+      return "I'm temporarily unable to answer that question. Please try again, or visit [Mohamed's portfolio](https://mohamedmydeen.dev/) for verified information.";
     },
     [faqs]
   );
@@ -395,6 +391,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
   }, [messages, thinking]);
 
   const stopGeneration = useCallback(() => {
+    activeRequestIdRef.current += 1;
     abortControllerRef.current?.abort();
     abortControllerRef.current = null;
     setLoading(false);
@@ -597,7 +594,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
             : detectedAction.card;
         const resolvedReply =
           standalone && detectedAction.card.sectionId
-            ? `Click below to open **${detectedAction.card.title}** on Mohamed’s portfolio.`
+            ? `Click below to open **${detectedAction.card.title}** on Mohamed's portfolio.`
             : detectedAction.reply;
         const shouldExecuteNow =
           standalone && detectedAction.card.sectionId ? false : detectedAction.executeImmediately;
@@ -669,7 +666,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
 
   return (
     <>
-      {/* ─── FLOATING LAUNCHER BUTTON (Preserves Portfolio Neo-Brutalist Style) ─── */}
+      {/* ��� FLOATING LAUNCHER BUTTON (Preserves Portfolio Neo-Brutalist Style) ��� */}
       {!standalone && (
       <button
         type="button"
@@ -703,7 +700,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
       </button>
       )}
 
-      {/* ─── PORTALED CHAT WORKSPACE (PREVENTS CLIPPING & TRANSFORM CONFLICTS) ─ */}
+      {/* ��� PORTALED CHAT WORKSPACE (PREVENTS CLIPPING & TRANSFORM CONFLICTS) � */}
       {typeof document !== "undefined" &&
         createPortal(
           <div
@@ -758,7 +755,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
               transition={{ duration: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
               role="dialog"
               aria-label="Mohamed Mydeen AI Assistant"
-              className={`relative z-10 flex flex-col select-none font-sans overflow-hidden ${
+              className={`relative z-10 flex flex-col font-sans overflow-hidden ${
                 standalone
                   ? "w-full h-full rounded-none border-0"
                   : isExpanded
@@ -768,7 +765,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
                 mobileViewport?.keyboardOpen ? "pb-0" : "pb-[env(safe-area-inset-bottom)]"
               } lg:pt-0 lg:pb-0 bg-[#191919] text-[#F5F5F5]`}
             >
-        {/* ─── iOS-INSPIRED FLOATING NAVIGATION BAR ─────────────────────────── */}
+        {/* ��� iOS-INSPIRED FLOATING NAVIGATION BAR ��������������������������� */}
         <div className="relative h-[72px] px-5 sticky top-0 z-20 shrink-0 flex items-center justify-between">
           {/* Left Circular Liquid Glass Menu Button */}
           <div ref={menuRef} className="relative">
@@ -852,19 +849,6 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
                     </span>
                     <IosArrowUpRightIcon size={20} className="shrink-0 text-[#A1A1A1]" />
                   </motion.button>
-                  <motion.button
-                    type="button"
-                    role="menuitem"
-                    whileTap={reduced ? undefined : { scale: 0.98 }}
-                    onClick={() => {
-                      clearChat();
-                      setMenuOpen(false);
-                    }}
-                    className="flex w-full h-11 items-center justify-between gap-3 px-4 text-left text-[14px] font-medium text-[#FF453A] hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors cursor-pointer"
-                  >
-                    <span className="truncate">Clear conversation</span>
-                    <IosTrashIcon size={20} className="shrink-0 text-[#FF453A]" />
-                  </motion.button>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -941,8 +925,10 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
                     <button
                       key={item.label}
                       type="button"
+                      title={item.query}
+                      aria-label={item.query}
                       onClick={() => handleSend(item.query)}
-                      className="text-left px-3.5 py-2.5 rounded-2xl border border-white/10 bg-[#242424] hover:bg-[#2C2C2C] hover:border-white/20 text-xs font-medium transition-colors cursor-pointer"
+                      className="text-left px-3.5 py-2.5 rounded-2xl border border-white/10 bg-[#242424] hover:bg-[#2C2C2C] hover:border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E9D18B] text-xs font-medium transition-colors cursor-pointer"
                     >
                       <span className="block font-sans font-semibold text-[#F5F5F5] truncate">
                         {item.label}
@@ -1010,7 +996,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
             loading={loading}
             isDark={isDark}
             recentContext={messages.slice(-2).map((m) => m.text).join(" ")}
-            autoFocusTrigger={isOpen}
+            autoFocusTrigger={isOpen && !standalone}
             keyboardOpen={Boolean(mobileViewport?.keyboardOpen)}
             onStartContact={() => {
               if (!contactFlowActive) {
@@ -1032,3 +1018,4 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
 };
 
 export default Chatbot;
+

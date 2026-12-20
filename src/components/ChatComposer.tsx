@@ -74,7 +74,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
 
   // Focus textarea when chat opens
   useEffect(() => {
-    if (autoFocusTrigger) {
+    if (autoFocusTrigger && window.matchMedia('(min-width: 1024px)').matches) {
       const timer = setTimeout(() => textareaRef.current?.focus(), 120);
       return () => clearTimeout(timer);
     }
@@ -184,10 +184,8 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
                   type="button"
                   role="option"
                   aria-selected={isSelected}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    populateSuggestion(item.text);
-                  }}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => populateSuggestion(item.text)}
                   className={`w-full text-left px-3.5 py-2 text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                     isSelected
                       ? 'bg-white/10 text-[#F5F5F5]'
@@ -214,9 +212,9 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
               type="button"
               whileTap={reduced ? undefined : { scale: 0.92 }}
               onClick={() => setPlusOpen((prev) => !prev)}
-              aria-label="Contact and attachment actions"
+              aria-label="Contact options"
               aria-expanded={plusOpen}
-              title="Contact & Attachments"
+              title="Contact options"
               className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-[#F5F5F5] flex items-center justify-center transition-colors cursor-pointer"
             >
               <IosPlusIcon
@@ -346,3 +344,4 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
     </div>
   );
 };
+

@@ -65,7 +65,7 @@ export const ENHANCED_FAQS: EnhancedFAQ[] = [
     id: 'internships-detail',
     keywords: ['skill software', 'asta systech', 'playwright', 'selenium', 'internship', 'internships', 'experience'],
     answer:
-      '**Internship Experience:**\n\n1. **Software Developer Intern — Skill Software Inc, USA** (Remote, Jan 2026 – Apr 2026)\n   - Migrated legacy Selenium test suites to Playwright (Python), reducing test execution time by ~30–40%.\n   - Configured AWS infrastructure (EC2, S3, Lambda, RDS) and deployment workflows.\n2. **Full Stack Developer Intern — Asta Systech Pvt. Ltd, India** (Jul 2025 – Oct 2025)\n   - Built CRUD full-stack applications with Java, Spring Boot, React.js, and SQL, integrating RESTful APIs.',
+      '**Internship Experience:**\n\n1. **Software Developer Intern — Skill Software Inc, USA** (Remote, Jan 2026 – Apr 2026)\n   - Migrated legacy Selenium test suites to Playwright (Python), reducing test execution time by ~30–40%.\n   - Configured AWS infrastructure (EC2, S3, Lambda, RDS) and deployment workflows.\n2. **Java Full Stack Intern — Asta Systech Pvt. Ltd, India** (Jul 2025 – Oct 2025)\n   - Built CRUD full-stack applications with Java, Spring Boot, React.js, and SQL, integrating RESTful APIs.',
   },
   {
     id: 'fxec-hub-filemind',

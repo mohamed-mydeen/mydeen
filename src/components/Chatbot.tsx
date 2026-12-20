@@ -351,7 +351,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
       {
         keywords: ["internship", "experience", "intern", "company"],
         answer:
-          "Professional Experience:\n1. Software Developer Intern @ Skill Software Inc (Remote USA, Jan 2026 – Apr 2026): Migrated Selenium suites to Playwright in Python; configured AWS infrastructure.\n2. Full Stack Developer Intern @ Asta Systech Pvt. Ltd (Jul 2025 – Oct 2025): Built CRUD apps with Java Spring Boot, React.js & SQL.",
+          "Professional Experience:\n1. Software Developer Intern @ Skill Software Inc (Remote USA, Jan 2026 – Apr 2026): Migrated Selenium suites to Playwright in Python; configured AWS infrastructure.\n2. Java Full Stack Intern @ Asta Systech Pvt. Ltd (Jul 2025 – Oct 2025): Built CRUD apps with Java Spring Boot, React.js & SQL.",
       },
       {
         keywords: ["certifications", "certificates", "credentials"],

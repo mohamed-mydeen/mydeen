@@ -29,7 +29,7 @@ export const educationData: EducationType[] = [
   },
   {
     period: "1 Month",
-    title: "Fullstack Developement Intern",
+    title: "Machine Learning Intern",
     organization: "IPCS global TVL.",
     description: "Working on developing and maintaining web applications using Python, Streamlit, and MySQL. Collaborating with cross-functional teams to deliver high-quality products.",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
@@ -41,7 +41,7 @@ export const educationData: EducationType[] = [
   },
   {
     period: " 2 Month",
-    title: "Fullstack Developement Intern",
+    title: "Java Full Stack Intern",
     organization: "Asta Solution",
     description: "Working on developing and maintaining web applications using Java Springboot,Reactjs,nodejs and CSS, and MySQL. Collaborating with cross-functional teams to deliver high-quality products.",
     icon: "🎓",

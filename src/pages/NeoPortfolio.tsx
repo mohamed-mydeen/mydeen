@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   Award,
   BookOpen,
-  Briefcase,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -14,14 +13,12 @@ import {
   FileDown,
   Github,
   Globe,
-  GraduationCap,
   Instagram,
   Linkedin,
   Mail,
   MapPin,
   Menu,
   Moon,
-  Send,
   Sun,
   X,
 } from 'lucide-react';
@@ -155,31 +152,31 @@ const INTERNSHIPS = [
     title: 'Software Developer Intern',
     company: 'Skill Software Inc',
     location: 'USA (Remote)',
-    desc: 'Migrated legacy Selenium automation suites to Python Playwright, significantly improving automated test execution speed and pipeline reliability across cloud deployment workflows.',
+    desc: 'Migrated Selenium tests to Python Playwright, improving test execution speed and cloud pipeline reliability.',
     tech: ['Python', 'Playwright', 'Selenium', 'AWS'],
   },
   {
     period: 'Jun 2024 – Jul 2024',
-    title: 'Full Stack Developer Intern',
+    title: 'Java Full Stack Intern',
     company: 'Asta Systech Pvt. Ltd',
     location: 'Tamil Nadu, India',
-    desc: 'Architected and engineered a full-stack CRUD web application with Java Spring Boot backend and React.js frontend, integrated with high-performance RESTful APIs.',
+    desc: 'Built a full-stack CRUD application with Spring Boot, React.js, and RESTful APIs.',
     tech: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'REST API'],
   },
   {
     period: 'Jun 2025 – Jul 2025',
-    title: 'Full Stack Web Development Intern',
+    title: 'Python Full Stack Intern',
     company: 'Gateway Software Solutions',
     location: 'Coimbatore, India',
-    desc: 'Completed an intensive full-stack internship developing modern web platforms across frontend and backend technologies. Handled database layers and responsive client interfaces.',
-    tech: ['React.js', 'JavaScript', 'REST API', 'MySQL', 'Node.js'],
+    desc: 'Developed responsive web interfaces, backend APIs, and database integrations.',
+    tech: ['Python', 'React.js', 'JavaScript', 'REST API', 'MySQL'],
   },
   {
     period: '2024 (1 Month)',
-    title: 'Data Application Intern',
+    title: 'Machine Learning Intern',
     company: 'IPCS Global',
     location: 'Tamil Nadu, India',
-    desc: 'Engineered a data-driven web application using Python, Streamlit, and MySQL with responsive custom interface design and automated data processing.',
+    desc: 'Built a responsive Python and Streamlit application with MySQL and automated data processing.',
     tech: ['Python', 'Streamlit', 'MySQL', 'HTML/CSS'],
   },
 ];
@@ -190,18 +187,22 @@ const EDUCATION = [
     degree: 'B.Tech in Computer Science & Business Systems',
     institution: 'Francis Xavier Engineering College',
     location: 'Tirunelveli, Tamil Nadu',
-    score: 'CGPA: 7.81',
-    desc: 'Rigorous computer science curriculum spanning Algorithms, Software Engineering, Database Architecture, Distributed Systems, Cloud Infrastructure, and Artificial Intelligence.',
+    scoreLabel: 'CGPA',
+    score: '7.81',
+    logo: '/education/clg.jpg',
+    desc: 'Algorithms, software engineering, database architecture, distributed systems, cloud infrastructure and AI.',
   },
   {
     period: '2021 – 2023',
     degree: 'Higher Secondary Certificate (HSC)',
     institution: 'Time Matric Higher Secondary School',
     location: 'Tamil Nadu, India',
-    score: 'Percentage: 83.17%',
-    desc: 'Mathematics & Computer Science major. Built fundamental computer programming logic and algorithms.',
-    honors:
-      'Awarded Best Student of the Year (2022–2023) for outstanding character, discipline, consistency, and academic excellence.',
+    scoreLabel: 'Percentage',
+    score: '83.17%',
+    logo: '/education/scl.jpg',
+    desc: 'Mathematics & Computer Science, fundamental programming and algorithms.',
+    honors: 'Best Student of the Year (2022-2023)',
+    honorsDetail: 'For character, discipline, consistency and academic excellence.',
   },
 ];
 
@@ -227,7 +228,6 @@ const NeoPortfolio: React.FC = () => {
   const [activeNav, setActiveNav] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showAllProjects, setShowAllProjects] = useState(false);
-  const [showAllInternships, setShowAllInternships] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedSkills, setCopiedSkills] = useState(false);
   const [form, setForm] = useState<ContactFormState>(INITIAL_CONTACT_FORM);
@@ -260,20 +260,24 @@ const NeoPortfolio: React.FC = () => {
     const isMobile = isMobileViewport();
 
     if (!form.full_name.trim() || form.full_name.trim().length < 2) {
-      errors.full_name = 'Name required (min 2 chars)';
+      errors.full_name = 'Please enter your name (at least 2 characters).';
     }
     if (!form.email.trim() || !EMAIL_REGEX.test(form.email.trim())) {
-      errors.email = 'Enter a valid email';
+      errors.email = 'Please enter a valid email address.';
     }
     if (!isMobile && (!form.subject.trim() || form.subject.trim().length < 2)) {
-      errors.subject = 'Subject is required';
+      errors.subject = 'Please enter a subject.';
     }
     if (!form.message.trim() || form.message.trim().length < 5) {
-      errors.message = 'Write a message (min 5 chars)';
+      errors.message = 'Please write at least 5 characters.';
     }
 
     setFieldErrors(errors);
-    if (Object.keys(errors).length > 0) return;
+    const firstInvalid = Object.keys(errors)[0];
+    if (firstInvalid) {
+      requestAnimationFrame(() => document.getElementById(`neo-${firstInvalid.replace('_', '-')}`)?.focus());
+      return;
+    }
 
     inFlightRef.current = true;
     setSubmitting(true);
@@ -308,7 +312,6 @@ const NeoPortfolio: React.FC = () => {
       setSubmitSuccess(true);
       setForm(INITIAL_CONTACT_FORM);
       setFieldErrors({});
-      setTimeout(() => setSubmitSuccess(false), 4000);
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : 'Network error. Please try again.');
     } finally {
@@ -353,10 +356,31 @@ const NeoPortfolio: React.FC = () => {
   }, []);
 
   const getInputClass = (hasError?: boolean) =>
-    `w-full px-3 py-2 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 font-['Space_Grotesk'] font-medium tracking-tight text-xs sm:text-sm focus:outline-none focus:ring-2 ${hasError
-      ? 'border-red-600 dark:border-red-400 placeholder:text-red-600 dark:placeholder:text-red-400 focus:ring-red-500'
-      : 'border-[#181818] dark:border-white/50 focus:ring-[#E06300]'
+    `block w-full h-10 px-3 py-1.5 rounded-md bg-[#F2EFE9] dark:bg-[#181818] border-2 font-['Space_Grotesk'] font-medium tracking-tight text-base sm:text-sm leading-snug text-[#181818] dark:text-[#f2efe9] focus:outline-none focus:ring-1 disabled:opacity-60 motion-safe:transition-colors ${hasError
+      ? 'border-red-600 dark:border-red-400 placeholder:text-red-700 dark:placeholder:text-red-300 focus:ring-red-500'
+      : 'border-[#181818]/80 dark:border-white/55 placeholder:text-[#181818]/50 dark:placeholder:text-[#f2efe9]/50 hover:border-[#181818] dark:hover:border-white/80 focus:border-[#E06300] focus:ring-[#E06300]'
     }`;
+
+  const contactLabelClass = "block mb-1 text-[13px] font-medium leading-snug text-[#181818] dark:text-[#f2efe9]";
+  const contactHints: Record<keyof ContactFormState, { empty: string; filled: string }> = {
+    full_name: { empty: 'Enter your full name', filled: 'Min. 2 chars' },
+    email: { empty: 'Enter a valid email', filled: 'Invalid email' },
+    phone: { empty: 'Enter a valid number', filled: 'Invalid phone' },
+    subject: { empty: 'Enter a subject', filled: 'Min. 2 chars' },
+    message: { empty: 'Write your message', filled: 'Min. 5 chars' },
+  };
+  const hasFilledContactError = (field: keyof ContactFormState) => Boolean(fieldErrors[field] && form[field].length);
+  const contactPlaceholder = (field: keyof ContactFormState, normal: string) => fieldErrors[field] ? contactHints[field].empty : normal;
+  const renderContactError = (field: keyof ContactFormState) => fieldErrors[field] ? (
+    <>
+      <span id={`neo-${field.replace('_', '-')}-error`} className="sr-only">{fieldErrors[field]}</span>
+      {hasFilledContactError(field) && (
+        <span aria-hidden="true" className={`pointer-events-none absolute right-2 text-[10px] sm:text-xs font-semibold text-red-700 dark:text-red-300 ${field === 'message' ? 'bottom-2' : 'top-1/2 -translate-y-1/2'}`}>
+          {contactHints[field].filled}
+        </span>
+      )}
+    </>
+  ) : null;
 
   const handleCopyEmail = async () => {
     try {
@@ -379,44 +403,38 @@ const NeoPortfolio: React.FC = () => {
     }
   };
 
-  const renderProjectCard = (proj: ProjectItem) => (
+  const renderProjectRow = (proj: ProjectItem) => (
     <article
       key={proj.title}
-      className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-5 flex flex-col justify-between neo-card"
+      className="group relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center gap-3 lg:gap-8 px-4 py-5 sm:px-6 sm:py-6 lg:px-7 motion-safe:transition-colors hover:bg-[#EAE6DF]/70 dark:hover:bg-white/[0.035] focus-within:bg-[#EAE6DF]/70 dark:focus-within:bg-white/[0.035]"
     >
-      <div>
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <p className="text-[11px] font-mono text-[#181818]/65 dark:text-[#f2efe9]/65">
-            // {proj.category}
-          </p>
-          {proj.demo && (
-            <span className="px-2 py-0.5 rounded bg-[#E06300] text-[#181818] text-[10px] font-mono font-bold border border-[#181818]">
-              Live
-            </span>
-          )}
-        </div>
-
-        <h3 className="font-['Space_Grotesk'] font-bold text-lg sm:text-xl tracking-tight mb-1.5">
+      <div className="min-w-0">
+        <p className="mb-1.5 flex items-center gap-2 text-xs font-medium text-[#181818]/70 dark:text-[#f2efe9]/70">
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-[#E06300]" />
+          {proj.category}
+        </p>
+        <h3 className="font-['Space_Grotesk'] font-bold text-[19px] sm:text-[23px] leading-tight tracking-tight">
           {proj.title}
         </h3>
-        <p className="text-xs sm:text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed line-clamp-3 mb-3">
+        <p className="mt-2 max-w-2xl text-[13px] sm:text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed">
           {proj.description}
         </p>
-        <p className="text-[11px] font-mono text-[#181818]/70 dark:text-[#f2efe9]/70 mb-4">
+        <p className="mt-2.5 text-xs leading-relaxed font-medium text-[#181818]/65 dark:text-[#f2efe9]/65">
           {proj.technologies.join(' · ')}
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 lg:min-w-[10rem] lg:flex-col lg:items-end lg:gap-y-1">
         {proj.demo && (
           <a
             href={proj.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#E06300] text-[#181818] text-xs font-semibold neo-btn"
+            aria-label={`Live demo of ${proj.title}`}
+            className="group/demo inline-flex min-h-10 items-center gap-1.5 rounded-sm text-[13px] font-semibold underline decoration-2 decoration-[#E06300] underline-offset-4 hover:text-[#A64800] dark:hover:text-[#F18A35] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
           >
-            <span>Live Demo</span>
-            <ArrowUpRight size={13} />
+            <span>Live demo</span>
+            <ArrowUpRight size={16} aria-hidden="true" className="text-[#E06300] motion-safe:transition-transform motion-safe:group-hover/demo:-translate-y-0.5 motion-safe:group-hover/demo:translate-x-0.5" />
           </a>
         )}
         {proj.github ? (
@@ -424,55 +442,52 @@ const NeoPortfolio: React.FC = () => {
             href={proj.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
+            aria-label={`Source code for ${proj.title}`}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-sm text-[13px] font-semibold text-[#181818]/80 dark:text-[#f2efe9]/80 hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
           >
-            <Github size={12} />
-            <span>Source Code</span>
+            <Github size={16} aria-hidden="true" />
+            <span>Source code</span>
           </a>
         ) : (
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EAE6DF] dark:bg-[#161616] text-xs font-semibold neo-btn"
+            aria-label={`Contact for ${proj.title} repository`}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-sm text-[13px] font-semibold text-[#181818]/80 dark:text-[#f2efe9]/80 hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
           >
-            <Mail size={12} />
-            <span>Contact for Repo</span>
+            <Mail size={16} aria-hidden="true" />
+            <span>Contact for code</span>
           </a>
         )}
       </div>
     </article>
   );
 
-  const renderInternshipCard = (intern: (typeof INTERNSHIPS)[number]) => (
-    <div
+  const renderInternshipEntry = (intern: (typeof INTERNSHIPS)[number]) => (
+    <li
       key={`${intern.company}-${intern.period}`}
-      className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 flex flex-col justify-between neo-card"
+      className="relative pl-4 sm:pl-7 last:[&>article]:border-b-0"
     >
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span className="text-xs font-mono font-semibold text-[#E06300]">{intern.period}</span>
-          <span className="text-xs font-mono text-[#181818]/60 dark:text-[#f2efe9]/60">
+      <span aria-hidden="true" className="absolute top-4 sm:top-5 -left-[6px] h-2.5 w-2.5 rounded-[2px] border-2 border-[#181818] bg-[#E06300] dark:border-[#f2efe9]" />
+      <article className="grid gap-1.5 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-6 border-b border-[#181818]/20 dark:border-white/15 py-3 sm:py-4">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 lg:flex-col lg:gap-1">
+          <p className="text-[11px] sm:text-xs font-semibold text-[#A64800] dark:text-[#F5A15A] leading-snug">{intern.period.startsWith('Remote USA') ? '1 month' : intern.period}</p>
+          <p className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium text-[#181818]/70 dark:text-[#f2efe9]/70 leading-snug">
+            <MapPin size={12} aria-hidden="true" className="shrink-0" />
             {intern.location}
-          </span>
+          </p>
         </div>
-        <h3 className="font-['Space_Grotesk'] font-bold text-xl">{intern.title}</h3>
-        <p className="text-sm font-semibold text-[#181818]/75 dark:text-[#f2efe9]/75 mb-3">
-          {intern.company}
-        </p>
-        <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed mb-4">
-          {intern.desc}
-        </p>
-      </div>
-      <div className="flex flex-wrap gap-1.5">
-        {intern.tech.map((t) => (
-          <span
-            key={t}
-            className="px-2.5 py-0.5 rounded bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818]/40 dark:border-white/30 text-[11px] font-mono"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
-    </div>
+        <div className="min-w-0">
+          <h3 className="font-['Space_Grotesk'] font-bold text-[16px] sm:text-xl tracking-tight leading-snug">{intern.title}</h3>
+          <p className="mt-0.5 text-[13px] sm:text-sm font-semibold text-[#181818]/85 dark:text-[#f2efe9]/85">{intern.company}</p>
+          <p className="mt-1.5 text-xs sm:text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed max-w-3xl">
+            {intern.desc}
+          </p>
+          <p className="mt-1.5 text-[11px] sm:text-xs leading-relaxed font-medium text-[#181818]/70 dark:text-[#f2efe9]/70">
+            {intern.tech.join(' · ')}
+          </p>
+        </div>
+      </article>
+    </li>
   );
 
   return (
@@ -566,8 +581,8 @@ const NeoPortfolio: React.FC = () => {
                   href={item.href}
                   onClick={() => setActiveNav(item.id)}
                   className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${isActive
-                      ? 'bg-[#E06300] text-[#181818] font-semibold neo-btn'
-                      : 'hover:bg-black/5 dark:hover:bg-white/10'
+                    ? 'bg-[#E06300] text-[#181818] font-semibold neo-btn'
+                    : 'hover:bg-black/5 dark:hover:bg-white/10'
                     }`}
                 >
                   {item.label}
@@ -612,8 +627,8 @@ const NeoPortfolio: React.FC = () => {
       <div
         aria-hidden={!mobileMenuOpen}
         className={`md:hidden fixed top-16 left-0 right-0 z-40 transform-gpu border-b-2 border-[#181818] dark:border-white/20 bg-[#EAE6DF] dark:bg-[#141414] shadow-[0_6px_0_rgba(24,24,24,0.16)] px-2.5 py-2.5 flex flex-nowrap items-center justify-between gap-1 origin-top transition-all duration-300 ease-out ${mobileMenuOpen
-            ? 'opacity-100 scale-100 pointer-events-auto visible'
-            : 'opacity-0 scale-[0.97] pointer-events-none invisible'
+          ? 'opacity-100 scale-100 pointer-events-auto visible'
+          : 'opacity-0 scale-[0.97] pointer-events-none invisible'
           }`}
       >
         {NAV_ITEMS.map((item) => (
@@ -625,8 +640,8 @@ const NeoPortfolio: React.FC = () => {
               setMobileMenuOpen(false);
             }}
             className={`px-2 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap text-center transition-colors ${activeNav === item.id
-                ? 'bg-[#E06300] text-[#181818] font-semibold neo-btn'
-                : 'bg-[#F2EFE9] dark:bg-[#1E1E1E] border border-[#181818]/30 dark:border-white/20 hover:border-[#181818]'
+              ? 'bg-[#E06300] text-[#181818] font-semibold neo-btn'
+              : 'bg-[#F2EFE9] dark:bg-[#1E1E1E] border border-[#181818]/30 dark:border-white/20 hover:border-[#181818]'
               }`}
           >
             {item.label}
@@ -664,7 +679,7 @@ const NeoPortfolio: React.FC = () => {
                 <ArrowRight size={15} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
               </a>
               <a
-                href="/mydeenresumes.pdf"
+                href="/mohamedmydeensd.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 min-h-11 px-3 max-[359px]:px-2 sm:px-5 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] text-xs sm:text-sm font-semibold neo-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
@@ -732,43 +747,42 @@ const NeoPortfolio: React.FC = () => {
       </section>
 
       {/* ─── WORK / PROJECTS SECTION (ALL 8 ORIGINAL PROJECTS) ────────── */}
-      <section id="work" className="bg-[#DDD8CE] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/20 py-12 lg:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight">Featured Projects</h2>
-            <p className="text-sm sm:text-base text-[#181818]/70 dark:text-[#f2efe9]/70 mt-1">
-              Explore individual builds—spanning AI systems, full-stack web apps, and software tools.
+      <section id="work" aria-labelledby="work-heading" className="bg-[#DDD8CE] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/20 py-10 sm:py-14 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+          <div className="mb-5 sm:mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+            <h2 id="work-heading" className="font-['Space_Grotesk'] font-bold text-[clamp(1.9rem,5vw,2.75rem)] leading-tight tracking-[-0.045em]">
+              Featured Projects<span className="text-[#E06300]">.</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-[#181818]/70 dark:text-[#f2efe9]/70">
+              AI, web applications and software engineering
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-            {PROJECTS_DATA.slice(0, 4).map(renderProjectCard)}
-          </div>
-
-          <div
-            aria-hidden={!showAllProjects}
-            className={`grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${showAllProjects ? 'grid-rows-[1fr] opacity-100 mt-4 lg:mt-5' : 'grid-rows-[0fr] opacity-0 mt-0'
-              }`}
-          >
-            <div className="overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 pb-1.5 pr-1.5">
-                {PROJECTS_DATA.slice(4).map(renderProjectCard)}
-              </div>
+          <div className="neo-card rounded-xl bg-[#F2EFE9] dark:bg-[#202020] overflow-hidden">
+            <div className="divide-y divide-[#181818]/20 dark:divide-white/15">
+              {PROJECTS_DATA.slice(0, 4).map(renderProjectRow)}
             </div>
-          </div>
 
-          {!showAllProjects && (
-            <div className="mt-8 flex justify-center">
+            <div id="more-projects" hidden={!showAllProjects} className="border-t border-[#181818]/20 dark:border-white/15 divide-y divide-[#181818]/20 dark:divide-white/15">
+              {PROJECTS_DATA.slice(4).map(renderProjectRow)}
+            </div>
+
+            <div className="border-t-2 border-[#181818] dark:border-white/20 bg-[#EAE6DF]/60 dark:bg-[#181818]/70 px-4 sm:px-6 lg:px-7 py-3 flex items-center justify-between gap-3 flex-wrap">
+              <p className="text-xs text-[#181818]/70 dark:text-[#f2efe9]/70" aria-live="polite">
+                {showAllProjects ? `All ${PROJECTS_DATA.length} projects` : `Showing 4 of ${PROJECTS_DATA.length} projects`}
+              </p>
               <button
                 type="button"
-                onClick={() => setShowAllProjects(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white text-sm font-semibold neo-btn cursor-pointer transition-colors"
+                aria-expanded={showAllProjects}
+                aria-controls="more-projects"
+                onClick={() => setShowAllProjects((shown) => !shown)}
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg border-2 border-[#181818] dark:border-white/60 px-3 sm:px-4 text-xs sm:text-sm font-semibold bg-[#F2EFE9] dark:bg-[#202020] hover:bg-[#E06300] hover:text-[#181818] cursor-pointer motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
               >
-                <span>{`View More Projects (${PROJECTS_DATA.length - 4})`}</span>
-                <ChevronDown size={16} />
+                <span>{showAllProjects ? 'Show fewer' : 'View all projects'}</span>
+                <ChevronDown size={16} aria-hidden="true" className={`motion-safe:transition-transform ${showAllProjects ? 'rotate-180' : ''}`} />
               </button>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
@@ -871,7 +885,7 @@ const NeoPortfolio: React.FC = () => {
 
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="/mydeenresumes.pdf"
+                  href="/mohamedmydeensd.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#E06300] text-[#181818] text-xs font-semibold neo-btn"
@@ -998,122 +1012,101 @@ const NeoPortfolio: React.FC = () => {
               </div>
             </div>
 
-            {/* Right: Certifications (Orange Neo-Brutalist Card, Non-JSON) */}
-            <div className="lg:col-span-5 rounded-xl bg-[#E06300] text-[#181818] p-5 sm:p-6 flex flex-col justify-between neo-card">
-              <div>
-                <div className="flex items-center gap-2 mb-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#181818]/85">
-                  <Award size={14} />
-                  <span>Verified Credentials</span>
-                </div>
-                <h3 className="font-['Space_Grotesk'] font-bold text-2xl tracking-tight mb-4">
-                  Certifications
+            {/* Right: Certifications — a compact, readable credential list */}
+            <section aria-labelledby="certifications-heading" className="min-w-0 lg:col-span-5 self-start w-full rounded-xl bg-[#F2EFE9] dark:bg-[#202020] text-[#181818] dark:text-[#f2efe9] neo-card overflow-hidden">
+              <header className="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 border-b-2 border-[#181818] dark:border-white/20 bg-[#E06300] text-[#181818]">
+                <Award size={18} aria-hidden="true" className="shrink-0" />
+                <h3 id="certifications-heading" className="font-['Space_Grotesk'] font-bold text-lg sm:text-xl tracking-tight">
+                  Certifications.
                 </h3>
+              </header>
 
-                <div className="space-y-2.5">
-                  {CERTIFICATIONS.map((cert) => (
-                    <div
-                      key={cert.name}
-                      className="rounded-lg bg-[#F2EFE9] text-[#181818] border-2 border-[#181818] px-3.5 py-2.5 shadow-[2px_2px_0_#181818] transition-transform duration-150 hover:-translate-y-0.5"
-                    >
-                      <div className="flex items-center justify-between gap-2 mb-0.5">
-                        <span className="text-[11px] font-mono font-bold text-[#E06300]">{cert.issuer}</span>
-                        <span className="px-2 py-0.5 rounded bg-[#EAE6DF] border border-[#181818] text-[10px] font-mono font-semibold">
-                          {cert.detail}
-                        </span>
-                      </div>
-                      <p className="font-['Space_Grotesk'] font-bold text-sm leading-snug">{cert.name}</p>
+              <ul className="divide-y divide-[#181818]/15 dark:divide-white/15">
+                {CERTIFICATIONS.map((cert) => (
+                  <li
+                    key={cert.name}
+                    className={`min-w-0 flex flex-col gap-0.5 px-3.5 sm:px-4 py-2.5 sm:py-3 motion-safe:transition-colors ${cert.detail === 'Verified' ? 'hover:bg-[#EAE6DF]/70 dark:hover:bg-white/[0.035]' : 'bg-[#E06300]/[0.07] dark:bg-[#E06300]/10'}`}
+                  >
+                    <p className="font-['Space_Grotesk'] font-bold text-sm sm:text-[15px] leading-snug tracking-tight break-words">
+                      {cert.name}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs leading-snug">
+                      <span className="min-w-0 font-medium text-[#A64800] dark:text-[#F5A15A]">{cert.issuer}</span>
+                      <span className={`inline-flex items-center gap-1 font-medium ${cert.detail === 'Verified' ? 'text-[#276443] dark:text-[#91CCA6]' : 'text-[#A64800] dark:text-[#F5A15A]'}`}>
+                        {cert.detail === 'Verified' && <Check size={12} aria-hidden="true" className="shrink-0" />}
+                        {cert.detail}
+                      </span>
                     </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
         </div>
       </section>
 
       {/* ─── EXPERIENCE & EDUCATION (EXACT ORIGINAL DATA) ───────────────── */}
-      <section id="experience" className="bg-[#DDD8CE] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/20 py-16 lg:py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div>
-            <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold uppercase tracking-wider text-[#E06300]">
-              <Briefcase size={14} />
-              <span>Internships</span>
-            </div>
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight mb-8">
-              Work Experience
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {INTERNSHIPS.slice(0, 2).map(renderInternshipCard)}
+      <section id="experience" className="bg-[#DDD8CE] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/20 py-10 sm:py-14 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9 sm:space-y-12">
+          <div aria-labelledby="experience-heading">
+            <div className="mb-2.5 sm:mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 id="experience-heading" className="font-['Space_Grotesk'] font-bold text-[clamp(1.9rem,5vw,2.75rem)] leading-tight tracking-[-0.045em]">
+                Work Experience<span className="text-[#E06300]">.</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-[#181818]/70 dark:text-[#f2efe9]/70 font-medium">{INTERNSHIPS.length} internships</p>
             </div>
 
-            <div
-              aria-hidden={!showAllInternships}
-              className={`grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${showAllInternships ? 'grid-rows-[1fr] opacity-100 mt-6' : 'grid-rows-[0fr] opacity-0 mt-0'
-                }`}
-            >
-              <div className="overflow-hidden">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-1.5 pr-1.5">
-                  {INTERNSHIPS.slice(2).map(renderInternshipCard)}
-                </div>
-              </div>
-            </div>
-
-            {!showAllInternships && (
-              <div className="mt-8 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => setShowAllInternships(true)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#202020] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white text-sm font-semibold neo-btn cursor-pointer transition-colors"
-                >
-                  <span>{`View More Internships (${INTERNSHIPS.length - 2})`}</span>
-                  <ChevronDown size={16} />
-                </button>
-              </div>
-            )}
+            <ol id="internship-timeline" className="ml-1 sm:ml-2 border-l-2 border-[#E06300]/65 dark:border-[#E06300]/55">
+              {INTERNSHIPS.map(renderInternshipEntry)}
+            </ol>
           </div>
 
-          <div>
-            <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold uppercase tracking-wider text-[#E06300]">
-              <GraduationCap size={14} />
-              <span>Academic Background</span>
-            </div>
-            <h2 className="font-['Space_Grotesk'] font-bold text-3xl sm:text-4xl tracking-tight mb-8">
-              Education
+          <section aria-labelledby="education-heading">
+            <h2 id="education-heading" className="font-['Space_Grotesk'] font-bold text-[clamp(1.9rem,5vw,2.75rem)] leading-tight tracking-[-0.045em] mb-3 sm:mb-4">
+              Education<span className="text-[#E06300]">.</span>
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 rounded-xl bg-[#F2EFE9] dark:bg-[#202020] neo-card overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#181818]/20 dark:divide-white/15">
               {EDUCATION.map((edu) => (
-                <div key={edu.degree} className="rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-6 neo-card">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-mono font-semibold text-[#E06300]">{edu.period}</span>
-                    <span className="px-2.5 py-0.5 rounded bg-[#EAE6DF] dark:bg-[#141414] border border-[#181818] dark:border-white/40 text-xs font-mono font-semibold">
-                      {edu.score}
+                <article key={edu.degree} className="min-w-0 flex flex-col p-3.5 sm:p-5">
+                  <div className="flex items-center gap-3.5">
+                    <div className="shrink-0 w-14 h-14 sm:w-16 sm:h-16 bg-white rounded-full ring-1 ring-[#181818]/15 dark:ring-white/20 overflow-hidden" aria-hidden="true">
+                      <img src={edu.logo} alt="" loading="lazy" decoding="async" width={64} height={64} className="w-full h-full object-contain" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-['Space_Grotesk'] font-bold text-[15px] sm:text-lg leading-snug tracking-tight">{edu.degree}</h3>
+                      <p className="text-xs sm:text-sm font-medium leading-snug mt-0.5 text-[#181818]/80 dark:text-[#f2efe9]/80">{edu.institution}</p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mt-3 pb-2 border-b border-[#181818]/15 dark:border-white/15">
+                    <span className="text-xs font-mono font-semibold text-[#A64800] dark:text-[#F5A15A]">{edu.period}</span>
+                    <span className="inline-flex items-baseline gap-1.5 text-xs font-medium">
+                      {edu.scoreLabel} <strong className="font-['Space_Grotesk'] text-[15px] font-bold tabular-nums text-[#A64800] dark:text-[#F5A15A]">{edu.score}</strong>
                     </span>
                   </div>
-                  <h3 className="font-['Space_Grotesk'] font-bold text-xl mb-1">{edu.degree}</h3>
-                  <p className="text-sm font-semibold text-[#181818]/75 dark:text-[#f2efe9]/75 mb-3">
-                    {edu.institution} · {edu.location}
-                  </p>
-                  <p className="text-sm text-[#181818]/80 dark:text-[#f2efe9]/80 leading-relaxed">{edu.desc}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#181818]/75 dark:text-[#f2efe9]/75">{edu.location}</p>
+                  <p className="mt-0.5 text-xs sm:text-sm leading-relaxed text-[#181818]/80 dark:text-[#f2efe9]/80">{edu.desc}</p>
                   {edu.honors && (
-                    <div className="mt-4 pt-3 border-t border-[#181818]/15 dark:border-white/15 flex items-start gap-2 text-xs font-medium">
-                      <Award size={15} className="text-[#E06300] shrink-0 mt-0.5" />
-                      <span>{edu.honors}</span>
+                    <div className="mt-3 pt-2.5 border-t border-[#181818]/15 dark:border-white/15">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold leading-snug text-[#181818] dark:text-[#f2efe9]">
+                        <Award size={13} aria-hidden="true" className="shrink-0 text-[#A64800] dark:text-[#F5A15A]" />
+                        {edu.honors}
+                      </p>
+                      <p className="mt-0.5 text-xs leading-snug text-[#181818]/75 dark:text-[#f2efe9]/75">{edu.honorsDetail}</p>
                     </div>
                   )}
-                </div>
+                </article>
               ))}
             </div>
-          </div>
+          </section>
         </div>
       </section>
 
       {/* ─── CONTACT SECTION (COMPACT SIDE-BY-SIDE CARD + FORM) ────────── */}
       <section id="contact" className="bg-[#EAE6DF] dark:bg-[#121212] neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 py-12 lg:py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           {/* Left Compact Orange Direct Contact Card */}
-          <div className="md:col-span-5 rounded-xl bg-[#E06300] text-[#181818] p-5 sm:p-6 flex flex-col justify-between neo-card">
+          <div className="min-w-0 lg:col-span-5 rounded-xl bg-[#E06300] text-[#181818] p-5 sm:p-6 flex flex-col justify-between neo-card">
             <div>
               <h2 className="font-['Space_Grotesk'] font-bold text-2xl leading-tight mb-2">
                 Let&apos;s build something meaningful together.
@@ -1123,7 +1116,7 @@ const NeoPortfolio: React.FC = () => {
               </p>
 
               <a
-                href="/mydeenresumes.pdf"
+                href="/mohamedmydeensd.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#181818] text-[#F2EFE9] text-xs font-semibold border-2 border-[#181818] hover:opacity-90 transition-opacity mb-5"
@@ -1161,107 +1154,146 @@ const NeoPortfolio: React.FC = () => {
           <form
             onSubmit={handleContactSubmit}
             noValidate
-            className="md:col-span-7 rounded-xl bg-[#F2EFE9] dark:bg-[#202020] p-5 sm:p-6 space-y-3 neo-card"
+            aria-labelledby="contact-form-heading"
+            aria-busy={submitting}
+            className="min-w-0 lg:col-span-7 px-0.5 sm:px-1 lg:pl-5 lg:pr-0 lg:self-center"
           >
-            <h3 className="font-['Space_Grotesk'] font-bold text-lg sm:text-xl">Send a Message</h3>
+            <h3 id="contact-form-heading" className="mb-3 font-['Space_Grotesk'] font-bold text-xl sm:text-2xl tracking-tight">
+              Send a message
+            </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label htmlFor="neo-full-name" className="block text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
-                  Full Name *
+            <fieldset disabled={submitting} className="min-w-0">
+              <legend className="sr-only">Contact details and message</legend>
+              <div className="space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="min-w-0">
+                <label htmlFor="neo-full-name" className={contactLabelClass}>
+                  Full name <span className="text-[#A64800] dark:text-[#F5A15A]" aria-hidden="true">*</span>
                 </label>
+                <div className="relative">
                 <input
                   id="neo-full-name"
+                  name="full_name"
                   type="text"
+                  autoComplete="name"
+                  required
                   value={form.full_name}
                   onChange={(e) => handleFieldChange('full_name', e.target.value)}
-                  placeholder={fieldErrors.full_name || 'Mohamed Mydeen'}
+                  placeholder={contactPlaceholder('full_name', 'Your full name')}
                   aria-invalid={Boolean(fieldErrors.full_name)}
-                  title={fieldErrors.full_name || undefined}
-                  className={getInputClass(Boolean(fieldErrors.full_name))}
+                  aria-describedby={fieldErrors.full_name ? 'neo-full-name-error' : undefined}
+                  className={`${getInputClass(Boolean(fieldErrors.full_name))} ${hasFilledContactError('full_name') ? 'pr-24' : ''}`}
                 />
+                {renderContactError('full_name')}
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="neo-email" className="block text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
-                  Email Address *
+              <div className="min-w-0">
+                <label htmlFor="neo-email" className={contactLabelClass}>
+                  Email address <span className="text-[#A64800] dark:text-[#F5A15A]" aria-hidden="true">*</span>
                 </label>
+                <div className="relative">
                 <input
                   id="neo-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  required
                   value={form.email}
                   onChange={(e) => handleFieldChange('email', e.target.value)}
-                  placeholder={fieldErrors.email || 'you@company.com'}
+                  placeholder={contactPlaceholder('email', 'you@example.com')}
                   aria-invalid={Boolean(fieldErrors.email)}
-                  title={fieldErrors.email || undefined}
-                  className={getInputClass(Boolean(fieldErrors.email))}
+                  aria-describedby={fieldErrors.email ? 'neo-email-error' : undefined}
+                  className={`${getInputClass(Boolean(fieldErrors.email))} ${hasFilledContactError('email') ? 'pr-24' : ''}`}
                 />
+                {renderContactError('email')}
+                </div>
               </div>
             </div>
 
             <div className="hidden sm:grid grid-cols-2 gap-3">
-              <div>
-                <label htmlFor="neo-phone" className="block text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
-                  Phone (Optional)
+              <div className="min-w-0">
+                <label htmlFor="neo-phone" className={contactLabelClass}>
+                  Phone <span className="font-normal opacity-65">(optional)</span>
                 </label>
                 <input
                   id="neo-phone"
+                  name="phone"
                   type="tel"
+                  autoComplete="tel"
                   value={form.phone}
                   onChange={(e) => handleFieldChange('phone', e.target.value)}
-                  placeholder="+91 ..."
+                  placeholder="Your phone number"
                   className={getInputClass(false)}
                 />
               </div>
 
-              <div>
-                <label htmlFor="neo-subject" className="block text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
-                  Subject *
+              <div className="min-w-0">
+                <label htmlFor="neo-subject" className={contactLabelClass}>
+                  Subject <span className="text-[#A64800] dark:text-[#F5A15A]" aria-hidden="true">*</span>
                 </label>
+                <div className="relative">
                 <input
                   id="neo-subject"
+                  name="subject"
                   type="text"
+                  required
                   value={form.subject}
                   onChange={(e) => handleFieldChange('subject', e.target.value)}
-                  placeholder={fieldErrors.subject || 'Project or Enquiry Subject'}
+                  placeholder={contactPlaceholder('subject', 'What is this about?')}
                   aria-invalid={Boolean(fieldErrors.subject)}
-                  title={fieldErrors.subject || undefined}
-                  className={getInputClass(Boolean(fieldErrors.subject))}
+                  aria-describedby={fieldErrors.subject ? 'neo-subject-error' : undefined}
+                  className={`${getInputClass(Boolean(fieldErrors.subject))} ${hasFilledContactError('subject') ? 'pr-24' : ''}`}
                 />
+                {renderContactError('subject')}
+                </div>
               </div>
             </div>
 
             <div>
-              <label htmlFor="neo-message" className="block text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
-                Message *
+              <label htmlFor="neo-message" className={contactLabelClass}>
+                Message <span className="text-[#A64800] dark:text-[#F5A15A]" aria-hidden="true">*</span>
               </label>
+              <div className="relative">
               <textarea
                 id="neo-message"
+                name="message"
                 rows={3}
+                required
                 value={form.message}
                 onChange={(e) => handleFieldChange('message', e.target.value)}
-                placeholder={fieldErrors.message || 'Tell me about your project, timeline, or how we can work together...'}
+                placeholder={contactPlaceholder('message', 'Your message')}
                 aria-invalid={Boolean(fieldErrors.message)}
-                title={fieldErrors.message || undefined}
-                className={getInputClass(Boolean(fieldErrors.message))}
+                aria-describedby={fieldErrors.message ? 'neo-message-error' : undefined}
+                className={`${getInputClass(Boolean(fieldErrors.message))} min-h-[5rem] h-20 resize-none align-top ${hasFilledContactError('message') ? 'pb-6' : ''}`}
               />
+              {renderContactError('message')}
+              </div>
             </div>
+              </div>
+            </fieldset>
 
             {submitError && (
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-red-100 dark:bg-red-950/40 border border-red-500 text-xs text-red-700 dark:text-red-300">
-                <AlertCircle size={14} className="shrink-0" />
-                <span>{submitError}</span>
+              <div role="alert" className="mt-4 flex items-start gap-2 p-3 rounded-lg bg-red-100 dark:bg-red-950/40 border border-red-500 text-xs sm:text-sm text-red-700 dark:text-red-300">
+                <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                <span>{submitError} <a className="underline font-semibold" href="mailto:mohamedmydeen.sd@gmail.com">Email me instead</a>.</span>
+              </div>
+            )}
+
+            {submitSuccess && (
+              <div role="status" className="mt-4 flex items-center gap-2 p-3 rounded-lg border border-emerald-600/50 bg-emerald-50 dark:bg-emerald-950/40 text-xs sm:text-sm text-emerald-800 dark:text-emerald-200">
+                <CheckCircle2 size={17} className="shrink-0" aria-hidden="true" />
+                <span>Message sent successfully. Thank you for reaching out!</span>
               </div>
             )}
 
             <button
               type="submit"
-              disabled={submitting}
-              className={`w-[152px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold neo-btn cursor-pointer disabled:opacity-60 transition-colors whitespace-nowrap ${submitSuccess ? 'bg-emerald-500 text-[#181818]' : 'bg-[#E06300] text-[#181818]'
-                }`}
+              disabled={submitting || submitSuccess}
+              className={`mt-3 min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-semibold neo-btn cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300] motion-safe:transition-colors ${submitSuccess ? 'bg-emerald-600 text-white' : 'bg-[#E06300] text-[#181818]'}`}
             >
-              {submitSuccess ? <CheckCircle2 size={14} /> : <Send size={13} />}
-              <span>{submitting ? 'Sending...' : submitSuccess ? 'Message Sent!' : 'Send Message'}</span>
+              <span>{submitting ? 'Sending…' : submitSuccess ? 'Message sent' : 'Send message'}</span>
             </button>
           </form>
         </div>

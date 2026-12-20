@@ -72,7 +72,7 @@ He enjoys taking a problem from an initial idea through interface design, backen
 
 ### AI, ML, and Generative AI
 - **Generative AI & LLM Integration:** Groq-hosted LLM APIs for conversational responses in Mydeen AI.
-- **RAG & Vector Search:** Building a portfolio knowledge chatbot using Supabase Edge Functions, pgvector, `gte-small` embeddings, and Groq.
+- **RAG & Vector Search:** Live Portfolio AI Assistant at https://ai.mohamedmydeen.dev, using Supabase Edge Functions, pgvector, `gte-small` embeddings, and Groq. This is a separate application from the general conversational platform at https://mydeenai.vercel.app.
 - **OCR & Document Analysis:** Text extraction from images and PDFs using Tesseract OCR and EasyOCR.
 - **Machine Learning & Explainable Risk Scoring:** Data preprocessing, URL fraud risk analysis, and recommendation features.
 
@@ -98,5 +98,6 @@ He enjoys taking a problem from an initial idea through interface design, backen
 - **Technical Blog:** https://blog.mohamedmydeen.dev
 - **GitHub:** https://github.com/mohamed-mydeen
 - **LinkedIn:** https://www.linkedin.com/in/mohamed-mydeen4262/
-- **Mydeen AI:** https://mydeenai.vercel.app
+- **Portfolio AI Assistant (this chatbot):** https://ai.mohamedmydeen.dev
+- **Mydeen AI Conversational Platform (separate project):** https://mydeenai.vercel.app
 - **Email:** mohamedmydeen.sd@gmail.com

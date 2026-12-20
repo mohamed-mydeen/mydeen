@@ -59,7 +59,7 @@ const INTERNSHIPS: Internship[] = [
   },
   {
     period: 'Jun 2024 – Jul 2024',
-    title: 'Full Stack Developer Intern',
+    title: 'Java Full Stack Intern',
     company: 'Asta Systech Pvt. Ltd',
     location: 'Tamil Nadu, India',
     desc: 'Architected and engineered a full-stack CRUD web application with Java Spring Boot backend and React.js frontend, integrated with high-performance RESTful APIs.',
@@ -72,7 +72,7 @@ const INTERNSHIPS: Internship[] = [
   },
   {
     period: 'Jun 2025 – Jul 2025',
-    title: 'Full Stack Web Development Intern',
+    title: 'Python Full Stack Intern',
     company: 'Gateway Software Solutions',
     location: 'Coimbatore, India',
     desc: 'Completed an intensive full-stack internship developing modern web platforms across frontend and backend technologies. Handled database layers and responsive client interfaces.',
@@ -81,11 +81,11 @@ const INTERNSHIPS: Internship[] = [
       'Integrated REST APIs and engineered server-side database handling',
       'Followed end-to-end Agile software development lifecycle practices'
     ],
-    tech: ['React.js', 'JavaScript', 'REST API', 'MySQL', 'Node.js']
+    tech: ['Python', 'React.js', 'JavaScript', 'REST API', 'MySQL']
   },
   {
     period: '2024 (1 Month)',
-    title: 'Data Application Intern',
+    title: 'Machine Learning Intern',
     company: 'IPCS Global',
     location: 'Tamil Nadu, India',
     desc: 'Engineered a data-driven web application using Python, Streamlit, and MySQL with responsive custom interface design and automated data processing.',

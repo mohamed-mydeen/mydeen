@@ -16,9 +16,9 @@
 
 ## Internships
 1. **Software Developer Intern — Skill Software Inc (Remote USA, 1 Month):** Migrated Selenium test suites to Playwright in Python and automated AWS deployment workflows.
-2. **Full Stack Developer Intern — Asta Systech Pvt. Ltd (Jun 2024 – Jul 2024):** Architected CRUD application with Java Spring Boot, React.js, REST APIs, and MySQL.
-3. **Full Stack Web Development Intern — Gateway Software Solutions (Jun 2025 – Jul 2025):** Built responsive web interfaces with React.js, JavaScript, REST APIs, Node.js, and MySQL.
-4. **Data Application Intern — IPCS Global (2024, 1 Month):** Built a data-driven web application with Python, Streamlit, and MySQL.
+2. **Java Full Stack Intern — Asta Systech Pvt. Ltd (Jun 2024 – Jul 2024):** Architected CRUD application with Java Spring Boot, React.js, REST APIs, and MySQL.
+3. **Python Full Stack Intern — Gateway Software Solutions (Jun 2025 – Jul 2025):** Built responsive web interfaces with Python, React.js, JavaScript, REST APIs, and MySQL.
+4. **Machine Learning Intern — IPCS Global (2024, 1 Month):** Built a data-driven web application with Python, Streamlit, and MySQL.
 
 ## Technical Skills
 - **Frontend:** React.js, TypeScript, JavaScript, Tailwind CSS, HTML5/CSS3, PWA engineering

@@ -637,57 +637,78 @@ const NeoPortfolio: React.FC = () => {
       {/* ─── HERO SECTION ──────────────────────────────────────────────── */}
       <section
         id="top"
-        className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 min-h-[calc(100svh-4rem)] flex items-center py-5 sm:py-16 lg:py-20"
+        aria-labelledby="hero-heading"
+        className="neo-grid-bg border-b-2 border-[#181818] dark:border-white/20 min-h-[calc(100svh-4rem)] flex items-center py-7 sm:py-12 lg:py-16"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7 space-y-3 sm:space-y-6 hero-enter">
-            <h1 className="font-['Space_Grotesk'] font-bold text-[28px] sm:text-5xl lg:text-[52px] leading-[1.1] lg:leading-[1.08] tracking-tight">
-              Hi, I&apos;m Mohamed Mydeen Shahabudeen M. Full Stack Developer.
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
+          <div className="min-w-0 lg:col-span-7 hero-enter">
+            <h1 id="hero-heading" className="font-['Space_Grotesk'] font-bold tracking-tight">
+              <span className="block text-[15px] sm:text-lg lg:text-xl leading-snug font-medium text-[#181818]/80 dark:text-[#f2efe9]/80">
+                Hi, I&apos;m Mohamed Mydeen Shahabudeen M.
+              </span>
+              <span className="mt-2 sm:mt-3 block text-[clamp(2.15rem,9vw,3.4rem)] sm:text-[clamp(3rem,6vw,4.25rem)] lg:text-[clamp(3.5rem,5.5vw,4.5rem)] leading-[1.025] tracking-[-0.055em]">
+                Full Stack<br className="hidden lg:block" /> Developer<span className="text-[#E06300]">.</span>
+              </span>
             </h1>
 
-            <p className="text-sm sm:text-lg text-[#181818]/75 dark:text-[#f2efe9]/75 max-w-xl leading-snug sm:leading-relaxed">
-              &ldquo;Whoever travels a path in search of knowledge, GOD will make easy for him a path to
-              Paradise.&rdquo;
+            <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-[#181818]/80 dark:text-[#f2efe9]/80 max-w-lg leading-relaxed">
+              I build practical software, robust web applications and AI-powered experiences.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-[#E06300] text-[#181818] text-xs sm:text-sm font-semibold neo-btn"
+                className="group inline-flex items-center justify-center gap-2 min-h-11 px-3 sm:px-5 rounded-lg bg-[#E06300] text-[#181818] text-xs sm:text-sm font-semibold neo-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
               >
                 <span>See my work</span>
-                <ArrowRight size={15} />
+                <ArrowRight size={15} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
               </a>
               <a
                 href="/mydeenresumes.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] text-xs sm:text-sm font-semibold neo-btn"
+                className="inline-flex items-center justify-center gap-2 min-h-11 px-3 sm:px-5 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] text-xs sm:text-sm font-semibold neo-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
               >
                 <FileDown size={15} />
                 <span>Download Resume</span>
               </a>
             </div>
+
+            <a
+              href="https://ai.mohamedmydeen.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-3 sm:mt-5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold underline decoration-[#E06300]/70 decoration-2 underline-offset-4 hover:decoration-[#E06300] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300] rounded-sm"
+            >
+              Ask Mydeen AI <ArrowUpRight size={15} className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+            </a>
+
+            <blockquote className="mt-4 sm:mt-7 border-l-2 border-[#E06300] pl-3 text-[12px] sm:text-sm text-[#181818]/70 dark:text-[#f2efe9]/70 max-w-lg leading-relaxed">
+              &ldquo;Whoever travels a path in search of knowledge, GOD will make easy for him a path to Paradise.&rdquo;
+            </blockquote>
           </div>
 
-          {/* Portrait Card + Tilted Badge + Social Links */}
+          {/* Framed portrait, location and direct social links */}
           <div className="lg:col-span-5 flex flex-col items-center lg:items-end hero-enter-delay">
-            <div className="relative w-48 sm:w-80">
-              <div className="rounded-xl overflow-hidden bg-[#DDD8CE] dark:bg-[#1E1E1E] neo-card aspect-[4/4.2]">
+            <figure className="w-full max-w-[12.25rem] sm:max-w-[19rem] lg:max-w-[21rem] rounded-xl bg-[#F2EFE9] dark:bg-[#1E1E1E] neo-card p-1.5 sm:p-2.5 group">
+              <div className="aspect-[1/1.02] rounded-lg overflow-hidden border border-[#181818]/30 dark:border-white/20 bg-[#DDD8CE] dark:bg-[#181818]">
                 <img
                   src="/my-photo.jpg"
                   alt="Mohamed Mydeen Shahabudeen M"
+                  width={900}
+                  height={973}
                   fetchPriority="high"
                   decoding="async"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
                 />
               </div>
-              <div className="absolute -bottom-2.5 -left-2.5 sm:-bottom-3 sm:-left-4 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg bg-[#F2EFE9] dark:bg-[#181818] text-[10px] sm:text-xs font-mono font-semibold -rotate-3 neo-btn">
-                Full Stack Developer
-              </div>
-            </div>
+              <figcaption className="flex items-center gap-1.5 px-1 pt-2 pb-1 sm:pt-3 sm:pb-2 text-[11px] sm:text-xs font-medium text-[#181818]/80 dark:text-[#f2efe9]/80">
+                <MapPin size={13} className="text-[#E06300] shrink-0" aria-hidden="true" />
+                Tirunelveli, Tamil Nadu
+              </figcaption>
+            </figure>
 
-            <div className="mt-6 sm:mt-10 w-48 sm:w-80 flex items-center justify-center gap-2.5 sm:gap-3">
+            <div className="mt-3 sm:mt-5 w-full max-w-[12.25rem] sm:max-w-[19rem] lg:max-w-[21rem] flex items-center justify-center gap-2.5 sm:gap-3">
               {[
                 { icon: Github, href: 'https://github.com/mohamed-mydeen', label: 'GitHub' },
                 { icon: Linkedin, href: 'https://linkedin.com/in/mohamed-mydeen4262', label: 'LinkedIn' },
@@ -700,7 +721,7 @@ const NeoPortfolio: React.FC = () => {
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={label}
                   title={label}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] hover:bg-[#E06300] hover:text-white dark:hover:bg-[#E06300] dark:hover:text-white flex items-center justify-center neo-btn transition-colors"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] hover:bg-[#E06300] hover:text-[#181818] dark:hover:bg-[#E06300] dark:hover:text-[#181818] flex items-center justify-center neo-btn transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
                 >
                   <Icon size={16} />
                 </a>

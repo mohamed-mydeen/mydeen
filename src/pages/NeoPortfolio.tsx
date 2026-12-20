@@ -547,8 +547,8 @@ const NeoPortfolio: React.FC = () => {
 
       {/* ─── TOP STICKY NAVBAR ──────────────────────────────────────────── */}
       <header className="sticky top-0 z-50 transform-gpu bg-[#EAE6DF]/95 dark:bg-[#121212]/95 backdrop-blur-sm border-b-2 border-[#181818] dark:border-white/20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <a href="#top" className="inline-flex items-center gap-2.5 font-['Space_Grotesk'] font-bold text-base tracking-tight">
+        <div className="max-w-6xl mx-auto px-4 max-[359px]:px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 max-[359px]:gap-2">
+          <a href="#top" className="inline-flex items-center gap-2.5 max-[359px]:gap-1.5 font-['Space_Grotesk'] font-bold text-base max-[359px]:text-sm tracking-tight">
             <span className="w-8 h-8 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] flex items-center justify-center text-xs font-['Space_Grotesk'] font-bold border-2 border-[#181818]">
               /m
             </span>
@@ -643,7 +643,7 @@ const NeoPortfolio: React.FC = () => {
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
           <div className="min-w-0 lg:col-span-7 hero-enter">
             <h1 id="hero-heading" className="font-['Space_Grotesk'] font-bold tracking-tight">
-              <span className="block text-[15px] sm:text-lg lg:text-xl leading-snug font-medium text-[#181818]/80 dark:text-[#f2efe9]/80">
+              <span className="block text-[15px] max-[359px]:text-[13px] sm:text-lg lg:text-xl leading-snug font-medium text-[#181818]/80 dark:text-[#f2efe9]/80">
                 Hi, I&apos;m Mohamed Mydeen Shahabudeen M.
               </span>
               <span className="mt-2 sm:mt-3 block text-[clamp(2.15rem,9vw,3.4rem)] sm:text-[clamp(3rem,6vw,4.25rem)] lg:text-[clamp(3.5rem,5.5vw,4.5rem)] leading-[1.025] tracking-[-0.055em]">
@@ -655,10 +655,10 @@ const NeoPortfolio: React.FC = () => {
               I build practical software, robust web applications and AI-powered experiences.
             </p>
 
-            <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 max-[359px]:gap-2 sm:gap-3">
               <a
                 href="#work"
-                className="group inline-flex items-center justify-center gap-2 min-h-11 px-3 sm:px-5 rounded-lg bg-[#E06300] text-[#181818] text-xs sm:text-sm font-semibold neo-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
+                className="group inline-flex items-center justify-center gap-2 min-h-11 px-3 max-[359px]:px-2 sm:px-5 rounded-lg bg-[#E06300] text-[#181818] text-xs sm:text-sm font-semibold neo-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
               >
                 <span>See my work</span>
                 <ArrowRight size={15} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
@@ -667,7 +667,7 @@ const NeoPortfolio: React.FC = () => {
                 href="/mydeenresumes.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-3 sm:px-5 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] text-xs sm:text-sm font-semibold neo-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
+                className="inline-flex items-center justify-center gap-2 min-h-11 px-3 max-[359px]:px-2 sm:px-5 rounded-lg bg-[#F2EFE9] dark:bg-[#1E1E1E] text-xs sm:text-sm font-semibold neo-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300]"
               >
                 <FileDown size={15} />
                 <span>Download Resume</span>

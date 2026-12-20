@@ -91,15 +91,15 @@ test('retrieves internship and technical skills chunks even with moderate cosine
     {
       id: 'i1',
       source: 'knowledge/sanitized/about-me.md',
-      section: 'About > Software Developer Intern - Skill Software Inc',
-      content: 'Migrated Selenium to Playwright (Python), configured AWS (January 2026 - April 2026).',
+      section: 'About > Software Developer Intern — Skill Software Inc',
+      content: 'Migrated Selenium to Playwright (Python), configured AWS (January 2026 – April 2026).',
       similarity: 0.66,
     },
     {
       id: 'i2',
       source: 'knowledge/sanitized/about-me.md',
-      section: 'About > Full Stack Developer Intern - Asta Systech Pvt. Ltd',
-      content: 'Built CRUD full-stack application using Java, Spring Boot, React.js, SQL (July 2025 - October 2025).',
+      section: 'About > Full Stack Developer Intern — Asta Systech Pvt. Ltd',
+      content: 'Built CRUD full-stack application using Java, Spring Boot, React.js, SQL (July 2025 – October 2025).',
       similarity: 0.64,
     },
     {
@@ -271,4 +271,3 @@ test('getGreetingOrIdentityReply introduces Mydeen AI naturally for visitors wit
   assert.equal(getGreetingOrIdentityReply('Who is Mohamed Mydeen?'), null);
   assert.equal(getGreetingOrIdentityReply('Explain Mydeen AI'), null);
 });
-

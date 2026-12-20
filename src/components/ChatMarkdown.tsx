@@ -187,10 +187,10 @@ export const ChatMarkdown: React.FC<{ text: string; isUser: boolean; isDark: boo
       }
 
       // Unordered list
-      if (/^\s*[-*]\s+/.test(line)) {
+      if (/^\s*[-•*]\s+/.test(line)) {
         const items: string[] = [];
-        while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
-          items.push(lines[i].replace(/^\s*[-*]\s+/, ''));
+        while (i < lines.length && /^\s*[-•*]\s+/.test(lines[i])) {
+          items.push(lines[i].replace(/^\s*[-•*]\s+/, ''));
           i += 1;
         }
         blocks.push(
@@ -238,4 +238,3 @@ export const ChatMarkdown: React.FC<{ text: string; isUser: boolean; isDark: boo
   }
 );
 ChatMarkdown.displayName = 'ChatMarkdown';
-

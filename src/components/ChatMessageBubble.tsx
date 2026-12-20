@@ -132,4 +132,3 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = React.memo(
   }
 );
 ChatMessageBubble.displayName = 'ChatMessageBubble';
-

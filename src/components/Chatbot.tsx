@@ -28,6 +28,7 @@ type FAQ = {
 };
 
 const MYDEEN_BOT_LOTTIE_SRC = "/mydeen-bot.lottie";
+const INTRO_SEEN_KEY = "mydeen-ai-intro-seen";
 
 const SUGGESTED_PROMPTS = [
   { label: "ServeQR SaaS", query: "Tell me about ServeQR" },
@@ -80,6 +81,22 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
   const { theme, toggleTheme } = useContext(ThemeContext);
   const isDark = theme === "dark";
   const reduced = useReducedMotion();
+  const [showIntro, setShowIntro] = useState(() => {
+    if (!standalone || typeof window === "undefined") return false;
+    try { return window.localStorage.getItem(INTRO_SEEN_KEY) !== "1"; }
+    catch { return true; }
+  });
+
+  const dismissIntro = useCallback(() => {
+    try { window.localStorage.setItem(INTRO_SEEN_KEY, "1"); } catch { /* Storage may be unavailable. */ }
+    setShowIntro(false);
+  }, []);
+
+  useEffect(() => {
+    if (!showIntro) return;
+    const timer = window.setTimeout(dismissIntro, 3000);
+    return () => window.clearTimeout(timer);
+  }, [showIntro, dismissIntro]);
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
@@ -663,6 +680,21 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
     }
     return -1;
   }, [messages]);
+
+  if (showIntro && typeof document !== "undefined") {
+    return createPortal(
+      <div role="dialog" aria-label="Welcome to Mydeen AI" className="fixed inset-0 z-[110] flex flex-col items-center justify-center bg-[#191919] px-6 text-center text-[#F5F5F5]">
+        <button type="button" onClick={dismissIntro} className="absolute right-5 top-[max(1.25rem,env(safe-area-inset-top))] rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/75 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E9D18B]">
+          Skip <span className="sr-only">introduction</span>
+        </button>
+        <motion.div initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : 0.5 }} className="flex flex-col items-center">
+          <img src="/mydeenai-icon.png" alt="" className="h-16 w-16 rounded-2xl object-contain" />
+          <h1 className="mt-5 text-xl font-semibold tracking-tight">Mydeen AI</h1>
+          <p className="mt-2 text-sm text-[#A1A1A1]">Explore Mohamed&apos;s work with AI.</p>
+        </motion.div>
+      </div>, document.body
+    );
+  }
 
   return (
     <>

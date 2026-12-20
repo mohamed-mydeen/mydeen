@@ -19,6 +19,7 @@ import { ChatComposer } from "./ChatComposer";
 import { ConversationalContactFlow } from "./ConversationalContactFlow";
 import { detectContactIntent } from "../services/contactApi";
 import { detectPortfolioAction, type PortfolioActionCard } from "../services/portfolioActions";
+import { clarifyAiProductLinks, getAiProductReply } from "../../supabase/functions/_shared/aiProducts.ts";
 
 type Message = ChatBubbleMessage;
 
@@ -35,7 +36,7 @@ const SUGGESTED_PROMPTS = [
   { label: "BRUTALinux", query: "What is BRUTALinux?" },
   { label: "Internships", query: "Where did Mohamed complete his internships?" },
   { label: "Skills & Stack", query: "What technologies does Mohamed know?" },
-  { label: "Mydeen AI", query: "Explain Mydeen AI" },
+  { label: "AI Projects", query: "How are Portfolio AI and Mydeen AI different?" },
   { label: "Contact Mohamed", query: "I want to contact Mohamed" },
 ];
 
@@ -320,12 +321,12 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
       {
         keywords: ["source code", "project links", "project link", "github repo", "repos", "repo", "mydeen ai", "safecheck", "feast at night", "pbuh", "peace be upon him"],
         answer:
-          "Live Demos & Verified Repositories:\n\n• Mydeen AI — [Live App](https://mydeenai.vercel.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/mydeen)\n• Feast At Night — [Live PWA](https://mpmhub.vercel.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/Food-order-app)\n• SafeCheck ML — [Live Demo](https://seasonal-deceptive-website-detector.streamlit.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector)\n• BRUTALinux — [GitHub Repo](https://github.com/mohamed-mydeen/BrutalLinux)\n• MetricBox — [Live App](https://metricsbox.vercel.app/)",
+          "Live Demos & Verified Repositories:\n\n- Portfolio AI Assistant — [Open assistant](https://ai.mohamedmydeen.dev/)\n- Mydeen AI Conversational Platform — [Separate project demo](https://mydeenai.vercel.app/)\n- Feast At Night — [Live PWA](https://mpmhub.vercel.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/Food-order-app)\n- SafeCheck ML — [Live Demo](https://seasonal-deceptive-website-detector.streamlit.app/) | [GitHub Repo](https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector)\n- BRUTALinux — [GitHub Repo](https://github.com/mohamed-mydeen/BrutalLinux)\n- MetricBox — [Live App](https://metricsbox.vercel.app/)",
       },
       {
         keywords: ["projects", "what projects", "apps", "work", "portfolio projects"],
         answer:
-          "Key Applications Built by Mohamed:\n\n1. ServeQR — Multi-Tenant Restaurant Management SaaS\n2. Mydeen AI — [Live App](https://mydeenai.vercel.app/) | [Source](https://github.com/mohamed-mydeen/mydeen)\n3. BRUTALinux (v1.0.1) — [Source](https://github.com/mohamed-mydeen/BrutalLinux)\n4. MetricBox — [Live App](https://metricsbox.vercel.app/)\n5. SafeCheck ML — [Source](https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector)\n6. Feast At Night — [Source](https://github.com/mohamed-mydeen/FeastAtNight)",
+          "Key Applications Built by Mohamed:\n\n1. ServeQR — Multi-Tenant Restaurant Management SaaS\n2. Portfolio AI Assistant — [Open assistant](https://ai.mohamedmydeen.dev/)\n3. Mydeen AI Conversational Platform — [Separate project demo](https://mydeenai.vercel.app/)\n4. BRUTALinux (v1.0.1) — [Source](https://github.com/mohamed-mydeen/BrutalLinux)\n5. MetricBox — [Live App](https://metricsbox.vercel.app/)\n6. SafeCheck ML — [Source](https://github.com/mohamed-mydeen/seasonal-deceptive-website-detector)\n7. Feast At Night — [Source](https://github.com/mohamed-mydeen/FeastAtNight)",
       },
       {
         keywords: ["blog", "article", "articles", "writing", "news", "mydeenblog"],
@@ -367,6 +368,8 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
 
   const getFallbackReply = useCallback(
     (text: string): string => {
+      const identity = getAiProductReply(text);
+      if (identity) return identity;
       const enhanced = matchEnhancedFaq(text);
       if (enhanced) return enhanced;
 
@@ -423,6 +426,18 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
     async (trimmed: string, historyTurns: ChatTurn[], appendUserMessage: boolean) => {
       if (!trimmed || loading) return;
 
+      const identityReply = getAiProductReply(trimmed);
+      if (identityReply) {
+        userScrolledUpRef.current = false;
+        setMessages((prev) => [
+          ...prev,
+          ...(appendUserMessage ? [{ id: makeId(), sender: "user" as const, text: trimmed }] : []),
+          { id: makeId(), sender: "bot", text: identityReply },
+        ]);
+        if (appendUserMessage) setInput("");
+        return;
+      }
+
       const requestId = ++activeRequestIdRef.current;
       const controller = new AbortController();
       abortControllerRef.current = controller;
@@ -472,14 +487,15 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
 
       if (result.ok) {
         setOfflineMode(false);
+        const reply = clarifyAiProductLinks(result.reply);
         if (!botBubbleCreated) {
           setMessages((prev) => [
             ...prev,
-            { id: botMsgId, sender: "bot", text: result.reply, streaming: false },
+            { id: botMsgId, sender: "bot", text: reply, streaming: false },
           ]);
         } else {
           setMessages((prev) =>
-            prev.map((m) => (m.id === botMsgId ? { ...m, streaming: false } : m))
+            prev.map((m) => (m.id === botMsgId ? { ...m, text: reply, streaming: false } : m))
           );
         }
         return;
@@ -495,7 +511,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
       }
 
       setOfflineMode(true);
-      const fallbackText = getFallbackReply(trimmed);
+      const fallbackText = clarifyAiProductLinks(getFallbackReply(trimmed));
       setMessages((prev) => {
         if (botBubbleCreated) {
           return prev.map((m) =>
@@ -594,6 +610,11 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
         setMessages((prev) => [...prev, { id: makeId(), sender: "user", text: trimmed }]);
         setInput("");
         setContactFlowActive(true);
+        return;
+      }
+
+      if (getAiProductReply(trimmed)) {
+        void executePrompt(trimmed, [], true);
         return;
       }
 

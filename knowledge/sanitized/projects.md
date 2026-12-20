@@ -1,8 +1,15 @@
 # Projects by Mohamed Mydeen Shahabudeen M
 
-## 1. Mydeen AI — Full-Stack Conversational AI Assistant
+## Portfolio AI Assistant - Personal Knowledge Chatbot
+- **Official URL:** https://ai.mohamedmydeen.dev
+- **Status:** Live portfolio chatbot, also accessible from Mohamed's portfolio.
+- **Purpose:** Helps recruiters, employers, and visitors explore Mohamed's projects, technical skills, internships, resume, and contact options.
+- **Technology:** React, TypeScript, Supabase Edge Functions, pgvector, gte-small embeddings, and Groq LLM APIs.
+- **Distinction:** This is the portfolio-specific chatbot. The Mydeen AI Conversational Platform at https://mydeenai.vercel.app is a separate application with general chat, web search, PDF analysis, and OCR.
+
+## 1. Mydeen AI - Full-Stack Conversational AI Platform (Separate Project)
 - **Category:** Generative AI Assistant / Full-Stack
-- **Live Demo:** https://mydeenai.vercel.app
+- **Live Demo:** https://mydeenai.vercel.app (separate project; not the Portfolio AI Assistant URL)
 - **GitHub:** https://github.com/mohamed-mydeen/Mydeen-AI
 - **Status:** Implemented and publicly presented
 - **Technologies:** React.js, TypeScript, Python, FastAPI, Supabase, PostgreSQL, Groq LLM API, OCR (Tesseract OCR / EasyOCR), Vercel

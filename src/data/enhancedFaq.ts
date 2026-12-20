@@ -1,3 +1,5 @@
+import { AI_PRODUCTS_REPLY, CONVERSATIONAL_AI_REPLY, PORTFOLIO_ASSISTANT_REPLY, getAiProductReply } from '../../supabase/functions/_shared/aiProducts.ts';
+
 export interface EnhancedFAQ {
   id: string;
   keywords: string[];
@@ -12,8 +14,7 @@ export const ENHANCED_FAQS: EnhancedFAQ[] = [
   {
     id: 'assistant-identity',
     keywords: ['who are you', 'what are you', 'introduce yourself', 'what can you do', 'how can you help'],
-    answer:
-      "I'm **Mydeen AI**, Mohamed Mydeen's personal AI assistant. I help recruiters, employers, and visitors explore his projects, internships, technical skills, and resume—or reach out to him directly.",
+    answer: PORTFOLIO_ASSISTANT_REPLY,
   },
   {
     id: 'serveqr',
@@ -35,9 +36,18 @@ export const ENHANCED_FAQS: EnhancedFAQ[] = [
   },
   {
     id: 'mydeen-ai',
-    keywords: ['mydeen ai', 'mydeen.ai', 'groq', 'conversational ai', 'ocr', 'pdf analysis'],
-    answer:
-      '**Mydeen AI** is a full-stack conversational AI assistant built with React.js, TypeScript, Python FastAPI, Supabase, PostgreSQL, and Groq LLM APIs.\n\n- **Capabilities:** Real-time chat, persistent chat history, web search integration, PDF analysis, and OCR text extraction (Tesseract/EasyOCR)\n- **Live Demo:** [mydeenai.vercel.app](https://mydeenai.vercel.app)\n- **GitHub:** [mohamed-mydeen/Mydeen-AI](https://github.com/mohamed-mydeen/Mydeen-AI)',
+    keywords: ['mydeen ai', 'mydeen.ai'],
+    answer: AI_PRODUCTS_REPLY,
+  },
+  {
+    id: 'portfolio-ai',
+    keywords: ['portfolio ai', 'portfolio assistant', 'portfolio chatbot', 'ai.mohamedmydeen.dev', 'pgvector'],
+    answer: PORTFOLIO_ASSISTANT_REPLY,
+  },
+  {
+    id: 'conversational-ai',
+    keywords: ['mydeenai.vercel.app', 'conversational ai', 'pdf analysis', 'ocr'],
+    answer: CONVERSATIONAL_AI_REPLY,
   },
   {
     id: 'feast-at-night',
@@ -72,6 +82,8 @@ export const ENHANCED_FAQS: EnhancedFAQ[] = [
 ];
 
 export function matchEnhancedFaq(query: string): string | null {
+  const identityReply = getAiProductReply(query);
+  if (identityReply) return identityReply;
   const normalized = query.toLowerCase().trim();
   if (!normalized) return null;
 

@@ -1,3 +1,5 @@
+import { PORTFOLIO_ASSISTANT_URL, CONVERSATIONAL_AI_URL } from '../../supabase/functions/_shared/aiProducts.ts';
+
 export type PortfolioActionType =
   | 'DOWNLOAD_RESUME'
   | 'VIEW_RESUME'
@@ -46,10 +48,15 @@ export const VERIFIED_PROJECTS: Record<string, { title: string; url: string; des
     url: 'https://metricsbox.vercel.app/',
     description: 'Live multi-tenant analytics & contact inbox SaaS',
   },
-  'mydeen ai': {
-    title: 'Open Mydeen AI',
-    url: 'https://mydeenai.vercel.app/',
-    description: 'Full-stack conversational AI assistant demo',
+  'portfolio ai': {
+    title: 'Open Portfolio AI Assistant',
+    url: PORTFOLIO_ASSISTANT_URL,
+    description: 'Mohamed Mydeen’s portfolio chatbot',
+  },
+  'mydeen ai conversational platform': {
+    title: 'Open Mydeen AI Conversational Platform',
+    url: CONVERSATIONAL_AI_URL,
+    description: 'Separate conversational AI project demo',
   },
   serveqr: {
     title: 'ServeQR on GitHub',
@@ -206,6 +213,7 @@ export function detectPortfolioAction(rawInput: string): DetectedActionResult | 
 
   // 5. Open Specific Verified Project (requires user click on card)
   if (isExplicitCommand) {
+    if (/\bmydeen ai\b/.test(query) && !/\bconversational platform\b/.test(query)) return null;
     for (const [key, proj] of Object.entries(VERIFIED_PROJECTS)) {
       if (query.includes(key)) {
         return {

@@ -263,11 +263,14 @@ test('extractVisibleStreamDelta ignores delta.reasoning and returns only delta.c
 test('getGreetingOrIdentityReply introduces Mydeen AI naturally for visitors without hijacking portfolio queries', () => {
   const whoAreYou = getGreetingOrIdentityReply('Who are you?');
   assert.ok(whoAreYou && whoAreYou.includes('Mydeen AI'));
-  assert.ok(whoAreYou.includes("Mohamed Mydeen's personal AI assistant"));
+  assert.ok(whoAreYou.includes('Portfolio Assistant'));
+  assert.ok(whoAreYou.includes('https://ai.mohamedmydeen.dev/'));
 
   const hi = getGreetingOrIdentityReply('hi!');
   assert.ok(hi && hi.includes('Mydeen AI'));
 
   assert.equal(getGreetingOrIdentityReply('Who is Mohamed Mydeen?'), null);
-  assert.equal(getGreetingOrIdentityReply('Explain Mydeen AI'), null);
+  const both = getGreetingOrIdentityReply('Explain Mydeen AI');
+  assert.ok(both?.includes('https://ai.mohamedmydeen.dev/'));
+  assert.ok(both?.includes('https://mydeenai.vercel.app/'));
 });

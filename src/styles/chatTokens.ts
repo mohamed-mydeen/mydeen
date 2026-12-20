@@ -18,7 +18,8 @@ export interface VerifiedLinkPreview {
 const KNOWN_LINK_PREVIEWS: Array<{ match: string; label: string; domain: string }> = [
   { match: 'github.com/mohamed-mydeen/BrutalLinux', label: 'BRUTALinux • GitHub', domain: 'github.com' },
   { match: 'metricsbox.vercel.app', label: 'MetricBox SaaS', domain: 'metricsbox.vercel.app' },
-  { match: 'mydeenai.vercel.app', label: 'Mydeen AI Live Demo', domain: 'mydeenai.vercel.app' },
+  { match: 'ai.mohamedmydeen.dev', label: 'Portfolio AI Assistant', domain: 'ai.mohamedmydeen.dev' },
+  { match: 'mydeenai.vercel.app', label: 'Mydeen AI Conversational Platform', domain: 'mydeenai.vercel.app' },
   { match: 'github.com/mohamed-mydeen/QR--Based-Order', label: 'ServeQR • GitHub', domain: 'github.com' },
   { match: 'blog.mohamedmydeen.dev', label: 'Mydeen Dev Blog', domain: 'blog.mohamedmydeen.dev' },
   { match: 'mohamedmydeen.dev', label: 'Mohamed Mydeen Portfolio', domain: 'mohamedmydeen.dev' },
@@ -29,7 +30,9 @@ export function extractVerifiedPreviewLinks(text: string): VerifiedLinkPreview[]
   const previews: VerifiedLinkPreview[] = [];
 
   for (const item of KNOWN_LINK_PREVIEWS) {
-    if (text.includes(item.match) && !seen.has(item.match)) {
+    const escaped = item.match.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const linkPattern = new RegExp(`(?:^|[^a-z0-9.-])${escaped}(?=$|[^a-z0-9.-]|\\.(?![a-z0-9]))`, 'i');
+    if (linkPattern.test(text) && !seen.has(item.match)) {
       seen.add(item.match);
       previews.push({
         url: `https://${item.match}`,

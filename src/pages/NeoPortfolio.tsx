@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import {
-  AlertCircle,
   ArrowRight,
   ArrowUpRight,
   Award,
@@ -23,6 +22,8 @@ import {
 } from 'lucide-react';
 import { ThemeContext } from '../context/ThemeContext';
 import { trackEvent } from '../utils/analytics';
+import { GRADUATION_MONTH } from '../utils/graduation';
+import { useGraduationStatus } from '../hooks/useGraduationStatus';
 
 interface ContactFormState {
   full_name: string;
@@ -147,7 +148,7 @@ const SKILLS_MATRIX = [
 
 const INTERNSHIPS = [
   {
-    period: 'Remote USA • 1 Month',
+    period: '2 months',
     title: 'Software Developer Intern',
     company: 'Skill Software Inc',
     location: 'USA (Remote)',
@@ -182,7 +183,8 @@ const INTERNSHIPS = [
 
 const EDUCATION = [
   {
-    period: '2023 – 2027',
+    period: '2023 – Apr 2027',
+    collegeDegree: true,
     degree: 'B.Tech in Computer Science & Business Systems',
     institution: 'Francis Xavier Engineering College',
     location: 'Tirunelveli, Tamil Nadu',
@@ -222,6 +224,7 @@ const NAV_ITEMS = [
 ];
 
 const NeoPortfolio: React.FC = () => {
+  const graduated = useGraduationStatus();
   const { theme, toggleTheme } = useContext(ThemeContext);
   const isDark = theme === 'dark';
   const [activeNav, setActiveNav] = useState('');
@@ -469,7 +472,7 @@ const NeoPortfolio: React.FC = () => {
       <span aria-hidden="true" className="absolute top-4 sm:top-5 -left-[6px] h-2.5 w-2.5 rounded-[2px] border-2 border-[#181818] bg-[#E06300] dark:border-[#f2efe9]" />
       <article className="grid gap-1.5 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-6 border-b border-[#181818]/20 dark:border-white/15 py-3 sm:py-4">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 lg:flex-col lg:gap-1">
-          <p className="text-[11px] sm:text-xs font-semibold text-[#A64800] dark:text-[#F5A15A] leading-snug">{intern.period.startsWith('Remote USA') ? '1 month' : intern.period}</p>
+          <p className="text-[11px] sm:text-xs font-semibold text-[#A64800] dark:text-[#F5A15A] leading-snug">{intern.period}</p>
           <p className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium text-[#181818]/70 dark:text-[#f2efe9]/70 leading-snug">
             <MapPin size={12} aria-hidden="true" className="shrink-0" />
             {intern.location}
@@ -840,8 +843,8 @@ const NeoPortfolio: React.FC = () => {
 
             <p className="text-sm sm:text-base text-[#181818]/85 dark:text-[#f2efe9]/85 leading-relaxed">
               I&apos;m <strong>Mohamed Mydeen Shahabudeen M</strong> (<span>Mohamed Mydeen</span>), a Full Stack
-              Developer studying <strong>B.Tech CSBS</strong> at <strong>Francis Xavier Engineering College</strong>{' '}
-              (expected <strong>2027</strong>). I build practical web and AI applications that solve real problems.
+              Developer {graduated ? 'who completed' : 'studying'} <strong>B.Tech CSBS</strong> at <strong>Francis Xavier Engineering College</strong>{' '}
+              ({graduated ? 'graduated' : 'expected'} <strong>{GRADUATION_MONTH}</strong>). I build practical web and AI applications that solve real problems.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
@@ -1078,7 +1081,7 @@ const NeoPortfolio: React.FC = () => {
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mt-3 pb-2 border-b border-[#181818]/15 dark:border-white/15">
-                    <span className="text-xs font-mono font-semibold text-[#A64800] dark:text-[#F5A15A]">{edu.period}</span>
+                    <span className="text-xs font-mono font-semibold text-[#A64800] dark:text-[#F5A15A]">{edu.period}{edu.collegeDegree && (graduated ? ' · Completed' : ' · Expected')}</span>
                     <span className="inline-flex items-baseline gap-1.5 text-xs font-medium">
                       {edu.scoreLabel} <strong className="font-['Space_Grotesk'] text-[15px] font-bold tabular-nums text-[#A64800] dark:text-[#F5A15A]">{edu.score}</strong>
                     </span>
@@ -1273,12 +1276,9 @@ const NeoPortfolio: React.FC = () => {
               </div>
             </fieldset>
 
-            {submitError && (
-              <div role="alert" className="mt-4 flex items-start gap-2 p-3 rounded-lg bg-red-100 dark:bg-red-950/40 border border-red-500 text-xs sm:text-sm text-red-700 dark:text-red-300">
-                <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-                <span>{submitError} <a className="underline font-semibold" href="mailto:mohamedmydeen.sd@gmail.com">Email me instead</a>.</span>
-              </div>
-            )}
+            <div role="alert" className="sr-only">
+              {submitError ? 'Message could not be sent. Please try again or contact me by email.' : ''}
+            </div>
 
             <div role="status" className="sr-only">
               {submitSuccess ? 'Message sent successfully.' : ''}
@@ -1287,9 +1287,9 @@ const NeoPortfolio: React.FC = () => {
             <button
               type="submit"
               disabled={submitting || submitSuccess}
-              className={`mt-3 min-h-10 w-36 inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-semibold whitespace-nowrap neo-btn cursor-pointer disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300] motion-safe:transition-colors ${submitSuccess ? 'bg-emerald-700 text-white' : 'bg-[#E06300] text-[#181818] disabled:opacity-70'}`}
+              className={`mt-3 min-h-10 w-36 inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-semibold whitespace-nowrap neo-btn cursor-pointer disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300] motion-safe:transition-colors ${submitSuccess ? 'bg-emerald-700 text-white' : submitError ? 'bg-red-700 text-white' : 'bg-[#E06300] text-[#181818] disabled:opacity-70'}`}
             >
-              <span>{submitting ? 'Sending…' : submitSuccess ? 'Message sent' : 'Send message'}</span>
+              <span>{submitting ? 'Sending…' : submitSuccess ? 'Message sent' : submitError ? 'Try again' : 'Send message'}</span>
             </button>
           </form>
         </div>

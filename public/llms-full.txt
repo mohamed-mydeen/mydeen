@@ -11,11 +11,11 @@
 - **Biography URL:** https://blog.mohamedmydeen.dev/about
 
 ## Education
-- **B.Tech in Computer Science & Business Systems (CSBS)** — Francis Xavier Engineering College, Tirunelveli, Tamil Nadu, India (2023 – 2027, expected graduation: 2027, CGPA: 7.81)
+- **B.Tech in Computer Science & Business Systems (CSBS)** — Francis Xavier Engineering College, Tirunelveli, Tamil Nadu, India (2023 – 2027, scheduled graduation: April 2027; expected through April 30, 2027 and completed from May 1, 2027 IST, CGPA: 7.81)
 - **Higher Secondary Certificate (HSC)** — Time Matric Higher Secondary School, Tamil Nadu, India (2021 – 2023, 83.17%, Best Student of the Year 2022–2023)
 
 ## Internships
-1. **Software Developer Intern — Skill Software Inc (Remote USA, 1 Month):** Migrated Selenium test suites to Playwright in Python and automated AWS deployment workflows.
+1. **Software Developer Intern — Skill Software Inc (Remote USA, 2 Months):** Migrated Selenium test suites to Playwright in Python and automated AWS deployment workflows.
 2. **Java Full Stack Intern — Asta Systech Pvt. Ltd (Jun 2024 – Jul 2024):** Architected CRUD application with Java Spring Boot, React.js, REST APIs, and MySQL.
 3. **Python Full Stack Intern — Gateway Software Solutions (Jun 2025 – Jul 2025):** Built responsive web interfaces with Python, React.js, JavaScript, REST APIs, and MySQL.
 4. **Machine Learning Intern — IPCS Global (2024, 1 Month):** Built a data-driven web application with Python, Streamlit, and MySQL.

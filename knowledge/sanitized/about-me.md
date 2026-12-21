@@ -15,7 +15,7 @@ He enjoys taking a problem from an initial idea through interface design, backen
 
 ## Professional Background and Internships
 
-### Software Developer Intern — Skill Software Inc, USA (Remote, January 2026 – April 2026)
+### Software Developer Intern — Skill Software Inc, USA (Remote, 2 months; exact dates not confirmed)
 - Migrated legacy Selenium test automation suites to Playwright using Python, improving test execution speed and pipeline reliability (resume reports an estimated 30–40% reduction in test execution time).
 - Configured and managed AWS cloud infrastructure (EC2, S3, Lambda, RDS) and deployment workflows for internal applications.
 

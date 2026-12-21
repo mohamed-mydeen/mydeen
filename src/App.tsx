@@ -6,6 +6,8 @@ import NeoPortfolio from './pages/NeoPortfolio';
 import { useLenis } from './hooks/useLenis';
 import { initAnalytics, trackPageView, trackEvent, startHeartbeat } from './utils/analytics';
 import { isStandaloneAiHost } from './utils/appMode';
+import { useGraduationStatus } from './hooks/useGraduationStatus';
+import { syncGraduationMetadata } from './utils/graduationMetadata';
 
 const LegacyPortfolio = lazy(() => import('./pages/LegacyPortfolio'));
 
@@ -33,6 +35,11 @@ function AppInner() {
   // Lenis smooth scroll
   useLenis();
   const location = useLocation();
+  const graduated = useGraduationStatus();
+
+  useEffect(() => {
+    if (!isStandaloneAiHost()) syncGraduationMetadata(graduated);
+  }, [graduated]);
 
   useEffect(() => {
     initAnalytics();

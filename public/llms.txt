@@ -1,6 +1,6 @@
 # Mohamed Mydeen Shahabudeen M — Full Stack Developer Portfolio
 
-> Official developer portfolio of Mohamed Mydeen Shahabudeen M (preferred display name: Mohamed Mydeen), a Full Stack Developer and B.Tech Computer Science and Business Systems student at Francis Xavier Engineering College (expected graduation: 2027).
+> Official developer portfolio of Mohamed Mydeen Shahabudeen M (preferred display name: Mohamed Mydeen), a Full Stack Developer with a B.Tech Computer Science and Business Systems academic background at Francis Xavier Engineering College (2023 – April 2027).
 
 ## Identity & Education
 - **Name:** Mohamed Mydeen Shahabudeen M
@@ -8,7 +8,7 @@
 - **Role:** Full Stack Developer
 - **Degree:** B.Tech in Computer Science and Business Systems (CSBS)
 - **Institution:** Francis Xavier Engineering College (FXEC), Tirunelveli, Tamil Nadu, India
-- **Expected Graduation:** 2027
+- **Graduation timeline:** April 2027 (expected through April 30, 2027; completed from May 1, 2027, India Standard Time, per the scheduled graduation date)
 - **Honors:** Best Student of the Year (2022–2023)
 
 ## Key Links

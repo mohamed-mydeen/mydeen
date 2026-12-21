@@ -6,8 +6,11 @@ import {
   Terminal,
 } from 'lucide-react';
 import { Magnetic } from './MotionPrimitives';
+import { GRADUATION_MONTH } from '../utils/graduation';
+import { useGraduationStatus } from '../hooks/useGraduationStatus';
 
 const About: React.FC = () => {
+  const graduated = useGraduationStatus();
   return (
     <section
       id="about"
@@ -115,7 +118,7 @@ const About: React.FC = () => {
               {/* Concise, Scannable Biography */}
               <div className="space-y-4 text-xs sm:text-sm lg:text-[14px] leading-relaxed opacity-90 text-left font-normal">
                 <p>
-                  I&apos;m <strong className="font-bold underline decoration-[#A5A79B] underline-offset-4">Mohamed Mydeen Shahabudeen M</strong> (<span className="font-semibold">Mohamed Mydeen</span>), a Full Stack Developer studying <strong>B.Tech CSBS</strong> at <strong>Francis Xavier Engineering College</strong> (expected <strong>2027</strong>). I build practical web and AI applications that solve real problems.
+                  I&apos;m <strong className="font-bold underline decoration-[#A5A79B] underline-offset-4">Mohamed Mydeen Shahabudeen M</strong> (<span className="font-semibold">Mohamed Mydeen</span>), a Full Stack Developer {graduated ? 'who completed' : 'studying'} <strong>B.Tech CSBS</strong> at <strong>Francis Xavier Engineering College</strong> ({graduated ? 'graduated' : 'expected'} <strong>{GRADUATION_MONTH}</strong>). I build practical web and AI applications that solve real problems.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">

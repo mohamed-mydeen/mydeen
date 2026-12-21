@@ -12,6 +12,8 @@ import {
 } from "./IosChatIcons";
 import { PORTFOLIO_URL, STANDALONE_AI_URL } from "../utils/appMode";
 import { ThemeContext } from "../context/ThemeContext";
+import { GRADUATION_MONTH } from "../utils/graduation";
+import { useGraduationStatus } from "../hooks/useGraduationStatus";
 import { matchEnhancedFaq } from "../data/enhancedFaq";
 import { sendPortfolioChatRequest, type ChatTurn } from "../services/portfolioChatApi";
 import { ChatMessageBubble, type ChatBubbleMessage } from "./ChatMessageBubble";
@@ -71,6 +73,7 @@ interface ChatbotProps {
 
 // ── Main Chatbot Component ──
 const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
+  const graduated = useGraduationStatus();
   const [open, setOpen] = useState<boolean>(standalone);
   const [expanded, setExpanded] = useState<boolean>(false);
   const isOpen = standalone ? true : open;
@@ -268,7 +271,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
       {
         keywords: ["about mohamed", "who is mohamed", "biography", "background", "profile", "summary"],
         answer:
-          "Mohamed Mydeen Shahabudeen M (Mohamed Mydeen) is a Full Stack Developer & Aspiring AI Engineer pursuing a B.Tech in Computer Science & Business Systems at Francis Xavier Engineering College (expected graduation: 2027). He specializes in React, TypeScript, Python, FastAPI, Spring Boot, and AI architectures.",
+          `Mohamed Mydeen Shahabudeen M (Mohamed Mydeen) is a Full Stack Developer & Aspiring AI Engineer ${graduated ? "who completed" : "pursuing"} a B.Tech in Computer Science & Business Systems at Francis Xavier Engineering College (${graduated ? "graduated" : "expected graduation"}: ${GRADUATION_MONTH}). He specializes in React, TypeScript, Python, FastAPI, Spring Boot, and AI architectures.`,
       },
       {
         keywords: ["turning point", "childhood", "7th standard", "struggle", "teacher", "story", "transformation", "early life"],
@@ -291,9 +294,9 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
           "Best Student of the Year (2022–2023):\nMohamed was recognized as Best Student of the Year at Time Matric Higher Secondary School. This prestigious honor was awarded through teacher nominations and school-wide voting for consistent character, discipline, responsibility, respectful conduct, and academic excellence.",
       },
       {
-        keywords: ["education", "college", "degree", "btech", "university", "cgpa", "school"],
+        keywords: ["graduation", "graduated", "degree completion", "education", "college", "degree", "btech", "university", "cgpa", "school"],
         answer:
-          "Academic Background:\n\n• College (2023 – 2027): B.Tech in Computer Science & Business Systems @ Francis Xavier Engineering College (CGPA: 7.81)\n• High School (2021 – 2023): Higher Secondary Certificate (HSC) in Maths & Computer Science @ Time Matric Higher Secondary School (Score: 83.2%, Awarded Best Student)",
+          `Academic Background:\n\n• College (2023 – Apr 2027, ${graduated ? "completed" : "expected"}): B.Tech in Computer Science & Business Systems @ Francis Xavier Engineering College (CGPA: 7.81)\n• High School (2021 – 2023): Higher Secondary Certificate (HSC) in Maths & Computer Science @ Time Matric Higher Secondary School (Score: 83.2%, Awarded Best Student)`,
       },
       {
         keywords: ["skills", "tech stack", "technologies", "languages", "tools", "mern"],
@@ -351,7 +354,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
       {
         keywords: ["internship", "experience", "intern", "company"],
         answer:
-          "Professional Experience:\n1. Software Developer Intern @ Skill Software Inc (Remote USA, Jan 2026 – Apr 2026): Migrated Selenium suites to Playwright in Python; configured AWS infrastructure.\n2. Java Full Stack Intern @ Asta Systech Pvt. Ltd (Jul 2025 – Oct 2025): Built CRUD apps with Java Spring Boot, React.js & SQL.",
+          "Professional Experience:\n1. Software Developer Intern @ Skill Software Inc (Remote USA, 2 months): Migrated Selenium suites to Playwright in Python; configured AWS infrastructure.\n2. Java Full Stack Intern @ Asta Systech Pvt. Ltd (Jul 2025 – Oct 2025): Built CRUD apps with Java Spring Boot, React.js & SQL.",
       },
       {
         keywords: ["certifications", "certificates", "credentials"],
@@ -363,7 +366,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ standalone = false }) => {
         answer: "Mohamed is from Tirunelveli, Tamil Nadu, India.",
       },
     ],
-    []
+    [graduated]
   );
 
   const getFallbackReply = useCallback(

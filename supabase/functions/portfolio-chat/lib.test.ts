@@ -274,3 +274,11 @@ test('getGreetingOrIdentityReply introduces Mydeen AI naturally for visitors wit
   assert.ok(both?.includes('https://ai.mohamedmydeen.dev/'));
   assert.ok(both?.includes('https://mydeenai.vercel.app/'));
 });
+
+test('grounded prompt uses the scheduled graduation status across the India-time cutoff', () => {
+  const before = buildGroundedSystemPrompt([], Date.parse('2027-04-30T23:59:59.999+05:30'));
+  const after = buildGroundedSystemPrompt([], Date.parse('2027-05-01T00:00:00+05:30'));
+  assert.match(before, /date-based graduation status: expected graduation April 2027/);
+  assert.match(after, /date-based graduation status: completed April 2027/);
+  assert.doesNotMatch(after, /date-based graduation status: expected graduation/);
+});

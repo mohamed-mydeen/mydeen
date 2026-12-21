@@ -16,6 +16,7 @@ import {
   Sparkles,
   ChevronRight
 } from 'lucide-react';
+import { useGraduationStatus } from '../hooks/useGraduationStatus';
 
 interface Internship {
   period: string;
@@ -29,6 +30,7 @@ interface Internship {
 
 interface Degree {
   period: string;
+  collegeDegree?: boolean;
   degree: string;
   institution: string;
   location: string;
@@ -45,7 +47,7 @@ interface Certification {
 
 const INTERNSHIPS: Internship[] = [
   {
-    period: 'Remote USA • 1 Month',
+    period: 'Remote USA • 2 Months',
     title: 'Software Developer Intern',
     company: 'Skill Software Inc',
     location: 'USA (Remote)',
@@ -99,7 +101,8 @@ const INTERNSHIPS: Internship[] = [
 
 const EDUCATION: Degree[] = [
   {
-    period: '2023 – 2027',
+    period: '2023 – Apr 2027',
+    collegeDegree: true,
     degree: 'B.Tech in Computer Science & Business Systems',
     institution: 'Francis Xavier Engineering College',
     location: 'Tirunelveli, Tamil Nadu',
@@ -126,6 +129,7 @@ const CERTIFICATIONS: Certification[] = [
 ];
 
 export const Education: React.FC = () => {
+  const graduated = useGraduationStatus();
   const [showCertsModal, setShowCertsModal] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<'all' | 'experience' | 'education'>('all');
 
@@ -309,7 +313,7 @@ export const Education: React.FC = () => {
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="text-[11px] font-mono font-bold text-[#A5A79B] dark:text-[#E8D2B5]">
-                        {item.period}
+                        {item.period}{item.collegeDegree && (graduated ? ' · Completed' : ' · Expected')}
                       </span>
                       <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
                         {item.score}

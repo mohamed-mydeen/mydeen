@@ -6,7 +6,6 @@ import {
   Award,
   BookOpen,
   Check,
-  CheckCircle2,
   ChevronDown,
   Copy,
   FileCode,
@@ -662,7 +661,7 @@ const NeoPortfolio: React.FC = () => {
                 Hi, I&apos;m Mohamed Mydeen Shahabudeen M.
               </span>
               <span className="mt-2 sm:mt-3 block text-[clamp(2.15rem,9vw,3.4rem)] sm:text-[clamp(3rem,6vw,4.25rem)] lg:text-[clamp(3.5rem,5.5vw,4.5rem)] leading-[1.025] tracking-[-0.055em]">
-                Full Stack<br className="hidden lg:block" /> Developer<span className="text-[#E06300]">.</span>
+                Software<br className="hidden lg:block" /> Developer<span className="text-[#E06300]">.</span>
               </span>
             </h1>
 
@@ -1281,17 +1280,14 @@ const NeoPortfolio: React.FC = () => {
               </div>
             )}
 
-            {submitSuccess && (
-              <div role="status" className="mt-4 flex items-center gap-2 p-3 rounded-lg border border-emerald-600/50 bg-emerald-50 dark:bg-emerald-950/40 text-xs sm:text-sm text-emerald-800 dark:text-emerald-200">
-                <CheckCircle2 size={17} className="shrink-0" aria-hidden="true" />
-                <span>Message sent successfully. Thank you for reaching out!</span>
-              </div>
-            )}
+            <div role="status" className="sr-only">
+              {submitSuccess ? 'Message sent successfully.' : ''}
+            </div>
 
             <button
               type="submit"
               disabled={submitting || submitSuccess}
-              className={`mt-3 min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-semibold neo-btn cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300] motion-safe:transition-colors ${submitSuccess ? 'bg-emerald-600 text-white' : 'bg-[#E06300] text-[#181818]'}`}
+              className={`mt-3 min-h-10 w-36 inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-semibold whitespace-nowrap neo-btn cursor-pointer disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06300] motion-safe:transition-colors ${submitSuccess ? 'bg-emerald-700 text-white' : 'bg-[#E06300] text-[#181818] disabled:opacity-70'}`}
             >
               <span>{submitting ? 'Sending…' : submitSuccess ? 'Message sent' : 'Send message'}</span>
             </button>
